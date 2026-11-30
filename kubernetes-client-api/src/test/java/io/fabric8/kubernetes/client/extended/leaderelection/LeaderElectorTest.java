@@ -29,6 +29,7 @@ import org.awaitility.Awaitility;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.Answers;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
 
 import java.net.HttpURLConnection;
@@ -80,8 +81,6 @@ class LeaderElectorTest {
     when(lec.isReleaseOnCancel()).thenReturn(true);
     final Lock mockedLock = lec.getLock();
     final NamespacedKubernetesClient kubernetesClient = mockKubernetesClient();
-    AtomicReference<RequestConfig> renewalRequestConfig = new AtomicReference<>();
-    AtomicReference<RequestConfig> releaseRequestConfig = new AtomicReference<>();
     AtomicInteger updateCount = new AtomicInteger();
     AtomicInteger releaseCount = new AtomicInteger();
     CountDownLatch stalledRenewalStarted = new CountDownLatch(1);
@@ -89,11 +88,8 @@ class LeaderElectorTest {
     AtomicLong stoppedLeadingAtNanos = new AtomicLong();
     final LeaderCallbacks callbacks = lec.getLeaderCallbacks();
     doAnswer(invocation -> {
-      final KubernetesClient requestClient = invocation.getArgument(0);
-      final RequestConfig requestConfig = requestClient.getConfiguration().getRequestConfig();
       final LeaderElectionRecord electionRecord = invocation.getArgument(1);
       if (electionRecord.getHolderIdentity() == null) {
-        releaseRequestConfig.set(requestConfig);
         releaseCount.incrementAndGet();
         return null;
       }
@@ -101,10 +97,9 @@ class LeaderElectorTest {
         renewalStartedAtNanos.set(System.nanoTime());
         return null;
       }
-      renewalRequestConfig.set(requestConfig);
       stalledRenewalStarted.countDown();
-      // Simulate StandardHttpClient's configured request timeout plus its equal timeout margin.
-      Thread.sleep(requestConfig.getRequestTimeout() * 2L);
+      // Simulate a stalled request that outlives the remaining renew deadline
+      Thread.sleep(renewDeadlineMillis);
       throw new KubernetesClientException("");
     }).when(mockedLock).update(any(), any());
     doAnswer(invocation -> {
@@ -123,12 +118,16 @@ class LeaderElectorTest {
     final long elapsedMillis = TimeUnit.NANOSECONDS.toMillis(stoppedLeadingAtNanos.get() - renewalStartedAtNanos.get());
     // Allow for timer and executor scheduling jitter on slower platforms such as Windows.
     assertThat(elapsedMillis).isLessThan(renewDeadlineMillis * 2 + 500);
-    assertThat(renewalRequestConfig.get()).as("the stalled renewal request config").isNotNull();
-    assertThat(renewalRequestConfig.get().getRequestTimeout()).isLessThan((int) renewDeadlineMillis / 2);
-    assertThat(renewalRequestConfig.get().getRequestRetryBackoffLimit()).isZero();
+    // every bounded lock request - renewals and the release - is capped by the remaining deadline
+    final ArgumentCaptor<RequestConfig> requestConfigCaptor = ArgumentCaptor.forClass(RequestConfig.class);
+    verify(kubernetesClient, atLeast(2)).newClient(requestConfigCaptor.capture());
+    assertThat(requestConfigCaptor.getAllValues())
+        .isNotEmpty()
+        .allSatisfy(requestConfig -> {
+          assertThat(requestConfig.getRequestTimeout()).isBetween(1, (int) renewDeadlineMillis / 2 - 1);
+          assertThat(requestConfig.getRequestRetryBackoffLimit()).isZero();
+        });
     assertThat(releaseCount.get()).isEqualTo(1);
-    assertThat(releaseRequestConfig.get()).as("the bounded release request config").isNotNull();
-    assertThat(releaseRequestConfig.get().getRequestTimeout()).isBetween(1, 499);
     verify(mockedLock, atLeast(2)).get(any());
     verify(mockedLock, times(1)).create(any(), any());
     verify(mockedLock, atLeast(2)).update(any(), any());
@@ -238,14 +237,12 @@ class LeaderElectorTest {
     when(lec.getRenewDeadline()).thenReturn(Duration.ofMillis(renewDeadlineMillis));
     when(lec.isReleaseOnCancel()).thenReturn(true);
     final Lock mockedLock = lec.getLock();
+    final NamespacedKubernetesClient kubernetesClient = mockKubernetesClient();
     final AtomicInteger getCount = new AtomicInteger();
     final AtomicInteger releaseUpdateCount = new AtomicInteger();
-    final AtomicReference<RequestConfig> releaseGetRequestConfig = new AtomicReference<>();
     final CountDownLatch releaseGetStarted = new CountDownLatch(1);
     doAnswer(invocation -> {
       if (getCount.incrementAndGet() == 3) {
-        final KubernetesClient requestClient = invocation.getArgument(0);
-        releaseGetRequestConfig.set(requestClient.getConfiguration().getRequestConfig());
         releaseGetStarted.countDown();
         Thread.sleep(renewDeadlineMillis * 2);
       }
@@ -261,13 +258,15 @@ class LeaderElectorTest {
       throw new KubernetesClientException("renewal request stalled");
     }).when(mockedLock).update(any(), any());
 
-    final CompletableFuture<?> future = new LeaderElector(mockKubernetesClient(), lec, CommonThreadPool.get()).start();
+    final CompletableFuture<?> future = new LeaderElector(kubernetesClient, lec, CommonThreadPool.get()).start();
 
     assertThat(releaseGetStarted.await(5, TimeUnit.SECONDS)).isTrue();
     future.get(3, TimeUnit.SECONDS);
 
-    assertThat(releaseGetRequestConfig.get()).isNotNull();
-    assertThat(releaseGetRequestConfig.get().getRequestTimeout()).isLessThan((int) renewDeadlineMillis / 2);
+    // the stalled release GET is the last derived client and is bounded by the remaining release deadline
+    final ArgumentCaptor<RequestConfig> requestConfigCaptor = ArgumentCaptor.forClass(RequestConfig.class);
+    verify(kubernetesClient, times(3)).newClient(requestConfigCaptor.capture());
+    assertThat(requestConfigCaptor.getValue().getRequestTimeout()).isLessThan((int) renewDeadlineMillis / 2);
     assertThat(releaseUpdateCount.get()).isZero();
     verify(lec.getLeaderCallbacks(), times(1)).onStopLeading();
   }
@@ -280,10 +279,8 @@ class LeaderElectorTest {
     when(lec.getRenewDeadline()).thenReturn(Duration.ofMillis(renewDeadlineMillis));
     final Lock mockedLock = lec.getLock();
     doNothing().doAnswer(invocation -> {
-      final KubernetesClient requestClient = invocation.getArgument(0);
-      final int requestTimeout = requestClient.getConfiguration().getRequestTimeout();
       // Simulate a late successful response from a lock implementation that does not honor the client timeout.
-      Thread.sleep(requestTimeout * 2L + 50L);
+      Thread.sleep(renewDeadlineMillis + 100);
       return null;
     }).when(mockedLock).update(any(), any());
 
@@ -293,6 +290,42 @@ class LeaderElectorTest {
 
     verify(lec.getLeaderCallbacks(), times(1)).onStartLeading();
     verify(lec.getLeaderCallbacks(), times(1)).onStopLeading();
+  }
+
+  @Test
+  @DisplayName("Restarts the renew window from the start of a slow successful renewal, not from its return")
+  void slowSuccessfulRenewalDoesNotExtendTheDeadlinePastItsStart() throws Exception {
+    final long renewDeadlineMillis = 1000L;
+    final LeaderElectionConfig lec = mockLeaderElectionConfiguration();
+    when(lec.getRenewDeadline()).thenReturn(Duration.ofMillis(renewDeadlineMillis));
+    final Lock mockedLock = lec.getLock();
+    final LeaderCallbacks callbacks = lec.getLeaderCallbacks();
+    final AtomicLong slowRenewalStartNanos = new AtomicLong();
+    final AtomicLong stoppedLeadingAtNanos = new AtomicLong();
+    doAnswer(invocation -> {
+      if (slowRenewalStartNanos.compareAndSet(0, System.nanoTime())) {
+        // a renewal that is slow, but still completes within the deadline
+        Thread.sleep(renewDeadlineMillis * 3 / 5);
+        return null;
+      }
+      throw new KubernetesClientException("renewal failed");
+    }).when(mockedLock).update(any(), any());
+    doAnswer(invocation -> {
+      stoppedLeadingAtNanos.set(System.nanoTime());
+      return null;
+    }).when(callbacks).onStopLeading();
+
+    final CompletableFuture<?> future = new LeaderElector(mockKubernetesClient(), lec, CommonThreadPool.get()).start();
+
+    future.get(5, TimeUnit.SECONDS);
+
+    // leadership must end by the start of the slow renewal plus the renew deadline, leaving
+    // the leaseDuration - renewDeadline margin intact for other candidates to take over
+    final long elapsedMillis = TimeUnit.NANOSECONDS
+        .toMillis(stoppedLeadingAtNanos.get() - slowRenewalStartNanos.get());
+    assertThat(elapsedMillis).isLessThan(renewDeadlineMillis + 300);
+    verify(callbacks, times(1)).onStartLeading();
+    verify(callbacks, times(1)).onStopLeading();
   }
 
   @Test
@@ -600,29 +633,16 @@ class LeaderElectorTest {
     final Config configuration = Config.empty();
     configuration.setRequestTimeout(10_000);
     when(kubernetesClient.getConfiguration()).thenReturn(configuration);
-    when(kubernetesClient.newClient(any(RequestConfig.class))).thenAnswer(invocation -> {
-      final RequestConfig requestConfig = invocation.getArgument(0);
-      final Config requestConfiguration = Config.empty();
-      requestConfiguration.setRequestTimeout(requestConfig.getRequestTimeout());
-      requestConfiguration.setRequestRetryBackoffLimit(requestConfig.getRequestRetryBackoffLimit());
-      requestConfiguration.setImpersonateUsername(requestConfig.getImpersonateUsername());
-      requestConfiguration.setImpersonateGroups(requestConfig.getImpersonateGroups());
-      requestConfiguration.setImpersonateExtras(requestConfig.getImpersonateExtras());
-      when(requestClient.getConfiguration()).thenReturn(requestConfiguration);
-      return requestClient;
-    });
+    when(kubernetesClient.newClient(any(RequestConfig.class))).thenReturn(requestClient);
     when(requestClient.adapt(KubernetesClient.class)).thenReturn(requestClient);
     return kubernetesClient;
   }
 
   private RequestConfig captureRenewalRequestConfig(NamespacedKubernetesClient kubernetesClient,
       LeaderElectionConfig lec) throws InterruptedException {
-    final AtomicReference<RequestConfig> renewalRequestConfig = new AtomicReference<>();
     final CountDownLatch renewalRequestStarted = new CountDownLatch(1);
     final Lock mockedLock = lec.getLock();
     doAnswer(invocation -> {
-      final KubernetesClient requestClient = invocation.getArgument(0);
-      renewalRequestConfig.set(requestClient.getConfiguration().getRequestConfig());
       renewalRequestStarted.countDown();
       return null;
     }).when(mockedLock).update(any(), any());
@@ -632,6 +652,9 @@ class LeaderElectorTest {
     future.cancel(true);
     assertThat(requestStarted).as("a renewal update must have started").isTrue();
     assertThat(future.isCancelled()).isTrue();
-    return renewalRequestConfig.get();
+    // the derived clients for the renewal GET and update are the most recent newClient calls
+    final ArgumentCaptor<RequestConfig> requestConfigCaptor = ArgumentCaptor.forClass(RequestConfig.class);
+    verify(kubernetesClient, atLeast(2)).newClient(requestConfigCaptor.capture());
+    return requestConfigCaptor.getValue();
   }
 }

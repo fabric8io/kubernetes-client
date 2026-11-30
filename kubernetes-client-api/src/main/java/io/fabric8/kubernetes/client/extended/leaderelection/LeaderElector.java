@@ -15,12 +15,17 @@
  */
 package io.fabric8.kubernetes.client.extended.leaderelection;
 
+import io.fabric8.kubernetes.client.Client;
 import io.fabric8.kubernetes.client.Config;
 import io.fabric8.kubernetes.client.KubernetesClient;
 import io.fabric8.kubernetes.client.KubernetesClientException;
+import io.fabric8.kubernetes.client.NamespacedKubernetesClient;
 import io.fabric8.kubernetes.client.RequestConfig;
+import io.fabric8.kubernetes.client.RequestConfigBuilder;
 import io.fabric8.kubernetes.client.extended.leaderelection.resourcelock.LeaderElectionRecord;
 import io.fabric8.kubernetes.client.extended.leaderelection.resourcelock.Lock;
+import io.fabric8.kubernetes.client.http.HttpClient;
+import io.fabric8.kubernetes.client.http.StandardHttpClient;
 import io.fabric8.kubernetes.client.utils.Utils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -53,6 +58,9 @@ public class LeaderElector {
   private final Executor executor;
   private boolean started;
   private boolean stopped;
+  // System.nanoTime() at the start of the most recent tryAcquireOrRenew attempt, which is the
+  // time that attempt stamps into the record as renewTime and therefore anchors the renewal window
+  private volatile long attemptStartNanos;
 
   public LeaderElector(KubernetesClient kubernetesClient, LeaderElectionConfig leaderElectionConfig, Executor executor) {
     this.kubernetesClient = kubernetesClient;
@@ -229,7 +237,9 @@ public class LeaderElector {
           if (isDeadlineReached(deadline)) {
             completion.complete(null);
           } else {
-            renewBy.set(System.nanoTime() + renewDeadlineNanos);
+            // Restart from the start of the successful attempt - matching the renewTime it
+            // stamped - so that a slow attempt cannot push the deadline into the margin either.
+            renewBy.set(attemptStartNanos + renewDeadlineNanos);
           }
         } else {
           // renewal failed, exit
@@ -260,6 +270,7 @@ public class LeaderElector {
       return false;
     }
     final Lock lock = leaderElectionConfig.getLock();
+    attemptStartNanos = System.nanoTime();
     final ZonedDateTime now = now();
     final KubernetesClient getClient = clientForDeadline(client, deadlineNanos);
     if (getClient == null) {
@@ -320,35 +331,42 @@ public class LeaderElector {
     if (requestTimeoutMillis < 1) {
       return null;
     }
-    final RequestConfig current = client.getConfiguration().getRequestConfig();
-    final RequestConfig bounded = getBoundedConfig(current, requestTimeoutMillis);
-    if (current != null) {
-      bounded.setImpersonateUsername(current.getImpersonateUsername());
-      bounded.setImpersonateGroups(current.getImpersonateGroups());
-      bounded.setImpersonateExtras(current.getImpersonateExtras());
-    }
-    return client.newClient(bounded).adapt(KubernetesClient.class);
-  }
-
-  private static RequestConfig getBoundedConfig(RequestConfig current, long requestTimeoutMillis) {
+    final RequestConfig current = effectiveRequestConfig(client);
     final int configuredRequestTimeout = current == null || current.getRequestTimeout() == null
         ? Config.DEFAULT_REQUEST_TIMEOUT
         : current.getRequestTimeout();
     final long requestTimeout = configuredRequestTimeout <= 0 ? requestTimeoutMillis
         : Math.min(requestTimeoutMillis, configuredRequestTimeout);
-    return new RequestConfig(
-        current == null ? null : current.getWatchReconnectLimit(),
-        current == null ? null : current.getWatchReconnectInterval(),
-        (int) Math.min(requestTimeout, Integer.MAX_VALUE),
-        current == null ? null : current.getScaleTimeout(),
-        current == null ? null : current.getLoggingInterval(),
-        0,
-        current == null ? null : current.getRequestRetryBackoffInterval(),
-        current == null ? null : current.getUploadRequestTimeout());
+    // building from the current request config keeps every other field, impersonation included,
+    // so that a field added to RequestConfig later is not silently dropped
+    final RequestConfig bounded = new RequestConfigBuilder(current)
+        .withRequestTimeout((int) Math.min(requestTimeout, Integer.MAX_VALUE))
+        .withRequestRetryBackoffLimit(0)
+        .build();
+    return client.newClient(bounded).adapt(KubernetesClient.class);
+  }
+
+  /**
+   * The effective {@link RequestConfig} of the client in use. A client created with
+   * {@link Client#newClient(RequestConfig)} or via
+   * {@link NamespacedKubernetesClient#withRequestConfig(RequestConfig)} still returns the base
+   * {@link Config} from {@link Client#getConfiguration()}, so prefer the {@link RequestConfig}
+   * tag that the derived HTTP client carries, falling back to the base configuration.
+   */
+  private static RequestConfig effectiveRequestConfig(KubernetesClient client) {
+    final HttpClient httpClient = client.getHttpClient();
+    if (httpClient instanceof StandardHttpClient) {
+      final RequestConfig requestConfig = ((StandardHttpClient<?, ?, ?>) httpClient).getTag(RequestConfig.class);
+      if (requestConfig != null) {
+        return requestConfig;
+      }
+    }
+    return client.getConfiguration().getRequestConfig();
   }
 
   private static boolean isDeadlineReached(long deadlineNanos) {
-    return deadlineNanos != Long.MAX_VALUE && System.nanoTime() >= deadlineNanos;
+    // compare the difference
+    return deadlineNanos != Long.MAX_VALUE && System.nanoTime() - deadlineNanos >= 0;
   }
 
   private void updateObserved(LeaderElectionRecord leaderElectionRecord) {
