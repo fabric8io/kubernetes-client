@@ -223,7 +223,10 @@ public class LeaderElector {
     final String lockDescription = leaderElectionConfig.getLock().describe();
     logger.debug("Attempting to renew leader lease '{}'...", lockDescription);
     final long renewDeadlineNanos = leaderElectionConfig.getRenewDeadline().toNanos();
-    AtomicLong renewBy = new AtomicLong(System.nanoTime() + renewDeadlineNanos);
+    // The first window starts with the successful acquisition attempt - when its renewTime was
+    // stamped - rather than when this method runs, so that a slow acquisition cannot push the
+    // deadline into the leaseDuration - renewDeadline margin.
+    AtomicLong renewBy = new AtomicLong(attemptStartNanos + renewDeadlineNanos);
     return loop(completion -> {
       final long deadline = renewBy.get();
       if (isDeadlineReached(deadline)) {

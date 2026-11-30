@@ -329,6 +329,46 @@ class LeaderElectorTest {
   }
 
   @Test
+  @DisplayName("Anchors the first renew window to the start of a slow successful acquisition")
+  void slowAcquisitionDoesNotExtendTheFirstRenewDeadline() throws Exception {
+    final long renewDeadlineMillis = 1000L;
+    final AtomicReference<LeaderElectionRecord> activeLer = new AtomicReference<>();
+    final LeaderElectionConfig lec = mockLeaderElectionConfiguration(activeLer);
+    when(lec.getRenewDeadline()).thenReturn(Duration.ofMillis(renewDeadlineMillis));
+    final Lock mockedLock = lec.getLock();
+    final LeaderCallbacks callbacks = lec.getLeaderCallbacks();
+    final AtomicLong acquisitionStartNanos = new AtomicLong();
+    final AtomicLong stoppedLeadingAtNanos = new AtomicLong();
+    doAnswer(invocation -> {
+      acquisitionStartNanos.set(System.nanoTime());
+      // an acquisition that is slow, but still succeeds
+      Thread.sleep(renewDeadlineMillis * 3 / 5);
+      activeLer.set(invocation.getArgument(1, LeaderElectionRecord.class));
+      return null;
+    }).when(mockedLock).create(any(), any());
+    doAnswer(invocation -> {
+      throw new KubernetesClientException("renewal failed");
+    }).when(mockedLock).update(any(), any());
+    doAnswer(invocation -> {
+      stoppedLeadingAtNanos.set(System.nanoTime());
+      return null;
+    }).when(callbacks).onStopLeading();
+
+    final CompletableFuture<?> future = new LeaderElector(mockKubernetesClient(), lec, CommonThreadPool.get()).start();
+
+    future.get(5, TimeUnit.SECONDS);
+
+    // leadership must end by the start of the acquisition plus the renew deadline, not by when
+    // the slow acquisition returned plus the renew deadline
+    final long elapsedMillis = TimeUnit.NANOSECONDS
+        .toMillis(stoppedLeadingAtNanos.get() - acquisitionStartNanos.get());
+    assertThat(elapsedMillis).isLessThan(renewDeadlineMillis + 300);
+    verify(mockedLock, atLeast(1)).update(any(), any());
+    verify(callbacks, times(1)).onStartLeading();
+    verify(callbacks, times(1)).onStopLeading();
+  }
+
+  @Test
   void runShouldEndlesslyRun() throws Exception {
     // Given
     final ExecutorService executor = Executors.newSingleThreadExecutor();
