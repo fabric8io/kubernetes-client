@@ -171,7 +171,7 @@ class LeaderElectorTest {
 
   @Test
   @DisplayName("Does not renew after a lock GET returns past the renew deadline")
-  void lateGetDoesNotContinueRenewal() throws Exception {
+  void lateGetDoesNotContinueRenewal() {
     final long renewDeadlineMillis = 200L;
     final LeaderElectionConfig lec = mockLeaderElectionConfiguration();
     final Lock mockedLock = lec.getLock();
@@ -190,7 +190,7 @@ class LeaderElectorTest {
 
   @Test
   @DisplayName("Does not continue renewal after a lock CREATE returns past the renew deadline")
-  void lateCreateDoesNotContinueRenewal() throws Exception {
+  void lateCreateDoesNotContinueRenewal() {
     final long renewDeadlineMillis = 200L;
     final LeaderElectionConfig lec = mockLeaderElectionConfiguration();
     final Lock mockedLock = lec.getLock();
@@ -249,8 +249,8 @@ class LeaderElectorTest {
       return getCount.get() == 1 ? null : activeRecord.get();
     }).when(mockedLock).get(any());
     doAnswer(invocation -> {
-      final LeaderElectionRecord record = invocation.getArgument(1);
-      if (record.getHolderIdentity() == null) {
+      final LeaderElectionRecord electionRecord = invocation.getArgument(1);
+      if (electionRecord.getHolderIdentity() == null) {
         releaseUpdateCount.incrementAndGet();
         return null;
       }
