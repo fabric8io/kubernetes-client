@@ -79,6 +79,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Future;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
@@ -86,6 +87,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.awaitility.Awaitility.await;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -359,6 +361,32 @@ class UtilsTest {
       completableFuture.complete(null);
     }, 0, () -> 1L, TimeUnit.MILLISECONDS);
     completableFuture.get(1, TimeUnit.SECONDS);
+  }
+
+  @Test
+  @DisplayName("scheduleWithFixedDelay, a run that stalls longer than the delay isn't followed by back-to-back catch-up runs")
+  void scheduleWithFixedDelayDoesNotCatchUp() throws Exception {
+    final List<Long> starts = new CopyOnWriteArrayList<>();
+    final CompletableFuture<?> scheduled = Utils.scheduleWithFixedDelay(CommonThreadPool.get(), () -> {
+      starts.add(System.nanoTime());
+      if (starts.size() == 1) {
+        try {
+          Thread.sleep(500); // e.g. a long GC pause
+        } catch (InterruptedException e) {
+          Thread.currentThread().interrupt();
+        }
+      }
+    }, 0, 100, TimeUnit.MILLISECONDS);
+    try {
+      await().atMost(5, TimeUnit.SECONDS).until(() -> starts.size() >= 4);
+    } finally {
+      scheduled.cancel(true);
+    }
+    for (int i = 2; i < 4; i++) {
+      assertThat(TimeUnit.NANOSECONDS.toMillis(starts.get(i) - starts.get(i - 1)))
+          .as("gap between run %d and run %d", i, i + 1)
+          .isGreaterThanOrEqualTo(80L);
+    }
   }
 
   @Test

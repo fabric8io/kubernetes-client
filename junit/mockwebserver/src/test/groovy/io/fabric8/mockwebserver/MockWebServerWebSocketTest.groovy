@@ -207,6 +207,38 @@ class MockWebServerWebSocketTest extends Specification {
 		receivedReason == "Normal closure"
 	}
 
+	def "Receives WebSocket ping frames from client and answers them with a pong"() {
+		given: "A WebSocketUpgrade expectation"
+		String receivedPing = null
+		server.enqueue(new MockResponse().withWebSocketUpgrade(new WebSocketListener() {
+					@Override
+					void onPing(WebSocket webSocket, byte[] payload) {
+						receivedPing = new String(payload)
+					}
+				}))
+		and: "A WebSocket request"
+		def wsReq = wsClient.webSocket().connect(server.port, server.getHostName(), "/websocket")
+		and: "An instance of PollingConditions"
+		def condition = new PollingConditions(timeout: 10)
+
+		when: "The request is sent and a ping is written"
+		String receivedPong = null
+		wsReq.onSuccess { ws ->
+			ws.pongHandler { buffer -> receivedPong = buffer.toString() }
+			ws.writePing(Buffer.buffer("A ping from the client"))
+		}
+
+		then: "Expect the ping to be received and answered"
+		condition.eventually {
+			assert receivedPing != null
+			assert receivedPong != null
+		}
+
+		then: "The ping and the pong carry the client's payload"
+		receivedPing == "A ping from the client"
+		receivedPong == "A ping from the client"
+	}
+
 	def "Upgrades to WebSocket even when the request carries content headers"() {
 		given: "A WebSocketUpgrade expectation"
 		String receivedMessage = null

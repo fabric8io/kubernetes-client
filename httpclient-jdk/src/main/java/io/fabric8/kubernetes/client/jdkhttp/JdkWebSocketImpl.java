@@ -102,7 +102,7 @@ class JdkWebSocketImpl implements WebSocket, java.net.http.WebSocket.Listener {
     this.webSocket = webSocket;
     webSocket.request(1);
     if (pingInterval != null) {
-      final CompletableFuture<?> pings = Utils.scheduleAtFixedRate(Runnable::run,
+      final CompletableFuture<?> pings = Utils.scheduleWithFixedDelay(Runnable::run,
           () -> webSocket.sendPing(ByteBuffer.allocate(0)), pingInterval.toMillis(), pingInterval.toMillis(),
           TimeUnit.MILLISECONDS);
       terminated.whenComplete((v, t) -> pings.cancel(true));

@@ -222,7 +222,7 @@ public abstract class AbstractWebSocketSendReceiveTest {
   }
 
   @Test
-  @DisplayName("an idle WebSocket, also of a client derived with newBuilder, sends ping frames every Config#websocketPingInterval so idle-timeout proxies keep it open")
+  @DisplayName("an idle WebSocket of a client configured with Config#websocketPingInterval, and of clients derived from it, keeps sending ping frames and still receives messages after them")
   void idleWebSocketSendsPingsAtConfiguredInterval() throws Exception {
     final CountDownLatch pings = new CountDownLatch(2);
     try (MockWebServer mockWebServer = new MockWebServer()) {
@@ -231,10 +231,14 @@ public abstract class AbstractWebSocketSendReceiveTest {
         @Override
         public void onPing(io.fabric8.mockwebserver.http.WebSocket webSocket, byte[] payload) {
           pings.countDown();
+          if (pings.getCount() == 0) {
+            webSocket.send("after-pings");
+          }
         }
       }));
       // well above a loaded CI runner's pong round trip, OkHttp fails the socket if a pong misses the next ping
-      final Config config = new ConfigBuilder(Config.empty()).withWebsocketPingInterval(250L).build();
+      final Config config = new ConfigBuilder(Config.empty()).withWebsocketPingInterval(1000L).build();
+      final BlockingQueue<String> received = new LinkedBlockingQueue<>();
       try (
           HttpClient client = getHttpClientFactory().newBuilder(config).build();
           HttpClient derivedClient = client.newBuilder().build()) {
@@ -242,11 +246,19 @@ public abstract class AbstractWebSocketSendReceiveTest {
         final WebSocket ws = derivedClient.newWebSocketBuilder()
             .uri(mockWebServer.url("/").uri())
             .buildAsync(new WebSocket.Listener() {
+              @Override
+              public void onMessage(WebSocket webSocket, String text) {
+                received.add(text);
+                webSocket.request();
+              }
             }).get(10L, TimeUnit.SECONDS);
         // Then
         assertThat(pings.await(10L, TimeUnit.SECONDS))
             .as("the server must receive repeated pings on an otherwise idle WebSocket of a derived client")
             .isTrue();
+        assertThat(received.poll(10L, TimeUnit.SECONDS))
+            .as("the ping/pong exchange must not stall the delivery of later messages")
+            .isEqualTo("after-pings");
         ws.sendClose(1000, "done");
       }
     }
@@ -255,6 +267,7 @@ public abstract class AbstractWebSocketSendReceiveTest {
   @Test
   @DisplayName("a WebSocket with pings enabled that the listener closes in onOpen still completes buildAsync")
   void webSocketClosedInOnOpenWithPingsCompletes() throws Exception {
+    // mostly guards Vert.x 4, where a local close marks the WebSocket closed immediately
     try (MockWebServer mockWebServer = new MockWebServer()) {
       // Given
       mockWebServer.enqueue(new MockResponse().withWebSocketUpgrade(new WebSocketListener() {

@@ -13,6 +13,7 @@
 - [`kubernetes-httpclient-jetty` moved to Jetty 12](#jetty-12)
 - [Vert.x 5 is now the default HttpClient implementation](#vertx5-httpclient)
   - [Staying on Vert.x 4](#vertx4-httpclient)
+- [WebSockets send pings on every HttpClient implementation](#websocket-ping-interval)
 
 
 > [!NOTE]
@@ -259,3 +260,9 @@ dependencies {
 ```
 
 Only one Vert.x version can be resolved, so the two modules can't work side by side. If both end up on the classpath, the Vert.x 5 client is selected, and building it fails with the `IllegalStateException` above when Vert.x 4 jars were resolved.
+
+## WebSockets send pings on every HttpClient implementation <a href="#websocket-ping-interval" id="websocket-ping-interval"/>
+
+`Config#websocketPingInterval` used to apply to OkHttp only. The Vert.x, Jetty and JDK clients now also send a WebSocket ping every 30 seconds by default, so load balancers that close idle connections no longer drop quiet watches. Set `websocketPingInterval` to `0` (or `kubernetes.websocket.ping.interval=0`) to turn the pings off.
+
+- **Custom `HttpClient.Builder` implementations:** `HttpClient.Builder` has a new `websocketPingInterval(long, TimeUnit)` method, which `HttpClientUtils.applyCommonConfiguration` calls. Builders that extend `StandardHttpClientBuilder` already have it; others must implement it. Otherwise they fail to compile, or, when built against 7.x, fail at runtime with an `AbstractMethodError`.
