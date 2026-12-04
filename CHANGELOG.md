@@ -16,6 +16,7 @@
 * Fix #8180: (kubernetes-client-api) Optimized `Utils.convertSystemPropertyNameToEnvVar`.
 * Fix #5352: (kubernetes-junit-jupiter) `@KubernetesTest` supports `KubernetesClientBuilder` customization through `kubernetesClientBuilderCustomizer`, also used by `@RequireK8sSupport` and `@RequireK8sVersionAtLeast`
 * Fix #5352: (kubernetes-server-mock) `@EnableKubernetesMockClient` `kubernetesClientBuilderCustomizer` no longer needs to be public
+* Fix #7395: Verify hybrid post-quantum TLS 1.3 (`X25519MLKEM768`) on JDK 27 against a Kubernetes API server across all five HTTP transports. [Configuration guide](doc/FAQ.md#how-do-i-use-hybrid-post-quantum-tls)
 
 #### Dependency Upgrade
 * Fix #8150: bump baremetal-operator/apis from 0.13.0 to 0.14.1
