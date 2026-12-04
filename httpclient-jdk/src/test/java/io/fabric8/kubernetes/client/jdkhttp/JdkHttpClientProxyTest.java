@@ -21,6 +21,7 @@ import io.fabric8.kubernetes.client.http.HttpClient;
 import io.fabric8.kubernetes.client.http.HttpResponse;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -43,6 +44,13 @@ public class JdkHttpClientProxyTest extends AbstractHttpClientProxyTest {
   @Override
   protected HttpClient.Factory getHttpClientFactory() {
     return new JdkHttpClientFactory();
+  }
+
+  @Test
+  @Disabled("JDK HttpClient only supports HTTP proxies")
+  @Override
+  protected void socks5ProxyOtherAuthIsNotSentToServer() {
+    // not applicable
   }
 
   /**

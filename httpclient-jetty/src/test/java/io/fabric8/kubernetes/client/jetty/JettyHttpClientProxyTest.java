@@ -17,11 +17,20 @@ package io.fabric8.kubernetes.client.jetty;
 
 import io.fabric8.kubernetes.client.http.AbstractHttpClientProxyTest;
 import io.fabric8.kubernetes.client.http.HttpClient;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 @SuppressWarnings("java:S2187")
 public class JettyHttpClientProxyTest extends AbstractHttpClientProxyTest {
   @Override
   protected HttpClient.Factory getHttpClientFactory() {
     return new JettyHttpClientFactory();
+  }
+
+  @Test
+  @Disabled("7.9.1 doesn't backport the Jetty part of #8134, Jetty still adds the header to requests through SOCKS proxies")
+  @Override
+  protected void socks5ProxyOtherAuthIsNotSentToServer() {
+    // not fixed for Jetty on 7.9
   }
 }
