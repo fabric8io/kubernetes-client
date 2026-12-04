@@ -4,6 +4,7 @@
 
 #### Bugs
 * Fix #8152: (httpclient-vertx, httpclient-vertx-5, httpclient-jdk) WebSockets send a ping every `Config#websocketPingInterval` (30s by default), like OkHttp already did, so load balancers that close idle connections no longer drop quiet watches
+* Fix #8197: (httpclient-jdk) when an HTTP proxy refuses to open the tunnel for an HTTPS request with a 407, the caller gets a response with that status instead of failing with `NullPointerException: Cannot invoke "AsyncBody.done()" because "asyncBody" is null`
 
 #### Dependency Upgrade
 * Fix #8197: bump okhttp.version from 5.4.0 to 5.5.1
