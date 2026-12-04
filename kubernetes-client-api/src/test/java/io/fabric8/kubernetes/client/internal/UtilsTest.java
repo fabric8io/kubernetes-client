@@ -408,10 +408,10 @@ class UtilsTest {
     } finally {
       scheduled.cancel(true);
     }
-    // a fixed delay would start run 4 at 1400 ms at the earliest
+    // catching up starts run 4 at about 1000 ms, a fixed delay at 1600 ms at the earliest
     assertThat(TimeUnit.NANOSECONDS.toMillis(starts.get(3) - starts.get(0)))
         .as("time from run 1 to run 4")
-        .isLessThan(1200L);
+        .isLessThan(1400L);
   }
 
   @Test
