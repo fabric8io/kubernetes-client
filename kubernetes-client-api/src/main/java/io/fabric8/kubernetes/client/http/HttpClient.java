@@ -100,12 +100,16 @@ public interface HttpClient extends AutoCloseable {
     /**
      * Interval at which open WebSockets send a ping frame, keeping otherwise idle connections (e.g. watches)
      * alive through proxies and load balancers that close idle connections.
+     * <p>
+     * The default implementation ignores this setting. Builders that support pings override this method.
      *
      * @param websocketPingInterval the interval (whole milliseconds, at least one), zero or negative disables the pings
      * @param unit the unit of the interval
      * @return this builder
      */
-    Builder websocketPingInterval(long websocketPingInterval, TimeUnit unit);
+    default Builder websocketPingInterval(long websocketPingInterval, TimeUnit unit) {
+      return this;
+    }
 
     /**
      * {@inheritDoc}
