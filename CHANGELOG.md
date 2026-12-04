@@ -4,6 +4,11 @@
 
 #### Bugs
 * Fix #8152: (httpclient-vertx, httpclient-vertx-5, httpclient-jdk) WebSockets send a ping every `Config#websocketPingInterval` (30s by default), like OkHttp already did, so load balancers that close idle connections no longer drop quiet watches
+* Fix #6779: (httpclient-jetty, httpclient-vertx, httpclient-vertx-5) A proxy password containing a colon, or a proxy URL with a user and no password, is now used to authenticate with the proxy, instead of falling back to a `Proxy-Authorization` request header that HTTPS requests carry through the proxy tunnel to the API server
+* Fix #6779: A proxy username configured without a password is sent with an empty password instead of `null`, and a proxy URL with a user and no password as `user:` instead of `user` (RFC 7617)
+* Fix #8134: (httpclient-vertx) Proxy credentials that aren't `Basic user:password` are only added as a `Proxy-Authorization` header to the requests an HTTP proxy reads. HTTPS and WSS requests, WebSockets that Vert.x tunnels, and requests through a SOCKS proxy carried them to the API server
+* Fix #8134: (httpclient-vertx-5) Proxy credentials that aren't `Basic user:password` are sent to the HTTP proxy by Vert.x, on the CONNECT too, so HTTPS and WebSocket requests through a proxy that requires them work, and they no longer reach the API server
+* Fix #8134: (httpclient-okhttp) A 407 from the API server (through `pods/proxy` for example) is no longer answered with the proxy credentials, which went through the proxy tunnel to it, and credentials the proxy rejected aren't sent again
 
 #### Dependency Upgrade
 * Fix #8197: bump okhttp.version from 5.4.0 to 5.5.1
