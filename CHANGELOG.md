@@ -12,6 +12,7 @@
 * Fix #8208: (kubernetes-client-api) leader election bounds each renewal and release request by the remaining renew deadline, anchored to the start of the last successful lock attempt, disables retries for those requests and no longer counts responses arriving past the deadline as renewals; the release attempted on stop is bounded by a separate renew-deadline window, so a transient error during it skips the release
 * Fix #8237: (kubernetes-model-common) `Jackson2JdkTypesModule` keeps writing `Locale` map keys as `zh_TW_#Hant` and reading `und` as the root locale with Jackson 3.2.4 and 3.3
 * Fix #8239: (crd-generator) `org.w3c.dom.Node` properties keep the schema that accepts any value on Jackson 3.3, which describes them as strings
+* Fix #8255: (crd-generator) printer columns without an explicit priority no longer get `priority: 0`, the Kubernetes default the API server drops, so a server-side apply of the generated CRD by another field manager no longer conflicts on `.spec.versions`
 
 #### Improvements
 * Fix #8180: (kubernetes-client-api) Optimized `Utils.convertSystemPropertyNameToEnvVar`.
