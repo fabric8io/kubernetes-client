@@ -390,6 +390,31 @@ class UtilsTest {
   }
 
   @Test
+  @DisplayName("scheduleAtFixedRate, a run that stalls longer than the period is followed by back-to-back catch-up runs")
+  void scheduleAtFixedRateCatchesUp() throws Exception {
+    final List<Long> starts = new CopyOnWriteArrayList<>();
+    final CompletableFuture<?> scheduled = Utils.scheduleAtFixedRate(CommonThreadPool.get(), () -> {
+      starts.add(System.nanoTime());
+      if (starts.size() == 1) {
+        try {
+          Thread.sleep(1000); // runs 2 to 5 are due during the stall
+        } catch (InterruptedException e) {
+          Thread.currentThread().interrupt();
+        }
+      }
+    }, 0, 200, TimeUnit.MILLISECONDS);
+    try {
+      await().atMost(5, TimeUnit.SECONDS).until(() -> starts.size() >= 4);
+    } finally {
+      scheduled.cancel(true);
+    }
+    // a fixed delay would start run 4 at 1400 ms at the earliest
+    assertThat(TimeUnit.NANOSECONDS.toMillis(starts.get(3) - starts.get(0)))
+        .as("time from run 1 to run 4")
+        .isLessThan(1200L);
+  }
+
+  @Test
   void waitUntilReadyPreservesInterruptStatus() {
     Future<?> interruptingFuture = new Future<Object>() {
       @Override

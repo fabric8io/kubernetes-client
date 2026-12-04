@@ -22,13 +22,17 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
+import org.mockito.InOrder;
 
 import java.time.Duration;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -47,42 +51,49 @@ class VertxWebSocketTest {
   }
 
   @Test
-  @DisplayName("startPings, each timer tick sends a ping while the WebSocket is open")
-  void startPingsTickSendsPing() {
+  @DisplayName("startPings, each tick sends a ping and only then arms the timer for the next one, so pings keep a fixed delay after a stall")
+  void startPingsTickSendsPingThenArmsNextTimer() {
     final ArgumentCaptor<Handler<Long>> tick = ArgumentCaptor.captor();
-    when(vertx.setPeriodic(eq(30_000L), tick.capture())).thenReturn(42L);
+    when(vertx.setTimer(eq(30_000L), tick.capture())).thenReturn(42L, 43L);
     webSocket.startPings(vertx, Duration.ofSeconds(30));
 
     tick.getValue().handle(42L);
 
-    verify(vertxWebSocket).writePing(any());
+    final InOrder order = inOrder(vertx, vertxWebSocket);
+    order.verify(vertx).setTimer(eq(30_000L), any());
+    order.verify(vertxWebSocket).writePing(any());
+    order.verify(vertx).setTimer(eq(30_000L), any());
+    verify(vertx, never()).setPeriodic(anyLong(), any());
+    verify(vertx, never()).cancelTimer(anyLong());
+  }
+
+  @Test
+  @DisplayName("startPings, closing the WebSocket cancels the pending ping timer, also after it was re-armed")
+  void startPingsCloseCancelsPendingTimer() {
+    final ArgumentCaptor<Handler<Long>> tick = ArgumentCaptor.captor();
+    final ArgumentCaptor<Handler<Void>> closeHandler = ArgumentCaptor.captor();
+    when(vertx.setTimer(eq(30_000L), tick.capture())).thenReturn(42L, 43L);
+    when(vertxWebSocket.closeHandler(closeHandler.capture())).thenReturn(vertxWebSocket);
+    webSocket.startPings(vertx, Duration.ofSeconds(30));
+    tick.getValue().handle(42L);
+
+    closeHandler.getValue().handle(null);
+
+    verify(vertx).cancelTimer(43L);
     verify(vertx, never()).cancelTimer(42L);
   }
 
   @Test
-  @DisplayName("startPings, closing the WebSocket cancels the ping timer")
-  void startPingsCloseCancelsTimer() {
-    final ArgumentCaptor<Handler<Void>> closeHandler = ArgumentCaptor.captor();
-    when(vertx.setPeriodic(eq(30_000L), any())).thenReturn(42L);
-    when(vertxWebSocket.closeHandler(closeHandler.capture())).thenReturn(vertxWebSocket);
-    webSocket.startPings(vertx, Duration.ofSeconds(30));
-
-    closeHandler.getValue().handle(null);
-
-    verify(vertx).cancelTimer(42L);
-  }
-
-  @Test
-  @DisplayName("startPings, a tick on an already closed WebSocket cancels the timer instead of pinging")
-  void startPingsTickOnClosedWebSocketCancelsTimer() {
+  @DisplayName("startPings, a tick on an already closed WebSocket neither pings nor arms another timer")
+  void startPingsTickOnClosedWebSocketStops() {
     final ArgumentCaptor<Handler<Long>> tick = ArgumentCaptor.captor();
-    when(vertx.setPeriodic(eq(30_000L), tick.capture())).thenReturn(42L);
+    when(vertx.setTimer(eq(30_000L), tick.capture())).thenReturn(42L);
     when(vertxWebSocket.isClosed()).thenReturn(true);
     webSocket.startPings(vertx, Duration.ofSeconds(30));
 
     tick.getValue().handle(42L);
 
-    verify(vertx).cancelTimer(42L);
+    verify(vertx, times(1)).setTimer(anyLong(), any());
     verify(vertxWebSocket, never()).writePing(any());
   }
 }

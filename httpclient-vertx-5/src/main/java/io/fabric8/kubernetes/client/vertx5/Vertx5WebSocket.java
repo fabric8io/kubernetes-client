@@ -29,6 +29,7 @@ import java.net.ProtocolException;
 import java.nio.ByteBuffer;
 import java.time.Duration;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * Vert.x 5 WebSocket adapter implementing Fabric8's {@link WebSocket} SPI with backpressure support.
@@ -96,18 +97,23 @@ class Vertx5WebSocket implements WebSocket {
    * Sends a ping frame every {@code interval} so that proxies and load balancers don't drop the connection
    * while it's idle (e.g. a watch on resources that don't change).
    * <p>
-   * The timer is cancelled when the WebSocket closes, or on the first tick after it closed if the close
-   * happened before the close handler was registered.
+   * Each ping arms the timer for the next one, so after an event-loop stall the pings keep {@code interval} between
+   * them instead of the missed ones going out back-to-back, as with {@link Vertx#setPeriodic}. The pending timer is
+   * cancelled when the WebSocket closes, and a tick after the close neither pings nor arms another timer.
    */
   void startPings(final Vertx vertx, final Duration interval) {
-    final long timerId = vertx.setPeriodic(interval.toMillis(), id -> {
-      if (webSocket.isClosed()) {
-        vertx.cancelTimer(id);
-      } else {
+    final AtomicLong timerId = new AtomicLong();
+    schedulePing(vertx, interval.toMillis(), timerId);
+    webSocket.closeHandler(unused -> vertx.cancelTimer(timerId.get()));
+  }
+
+  private void schedulePing(final Vertx vertx, final long delay, final AtomicLong timerId) {
+    timerId.set(vertx.setTimer(delay, id -> {
+      if (!webSocket.isClosed()) {
         webSocket.writePing(Buffer.buffer());
+        schedulePing(vertx, delay, timerId);
       }
-    });
-    webSocket.closeHandler(unused -> vertx.cancelTimer(timerId));
+    }));
   }
 
   /**
