@@ -64,8 +64,10 @@ public class VertxHttpClientBuilder<F extends HttpClient.Factory>
   // on build() is bounded to roughly this, not multiplied per phase. Teardown gets its own short budget.
   private static final long WARMUP_TIMEOUT_SECONDS = 30;
   private static final long WARMUP_CLOSE_TIMEOUT_SECONDS = 10;
-  // the default for etcd seems to be 3 MB, but we'll default to unlimited, so we have the same behavior across clients
-  private static final int MAX_WS_MESSAGE_SIZE = Integer.MAX_VALUE;
+  // the default for etcd seems to be 3 MB, but we'll default to unlimited, so we have the same behavior across clients.
+  // Vert.x 4.5.35+ adds 512 to the frame and message sizes for the deflate handshakers (vert.x#6411),
+  // so Integer.MAX_VALUE would overflow and hang compressed WebSocket connects.
+  private static final int MAX_WS_MESSAGE_SIZE = Integer.MAX_VALUE - 512;
 
   final Vertx vertx;
   private final boolean closeVertx;
