@@ -2,8 +2,11 @@
 
 ### 7.9-SNAPSHOT
 
+#### Bugs
+* Fix #8264: (httpclient-vertx) WebSockets connect on Vert.x 4.5.35 or later when per-message or per-frame compression is enabled through `VertxHttpClientFactory.additionalConfig`.
+
 #### Dependency Upgrade
-* Fix #8197: bump Vert.x 4 from 4.5.31 to 4.5.36 (CVE-2026-102467) and prevent WebSocket handshakes from hanging when compression is enabled
+* Fix #8197: bump Vert.x 4 from 4.5.31 to 4.5.36 (CVE-2026-102467)
 * Fix #8197: bump okhttp.version from 5.4.0 to 5.5.1
 
 ### 7.9.0 (2026-09-04)
