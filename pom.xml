@@ -89,7 +89,7 @@
 
     <!-- Core versions -->
     <sundrio.version>0.230.2</sundrio.version>
-    <okhttp.version>5.4.0</okhttp.version>
+    <okhttp.version>5.5.1</okhttp.version>
     <jackson.version>2.21.9</jackson.version>
     <jackson.bundle.version>${jackson.version}</jackson.bundle.version>
     <!-- fix as jackson-annotations version 2.20 was released, Refer: https://github.com/FasterXML/jackson-bom/blob/54f854ba1ce69c5827f8acf6d08ba2d7ce36233c/pom.xml#L53-L62 -->
@@ -98,7 +98,7 @@
     <maven-core.version>3.9.16</maven-core.version>
     <maven-plugin-annotations.version>3.15.2</maven-plugin-annotations.version>
     <vertx.version>4.5.31</vertx.version>
-    <vertx5.version>5.1.5</vertx5.version>
+    <vertx5.version>5.2.3</vertx5.version>
     <jandex.version>3.6.0</jandex.version>
     <snakeyaml.version>3.0.1</snakeyaml.version>
     <snakeyaml.bundle.version>2.5</snakeyaml.bundle.version> <!-- Transitive Jackson -->
