@@ -69,6 +69,43 @@ If you would rather take full control over the threading use KubernetesClientBui
 
 Finally, the fabric8 client will use 1 thread per PortForward and an additional thread per socket connection - this may be improved upon in the future.
 
+### How do I use hybrid post-quantum TLS?
+
+Kubernetes client delegates key exchange to the HTTP transport's TLS implementation. JDK 27 offers `X25519MLKEM768` by default.
+This TLS 1.3 group combines X25519 with ML-KEM-768 to establish the connection's encryption keys.
+The endpoint that terminates TLS must also support the group. Kubernetes 1.33 enabled it by default on the API server.
+[JEP 527](https://openjdk.org/jeps/527) · [Post-Quantum Cryptography in Kubernetes](https://kubernetes.io/blog/2025/07/18/pqc-in-k8s/#post-quantum-kems-in-kubernetes-an-unexpected-arrival)
+
+Initialize the client as usual with your kubeconfig or in-cluster credentials.
+
+```java
+import io.fabric8.kubernetes.client.KubernetesClient;
+import io.fabric8.kubernetes.client.KubernetesClientBuilder;
+
+try (KubernetesClient client = new KubernetesClientBuilder().build()) {
+  System.out.println(client.getKubernetesVersion().getGitVersion());
+}
+```
+
+The default settings also allow classical key exchange. To require hybrid key exchange with the example above,
+restrict Kubernetes client to TLS 1.3 and configure the JDK to offer only `X25519MLKEM768`.
+
+```sh
+java -Dkubernetes.tls.versions=TLSv1.3 \
+     -Djdk.tls.namedGroups=X25519MLKEM768 \
+     -jar my-app.jar
+```
+
+In JDK 27, `jdk.tls.namedGroups` applies to connections that use the JDK's TLS implementation throughout the JVM.
+With these settings, the handshake fails if the endpoint cannot negotiate the required group.
+If you use a different TLS provider, configure named groups through that provider. [JSSE reference guide](https://docs.oracle.com/en/java/javase/27/security/java-secure-socket-extension-jsse-reference-guide.html)
+
+To verify the negotiated group, add `-Djavax.net.debug=ssl:handshake` to the Java command and look for `X25519MLKEM768`
+in the `ServerHello` message's `key_share` extension. [JDK 27 release notes](https://www.oracle.com/java/technologies/javase/27-relnote-issues.html)
+
+IT tests verifies hybrid post-quantum TLS with Vert.x 5 (the default), Vert.x 4, JDK HTTP, OkHttp, and Jetty on Temurin JDK 27.
+[PostQuantumTlsIT.java](../kubernetes-itests/src/test/java/io/fabric8/kubernetes/PostQuantumTlsIT.java)
+
 ### Why does the first HTTPS request block / time out on a cold or CPU-throttled JVM?
 
 With the Vert.x HTTP clients (the default `kubernetes-httpclient-vertx-5` and `kubernetes-httpclient-vertx`), the Netty `SslContext`, `SslHandler` and `SSLEngine` are materialized lazily on the Vert.x event loop on the **first** TLS connection.
