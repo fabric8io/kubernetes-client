@@ -3,6 +3,7 @@
 ### 7.9-SNAPSHOT
 
 #### Dependency Upgrade
+* Fix #8197: bump okhttp.version from 5.4.0 to 5.5.1
 * Fix #8197: bump vertx5.version from 5.1.5 to 5.2.3
 
 ### 7.9.0 (2026-09-04)
