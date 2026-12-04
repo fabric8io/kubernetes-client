@@ -8,6 +8,7 @@
 * Fix #8105: requests hanging when a retry action, retry decision, or response cleanup throws an exception.
 * Fix #8197: (httpclient-jdk) when an HTTP proxy refuses to open the tunnel for an HTTPS request with a 407, the caller gets a response with that status instead of failing with `NullPointerException: Cannot invoke "AsyncBody.done()" because "asyncBody" is null`
 * Fix #8203: (httpclient-jdk) WebSockets close with 1000, or 1008 for codes like the 1002 of a protocol error, instead of failing with `IllegalArgumentException: statusCode` ("Queued close did not succeed") when a listener, like the watch, echoes a code the JDK can't send, such as the 1006 of a dropped connection
+* Fix #8139: (httpclient-okhttp) WebSockets answer the server's Close frame even when the listener doesn't, so port forwarding and custom listeners release the connection instead of waiting for the server to drop it
 
 #### Dependency Upgrade
 * Fix #8197: bump Vert.x 4 from 4.5.31 to 4.5.36 (CVE-2026-102467)
