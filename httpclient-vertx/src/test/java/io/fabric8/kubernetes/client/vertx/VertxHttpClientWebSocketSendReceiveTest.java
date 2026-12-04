@@ -17,11 +17,69 @@ package io.fabric8.kubernetes.client.vertx;
 
 import io.fabric8.kubernetes.client.http.AbstractWebSocketSendReceiveTest;
 import io.fabric8.kubernetes.client.http.HttpClient;
+import io.fabric8.kubernetes.client.http.WebSocket;
+import io.fabric8.mockwebserver.DefaultMockServer;
+import io.vertx.ext.web.client.WebClientOptions;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
-@SuppressWarnings("java:S2187")
+import java.net.URI;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
 public class VertxHttpClientWebSocketSendReceiveTest extends AbstractWebSocketSendReceiveTest {
   @Override
   protected HttpClient.Factory getHttpClientFactory() {
     return new VertxHttpClientFactory();
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @CsvSource({ "permessage-deflate, true", "deflate-frame, false" })
+  @DisplayName("Completes the WebSocket handshake and exchanges messages with compression enabled")
+  void sendAndReceiveWithCompression(String extension, boolean perMessage) throws Exception {
+    final DefaultMockServer server = getServer();
+    final String path = "/compression/" + extension;
+    final String message = "WebSocket compression test";
+    server.expect().withPath(path)
+        .andUpgradeToWebSocket()
+        .open()
+        .expect(message)
+        .andEmit("received")
+        .once()
+        .done()
+        .once();
+
+    final VertxHttpClientFactory factory = new VertxHttpClientFactory() {
+      @Override
+      protected void additionalConfig(WebClientOptions options) {
+        options.setTryUsePerMessageWebSocketCompression(perMessage);
+        options.setTryUsePerFrameWebSocketCompression(!perMessage);
+      }
+    };
+    try (HttpClient client = factory.newBuilder().build()) {
+      final CompletableFuture<String> received = new CompletableFuture<>();
+      final WebSocket socket = client.newWebSocketBuilder()
+          .uri(URI.create(server.url(path)))
+          .buildAsync(new WebSocket.Listener() {
+            @Override
+            public void onMessage(WebSocket webSocket, String text) {
+              received.complete(text);
+            }
+
+            @Override
+            public void onError(WebSocket webSocket, Throwable error) {
+              received.completeExceptionally(error);
+            }
+          }).get(10, TimeUnit.SECONDS);
+
+      assertThat(server.getLastRequest().getHeader("Sec-WebSocket-Extensions")).startsWith(extension);
+      assertThat(socket.send(ByteBuffer.wrap(message.getBytes(StandardCharsets.UTF_8)))).isTrue();
+      assertThat(received).succeedsWithin(10, TimeUnit.SECONDS).isEqualTo("received");
+    }
   }
 }

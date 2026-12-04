@@ -49,6 +49,10 @@ public abstract class AbstractWebSocketSendReceiveTest {
 
   protected abstract HttpClient.Factory getHttpClientFactory();
 
+  protected DefaultMockServer getServer() {
+    return server;
+  }
+
   @Test
   @DisplayName("send, emits a message to the server (the server responds to this message)")
   void sendEmitsMessageToWebSocketServer() throws Exception {
