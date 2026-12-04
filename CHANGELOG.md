@@ -4,7 +4,7 @@
 
 #### Dependency Upgrade
 * Fix #8197: bump okhttp.version from 5.4.0 to 5.5.1
-* Fix #8197: bump vertx5.version from 5.1.5 to 5.2.3
+* Fix #8247: bump Vert.x 5 from 5.1.5 to 5.2.3 to bring security fixes into the 7.9 patch release. Vert.x 5.1.10 addresses CVE-2026-102476, CVE-2026-102479, and CVE-2026-102467. The upgrade also includes the WebSocket decompression overflow fix introduced in 5.2.2 (eclipse-vertx/vert.x#6452) and the buffer and HTTP/2 security fixes in Netty 4.2.20.Final.
 
 ### 7.9.0 (2026-09-04)
 
