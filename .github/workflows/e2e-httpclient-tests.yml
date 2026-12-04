@@ -101,13 +101,57 @@ jobs:
             -Dtest=PostQuantumTlsIT -Dsurefire.failIfNoSpecifiedTests=false \
             -Djdk.tls.namedGroups=X25519MLKEM768 -Dfabric8.test.hybridTlsOnlyServer=true test
       - name: Verify all hybrid TLS tests ran
+        id: verify_hybrid_tls
+        if: ${{ !cancelled() }}
         run: |
           python3 - <<'PY'
-          from xml.etree.ElementTree import parse
+          import os
+          from pathlib import Path
+          from xml.etree.ElementTree import ParseError, parse
 
-          report = parse('kubernetes-itests/target/surefire-reports/TEST-io.fabric8.kubernetes.PostQuantumTlsIT.xml')
-          expected = {'authenticatesOverHybridTls', 'listsPodsOverHybridTls', 'rejectsClassicalKeyExchange'}
-          ran = {case.attrib['name'] for case in report.findall('testcase') if case.find('skipped') is None}
-          if not expected <= ran:
-              raise SystemExit(f'Expected hybrid TLS tests to run: {sorted(expected - ran)}')
+          report_path = Path(os.environ['IT_MODULE']) / 'target/surefire-reports/TEST-io.fabric8.kubernetes.PostQuantumTlsIT.xml'
+          results = dict.fromkeys((
+              'authenticatesOverHybridTls',
+              'listsPodsOverHybridTls',
+              'rejectsClassicalKeyExchange',
+          ), 'Missing')
+          try:
+              cases = parse(report_path).findall('testcase')
+          except (OSError, ParseError) as error:
+              print(f'Could not read the hybrid TLS test report ({error})')
+              cases = []
+
+          for case in cases:
+              name = case.get('name')
+              if name not in results:
+                  continue
+              if case.find('failure') is not None or case.find('error') is not None:
+                  results[name] = 'Failed'
+              elif case.find('skipped') is not None:
+                  results[name] = 'Skipped'
+              else:
+                  results[name] = 'Passed'
+
+          with Path(os.environ['GITHUB_OUTPUT']).open('a', encoding='utf-8') as outputs:
+              for name, result in results.items():
+                  print(f'{name}={result}', file=outputs)
+
+          incomplete = [f'{name} ({result})' for name, result in results.items() if result != 'Passed']
+          if incomplete:
+              raise SystemExit('Hybrid TLS tests did not pass (' + ', '.join(incomplete) + ')')
           PY
+      - name: Publish hybrid TLS job summary
+        if: ${{ !cancelled() }}
+        env:
+          HTTP_CLIENT: ${{ matrix.httpclient }}
+          AUTHENTICATION_RESULT: ${{ steps.verify_hybrid_tls.outputs.authenticatesOverHybridTls }}
+          POD_LIST_RESULT: ${{ steps.verify_hybrid_tls.outputs.listsPodsOverHybridTls }}
+          CLASSICAL_REJECTION_RESULT: ${{ steps.verify_hybrid_tls.outputs.rejectsClassicalKeyExchange }}
+        run: |
+          {
+            printf '### Hybrid TLS (%s)\n\n' "$HTTP_CLIENT"
+            printf '| Test | Result |\n| --- | --- |\n'
+            printf '| Authenticate over hybrid TLS | %s |\n' "${AUTHENTICATION_RESULT:-Missing}"
+            printf '| List Pods over hybrid TLS | %s |\n' "${POD_LIST_RESULT:-Missing}"
+            printf '| Reject a classical-only handshake | %s |\n' "${CLASSICAL_REJECTION_RESULT:-Missing}"
+          } >> "$GITHUB_STEP_SUMMARY"
