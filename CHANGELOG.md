@@ -4,6 +4,7 @@
 
 #### Bugs
 * Fix #8152: (httpclient-vertx, httpclient-vertx-5, httpclient-jdk) WebSockets send a ping every `Config#websocketPingInterval` (30s by default), like OkHttp already did, so load balancers that close idle connections no longer drop quiet watches
+* Fix #8203: (httpclient-jdk) WebSockets close with 1000, or 1008 for codes like the 1002 of a protocol error, instead of failing with `IllegalArgumentException: statusCode` ("Queued close did not succeed") when a listener, like the watch, echoes a code the JDK can't send, such as the 1006 of a dropped connection
 
 #### Dependency Upgrade
 * Fix #8197: bump okhttp.version from 5.4.0 to 5.5.1
