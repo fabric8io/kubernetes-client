@@ -5,6 +5,7 @@
 #### Bugs
 * Fix #8152: (httpclient-vertx, httpclient-vertx-5, httpclient-jdk) WebSockets send a ping every `Config#websocketPingInterval` (30s by default), like OkHttp already did, so load balancers that close idle connections no longer drop quiet watches
 * Fix #8264: (httpclient-vertx) WebSockets connect on Vert.x 4.5.35 or later when per-message or per-frame compression is enabled through `VertxHttpClientFactory.additionalConfig`.
+* Fix #8105: requests hanging when a retry action, retry decision, or response cleanup throws an exception.
 
 #### Dependency Upgrade
 * Fix #8197: bump Vert.x 4 from 4.5.31 to 4.5.36 (CVE-2026-102467)
