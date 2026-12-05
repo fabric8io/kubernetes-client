@@ -4,6 +4,7 @@
 
 #### Bugs
 * Fix #8152: (httpclient-vertx, httpclient-vertx-5, httpclient-jdk) WebSockets send a ping every `Config#websocketPingInterval` (30s by default), like OkHttp already did, so load balancers that close idle connections no longer drop quiet watches
+* Fix #8139: (httpclient-okhttp) WebSockets answer the server's Close frame even when the listener doesn't, so port forwarding and custom listeners release the connection instead of waiting for the server to drop it
 
 #### Dependency Upgrade
 * Fix #8197: bump okhttp.version from 5.4.0 to 5.5.1
