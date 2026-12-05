@@ -3,12 +3,14 @@
 ### 7.9-SNAPSHOT
 
 #### Bugs
+* Fix #8152: (httpclient-vertx, httpclient-vertx-5, httpclient-jdk) WebSockets send a ping every `Config#websocketPingInterval` (30s by default), like OkHttp already did, so load balancers that close idle connections no longer drop quiet watches
 * Fix #8264: (httpclient-vertx) WebSockets connect on Vert.x 4.5.35 or later when per-message or per-frame compression is enabled through `VertxHttpClientFactory.additionalConfig`.
 
 #### Dependency Upgrade
 * Fix #8197: bump Vert.x 4 from 4.5.31 to 4.5.36 (CVE-2026-102467)
 * Fix #8197: bump okhttp.version from 5.4.0 to 5.5.1
 * Fix #8247: bump Vert.x 5 from 5.1.5 to 5.2.3 to bring security fixes into the 7.9 patch release. Vert.x 5.1.10 addresses CVE-2026-102476, CVE-2026-102479, and CVE-2026-102467. The upgrade also includes the WebSocket decompression overflow fix introduced in 5.2.2 (eclipse-vertx/vert.x#6452) and the buffer and HTTP/2 security fixes in Netty 4.2.20.Final.
+* Fix #8197: bump Jackson from 2.21.4 to 2.21.9
 
 ### 7.9.0 (2026-09-04)
 

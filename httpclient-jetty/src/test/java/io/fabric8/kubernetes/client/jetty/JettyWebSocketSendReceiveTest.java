@@ -17,11 +17,19 @@ package io.fabric8.kubernetes.client.jetty;
 
 import io.fabric8.kubernetes.client.http.AbstractWebSocketSendReceiveTest;
 import io.fabric8.kubernetes.client.http.HttpClient;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 @SuppressWarnings("java:S2187")
 public class JettyWebSocketSendReceiveTest extends AbstractWebSocketSendReceiveTest {
   @Override
   protected HttpClient.Factory getHttpClientFactory() {
     return new JettyHttpClientFactory();
+  }
+
+  @Override
+  @Test
+  @Disabled("WebSocket ping support was deferred for Jetty 11 in the 7.9 backport")
+  protected void idleWebSocketSendsPingsAtConfiguredInterval() {
   }
 }
