@@ -30,6 +30,7 @@ import java.net.ProtocolException;
 import java.nio.ByteBuffer;
 import java.time.Duration;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 
 class VertxWebSocket implements WebSocket {
 
@@ -82,18 +83,23 @@ class VertxWebSocket implements WebSocket {
    * Sends a ping frame every {@code interval} so that proxies and load balancers don't drop the connection
    * while it's idle (e.g. a watch on resources that don't change).
    * <p>
-   * The timer is cancelled when the WebSocket closes, or on the first tick after it closed if the close
-   * happened before the close handler was registered.
+   * Each ping arms the timer for the next one, so after an event-loop stall the pings keep {@code interval} between
+   * them instead of the missed ones going out back-to-back, as with {@link Vertx#setPeriodic}. The pending timer is
+   * cancelled when the WebSocket closes, and a tick after the close neither pings nor arms another timer.
    */
   void startPings(Vertx vertx, Duration interval) {
-    final long timerId = vertx.setPeriodic(interval.toMillis(), id -> {
-      if (ws.isClosed()) {
-        vertx.cancelTimer(id);
-      } else {
+    final AtomicLong timerId = new AtomicLong();
+    schedulePing(vertx, interval.toMillis(), timerId);
+    ws.closeHandler(v -> vertx.cancelTimer(timerId.get()));
+  }
+
+  private void schedulePing(Vertx vertx, long delay, AtomicLong timerId) {
+    timerId.set(vertx.setTimer(delay, id -> {
+      if (!ws.isClosed()) {
         ws.writePing(Buffer.buffer());
+        schedulePing(vertx, delay, timerId);
       }
-    });
-    ws.closeHandler(v -> vertx.cancelTimer(timerId));
+    }));
   }
 
   @Override
