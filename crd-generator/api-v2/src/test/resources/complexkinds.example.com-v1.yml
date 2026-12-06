@@ -30,11 +30,9 @@ spec:
   - additionalPrinterColumns:
     - jsonPath: ".status.message"
       name: "MESSAGE"
-      priority: 0
       type: "string"
     - jsonPath: ".status.state"
       name: "State"
-      priority: 0
       type: "string"
     name: "v1"
     schema:

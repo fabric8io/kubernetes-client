@@ -531,7 +531,6 @@ The CRD generator will add `additionalPrinterColumns`:
          - additionalPrinterColumns:
            - jsonPath: ".metadata.creationTimestamp"
              name: "Age"
-             priority: 0
              type: "date"
 ```
 

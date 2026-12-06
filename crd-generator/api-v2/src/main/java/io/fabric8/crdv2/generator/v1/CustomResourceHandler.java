@@ -80,7 +80,7 @@ public class CustomResourceHandler extends AbstractCustomResourceHandler {
             .withJsonPath(path)
             .withFormat(Utils.isNotNullOrEmpty(format) ? format : null)
             .withDescription(Utils.isNotNullOrEmpty(description) ? description : null)
-            .withPriority(priority)
+            .withPriority(priority != 0 ? priority : null)
             .endAdditionalPrinterColumn();
       }
     });
