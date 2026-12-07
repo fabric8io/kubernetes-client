@@ -39,7 +39,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.net.URI;
-import java.net.URISyntaxException;
 import java.time.Duration;
 import java.util.Collections;
 import java.util.List;
@@ -107,12 +106,21 @@ public class JettyHttpClientBuilder
       // The WebSocket client runs on its own HttpClient, so it needs the proxy configured separately. Without it
       // exec/attach/portForward and WebSocket-backed watches dial the API server directly and bypass the proxy.
       final HttpClient wsHttpClient = sharedWebSocketClient.getHttpClient();
+      final String[] userPassword = decodeBasicCredentials(this.proxyAuthorization);
       // Jetty allows for the differentiation of proxy being secure separately from the destination,
       // but we'll always set that flag to false
       switch (proxyType) {
         case HTTP:
           sharedHttpClient.getProxyConfiguration().addProxy(new HttpProxy(address, false));
           wsHttpClient.getProxyConfiguration().addProxy(new HttpProxy(address, false));
+          if (userPassword != null) {
+            // Each client has its own authentication store
+            final URI proxyUri = URI.create("http://" + address.asString());
+            sharedHttpClient.getAuthenticationStore().addAuthentication(
+                new BasicAuthentication(proxyUri, Authentication.ANY_REALM, userPassword[0], userPassword[1]));
+            wsHttpClient.getAuthenticationStore().addAuthentication(
+                new BasicAuthentication(proxyUri, Authentication.ANY_REALM, userPassword[0], userPassword[1]));
+          }
           break;
         case SOCKS4:
           sharedHttpClient.getProxyConfiguration().addProxy(new Socks4Proxy(address, false));
@@ -125,20 +133,10 @@ public class JettyHttpClientBuilder
         default:
           throw new KubernetesClientException("Unsupported proxy type");
       }
-      final String[] userPassword = decodeBasicCredentials(this.proxyAuthorization);
-      if (userPassword != null) {
-        URI proxyUri;
-        try {
-          proxyUri = new URI("http://" + proxyAddress.getHostString() + ":" + proxyAddress.getPort());
-        } catch (URISyntaxException e) {
-          throw KubernetesClientException.launderThrowable(e);
-        }
-        sharedHttpClient.getAuthenticationStore()
-            .addAuthentication(new BasicAuthentication(proxyUri, Authentication.ANY_REALM, userPassword[0], userPassword[1]));
-        wsHttpClient.getAuthenticationStore()
-            .addAuthentication(new BasicAuthentication(proxyUri, Authentication.ANY_REALM, userPassword[0], userPassword[1]));
-      } else {
-        addProxyAuthInterceptor();
+      if (userPassword == null) {
+        // Over HTTP/1.1 (preferHttp11), Jetty sends plain http requests and WebSocket upgrades to the proxy in absolute
+        // form. With HTTP/2 it would tunnel them, and the header would reach the API server
+        addPlainHttpProxyAuthInterceptor(false);
       }
     }
     clientFactory.additionalConfig(sharedHttpClient, sharedWebSocketClient);
