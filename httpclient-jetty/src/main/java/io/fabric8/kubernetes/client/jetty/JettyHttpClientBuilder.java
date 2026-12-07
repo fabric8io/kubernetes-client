@@ -85,8 +85,8 @@ public class JettyHttpClientBuilder
       final List<SNIServerName> sniServerNames = Collections.singletonList(new SNIHostName(tlsServerName));
       sslContextFactory.setSNIProvider((sslEngine, serverNames) -> sniServerNames);
     }
-    HttpClient sharedHttpClient = new HttpClient(newTransport(sslContextFactory, preferHttp11));
-    WebSocketClient sharedWebSocketClient = new WebSocketClient(new HttpClient(newTransport(sslContextFactory, preferHttp11)));
+    HttpClient sharedHttpClient = newHttpClient(sslContextFactory, preferHttp11);
+    WebSocketClient sharedWebSocketClient = new WebSocketClient(newHttpClient(sslContextFactory, preferHttp11));
     sharedWebSocketClient.setMaxBinaryMessageSize(MAX_WS_MESSAGE_SIZE);
     // the api-server does not seem to fragment messages, so the frames can be very large
     sharedWebSocketClient.setMaxFrameSize(MAX_WS_MESSAGE_SIZE);
@@ -141,6 +141,26 @@ public class JettyHttpClientBuilder
     }
     clientFactory.additionalConfig(sharedHttpClient, sharedWebSocketClient);
     return new JettyHttpClient(this, sharedHttpClient, sharedWebSocketClient);
+  }
+
+  private static HttpClient newHttpClient(SslContextFactory.Client sslContextFactory, boolean preferHttp11) {
+    return new TunnelAwareHttpClient(newTransport(sslContextFactory, preferHttp11));
+  }
+
+  private static final class TunnelAwareHttpClient extends HttpClient {
+
+    private TunnelAwareHttpClient(HttpClientTransport transport) {
+      super(transport);
+      // Jetty names the client (and its threads) after the class, keep the name a plain HttpClient has
+      setName(HttpClient.class.getSimpleName() + "@" + Integer.toHexString(hashCode()));
+    }
+
+    @Override
+    protected void doStart() throws Exception {
+      super.doStart();
+      // HttpClient#doStart registers the default handler, this one replaces it (same name)
+      getProtocolHandlers().put(new TunnelAwareProxyAuthenticationProtocolHandler(this));
+    }
   }
 
   private static HttpClientTransport newTransport(SslContextFactory.Client sslContextFactory, boolean preferHttp11) {

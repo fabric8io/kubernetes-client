@@ -79,6 +79,15 @@ class JettyHttpClientBuilderTest {
   }
 
   @Test
+  @DisplayName("build, names the HTTP and WS clients (and so their threads) like a plain Jetty HttpClient")
+  void underlyingHttpAndWsClientsNamedLikeJettyHttpClient() {
+    try (var client = factory.newBuilder().build()) {
+      assertThat(List.of(client.getJetty().getName(), client.getJettyWs().getHttpClient().getName()))
+          .allMatch(name -> name.matches("HttpClient@[0-9a-f]+"));
+    }
+  }
+
+  @Test
   @DisplayName("build, creates a WS client with disabled Idle timeout")
   void generatedWSClientHasDisabledIdleTimeout() {
     try (var client = factory.newBuilder().build()) {
