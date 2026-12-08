@@ -17,6 +17,10 @@ package io.fabric8.kubernetes.client.okhttp;
 
 import io.fabric8.kubernetes.client.http.HttpClient;
 import io.fabric8.kubernetes.client.http.WebSocket;
+import io.fabric8.mockwebserver.MockWebServer;
+import io.fabric8.mockwebserver.http.MockResponse;
+import io.fabric8.mockwebserver.http.Response;
+import io.fabric8.mockwebserver.http.WebSocketListener;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -68,6 +72,44 @@ class OkHttpWebSocketImplTest {
         // Then
         assertThat(clientReceivedClose).succeedsWithin(10, TimeUnit.SECONDS).isEqualTo(1005);
         assertThat(serverReceivedCloseCode).succeedsWithin(10, TimeUnit.SECONDS).isEqualTo(1000);
+      }
+    }
+  }
+
+  @Test
+  @DisplayName("a Close reply the listener sends in onClose is the one the server receives, not the adapter's 1000")
+  void listenerCloseReplyTakesPrecedenceOverAdapterReply() throws Exception {
+    final CompletableFuture<Integer> serverReceivedCloseCode = new CompletableFuture<>();
+    try (MockWebServer mockWebServer = new MockWebServer()) {
+      // Given a server that closes the WebSocket right after the handshake
+      mockWebServer.enqueue(new MockResponse().withWebSocketUpgrade(new WebSocketListener() {
+        @Override
+        public void onOpen(io.fabric8.mockwebserver.http.WebSocket webSocket, Response response) {
+          webSocket.close(1000, "server closing");
+        }
+
+        @Override
+        public void onClosing(io.fabric8.mockwebserver.http.WebSocket webSocket, int code, String reason) {
+          serverReceivedCloseCode.complete(code);
+        }
+      }));
+      try (HttpClient client = new OkHttpClientFactory().newBuilder().build()) {
+        // When the listener answers the server's Close with its own code
+        client.newWebSocketBuilder()
+            .uri(mockWebServer.url("/").uri())
+            .buildAsync(new WebSocket.Listener() {
+              @Override
+              public void onClose(WebSocket webSocket, int code, String reason) {
+                webSocket.sendClose(4000, "listener");
+              }
+
+              @Override
+              public void onError(WebSocket webSocket, Throwable error) {
+                serverReceivedCloseCode.completeExceptionally(error);
+              }
+            }).get(10L, TimeUnit.SECONDS);
+        // Then
+        assertThat(serverReceivedCloseCode).succeedsWithin(10, TimeUnit.SECONDS).isEqualTo(4000);
       }
     }
   }
