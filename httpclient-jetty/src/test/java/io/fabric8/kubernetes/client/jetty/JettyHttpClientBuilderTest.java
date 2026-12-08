@@ -250,6 +250,32 @@ class JettyHttpClientBuilderTest {
   }
 
   @Test
+  @DisplayName("proxyType SOCKS5 with basic proxyAuthorization, registers no HTTP proxy authentication on either transport (a SOCKS proxy never answers with a 407)")
+  void socks5ProxyRegistersNoHttpProxyAuthentication() {
+    try (var client = factory.newBuilder()
+        .proxyType(ProxyType.SOCKS5)
+        .proxyAddress(PROXY_ADDRESS)
+        .proxyAuthorization(basicCredentials("user", "pass"))
+        .build()) {
+      final URI proxyUri = URI.create("http://" + PROXY_ORIGIN);
+      assertThat(List.of(client.getJetty(), client.getJettyWs().getHttpClient()))
+          .allSatisfy(httpClient -> assertThat(httpClient.getAuthenticationStore()
+              .findAuthentication("Basic", proxyUri, Authentication.ANY_REALM)).isNull());
+    }
+  }
+
+  @Test
+  @DisplayName("proxyAuthorization with decodable Basic credentials, doesn't add a Proxy-Authorization request header, which HTTPS requests would carry through the tunnel")
+  void decodableProxyCredentialsAddNoProxyAuthorizationInterceptor() {
+    final var builder = factory.newBuilder()
+        .proxyAddress(PROXY_ADDRESS)
+        .proxyAuthorization(basicCredentials("user", "pa:ss"));
+    try (var ignored = builder.build()) {
+      assertThat(builder.getInterceptors()).doesNotContainKey("PROXY-AUTH");
+    }
+  }
+
+  @Test
   @DisplayName("proxyType DIRECT, leaves both transports unproxied even when an address is set")
   void directProxyLeavesBothTransportsUnproxied() {
     try (var client = factory.newBuilder().proxyType(ProxyType.DIRECT).proxyAddress(PROXY_ADDRESS).build()) {

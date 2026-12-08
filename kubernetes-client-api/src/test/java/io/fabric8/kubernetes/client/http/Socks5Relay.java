@@ -31,14 +31,14 @@ import java.util.concurrent.atomic.AtomicInteger;
 /**
  * A SOCKS5 proxy (RFC 1928, no authentication) that relays every CONNECT to a single origin, whatever address it names.
  */
-final class Socks5Relay implements Closeable {
+public final class Socks5Relay implements Closeable {
 
   private final ServerSocket serverSocket;
   private final ExecutorService executor = Executors.newCachedThreadPool();
   private final Queue<Socket> sockets = new ConcurrentLinkedQueue<>();
   private final AtomicInteger connectCount = new AtomicInteger();
 
-  Socks5Relay(int originPort) throws IOException {
+  public Socks5Relay(int originPort) throws IOException {
     serverSocket = new ServerSocket(0, 50, InetAddress.getLoopbackAddress());
     executor.execute(() -> {
       while (!serverSocket.isClosed()) {
@@ -52,11 +52,11 @@ final class Socks5Relay implements Closeable {
     });
   }
 
-  int getPort() {
+  public int getPort() {
     return serverSocket.getLocalPort();
   }
 
-  int getConnectCount() {
+  public int getConnectCount() {
     return connectCount.get();
   }
 
