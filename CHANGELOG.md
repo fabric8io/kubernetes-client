@@ -15,6 +15,7 @@
 * Fix #8134: (httpclient-vertx-5) Proxy credentials that aren't `Basic user:password` are sent to the HTTP proxy by Vert.x, on the CONNECT too, so HTTPS and WebSocket requests through a proxy that requires them work, and they no longer reach the API server
 * Fix #8134: (httpclient-okhttp) A 407 from the API server (through `pods/proxy` for example) is no longer answered with the proxy credentials, which went through the proxy tunnel to it, and credentials the proxy rejected aren't sent again
 * Fix #8134: (httpclient-jetty) Proxy credentials that aren't `Basic user:password` are only added as a `Proxy-Authorization` header to the plain HTTP requests and WebSocket upgrades an HTTP proxy reads. HTTPS and WSS requests, and requests through a SOCKS proxy, carried them to the API server
+* Fix #8278: (httpclient-jetty) A 407 from the API server (through `pods/proxy` for example) is no longer answered with the `Basic` proxy credentials, which went through the proxy tunnel to it. Only a 407 from the proxy is answered, like Jetty 12 does
 
 #### Dependency Upgrade
 * Fix #8197: bump Vert.x 4 from 4.5.31 to 4.5.36 (CVE-2026-102467)
