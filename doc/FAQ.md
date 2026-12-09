@@ -175,6 +175,21 @@ KubernetesClient loads proxy URL from the following sources (in decreasing order
 
 URLs with `http`, `https`, and `socks5` schemes are supported.
 
+### Why does the JDK HTTP client fail to authenticate with my HTTPS proxy?
+
+With `kubernetes-httpclient-jdk`, requests to an HTTPS API server go through the proxy in a CONNECT tunnel.
+By default, the JDK HttpClient drops `Basic` credentials from that CONNECT (`jdk.http.auth.tunneling.disabledSchemes=Basic` in the JDK's `net.properties`),
+so a proxy that requires them answers `407 Proxy Authentication Required`.
+
+Clear the property when you start the JVM:
+
+```
+-Djdk.http.auth.tunneling.disabledSchemes=
+```
+
+The JDK reads it once, before its first HTTP request, so set it on the command line rather than at runtime.
+The other HTTP client implementations don't need it.
+
 ### Optimistic Locking Behavior
 
 Unfortunately it's a little complicated as it depends on what operation you are doing - we'll work towards ensuring the Javadocs are as informative as possible.
