@@ -19,6 +19,7 @@ import io.fabric8.mockwebserver.http.RecordedRequest;
 import io.fabric8.mockwebserver.http.Response;
 import io.fabric8.mockwebserver.http.WebSocketListener;
 import io.vertx.core.Handler;
+import io.vertx.core.Vertx;
 import io.vertx.core.http.ServerWebSocket;
 import io.vertx.core.http.WebSocketBase;
 
@@ -70,11 +71,18 @@ public class ServerWebSocketHandler implements Handler<ServerWebSocket> {
       serverWebSocket.fetch(1);
     });
     // use end, not close, because close is processed immediately vs. end is in frame order
-    serverWebSocket.endHandler(v -> wsListener.onClosed(
-        mockWebSocket,
-        serverWebSocket.closeStatusCode() == null ? WEBSOCKET_CLOSE_CODE_SERVER_ERROR
-            : serverWebSocket.closeStatusCode(),
-        serverWebSocket.closeReason()));
-    serverWebSocket.exceptionHandler(err -> wsListener.onFailure(mockWebSocket, err, response));
+    // Terminal listeners may wait for pending writes, which need the event loop to keep running.
+    serverWebSocket.endHandler(v -> Vertx.currentContext().executeBlocking(() -> {
+      wsListener.onClosed(
+          mockWebSocket,
+          serverWebSocket.closeStatusCode() == null ? WEBSOCKET_CLOSE_CODE_SERVER_ERROR
+              : serverWebSocket.closeStatusCode(),
+          serverWebSocket.closeReason());
+      return null;
+    }));
+    serverWebSocket.exceptionHandler(err -> Vertx.currentContext().executeBlocking(() -> {
+      wsListener.onFailure(mockWebSocket, err, response);
+      return null;
+    }));
   }
 }
