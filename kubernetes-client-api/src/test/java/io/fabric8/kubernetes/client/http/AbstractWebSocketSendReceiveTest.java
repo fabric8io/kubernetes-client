@@ -85,6 +85,7 @@ public abstract class AbstractWebSocketSendReceiveTest {
             @Override
             public void onMessage(WebSocket webSocket, String text) {
               assertTrue(receivedText.offer(text));
+              webSocket.request();
             }
           }).get(10L, TimeUnit.SECONDS);
       // When
@@ -222,7 +223,7 @@ public abstract class AbstractWebSocketSendReceiveTest {
 
   @Test
   @DisplayName("an idle WebSocket of a client configured with Config#websocketPingInterval, and of clients derived from it, keeps sending ping frames and still receives messages after them")
-  protected void idleWebSocketSendsPingsAtConfiguredInterval() throws Exception {
+  void idleWebSocketSendsPingsAtConfiguredInterval() throws Exception {
     final CountDownLatch pings = new CountDownLatch(2);
     try (MockWebServer mockWebServer = new MockWebServer()) {
       // Given

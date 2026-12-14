@@ -36,7 +36,7 @@ import java.util.concurrent.Executors;
  * It answers a CONNECT itself and tunnels what follows, recording it, and passes any other (absolute-form) request on
  * as is.
  */
-public final class TunnelingProxy implements Closeable {
+final class TunnelingProxy implements Closeable {
 
   private final ServerSocket serverSocket;
   private final ExecutorService executor = Executors.newCachedThreadPool();
@@ -44,7 +44,7 @@ public final class TunnelingProxy implements Closeable {
   private final Queue<String> requestHeads = new ConcurrentLinkedQueue<>();
   private final ByteArrayOutputStream tunneled = new ByteArrayOutputStream();
 
-  public TunnelingProxy(int originPort) throws IOException {
+  TunnelingProxy(int originPort) throws IOException {
     serverSocket = new ServerSocket(0, 50, InetAddress.getLoopbackAddress());
     executor.execute(() -> {
       while (!serverSocket.isClosed()) {
@@ -58,12 +58,12 @@ public final class TunnelingProxy implements Closeable {
     });
   }
 
-  public int getPort() {
+  int getPort() {
     return serverSocket.getLocalPort();
   }
 
   /** The head of the first request of every connection, a CONNECT for the tunneled ones. */
-  public List<String> getRequestHeads() {
+  List<String> getRequestHeads() {
     return List.copyOf(requestHeads);
   }
 

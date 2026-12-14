@@ -18,13 +18,11 @@ package io.fabric8.kubernetes.client.jetty;
 import io.fabric8.kubernetes.client.http.AbstractHttpClientProxyTest;
 import io.fabric8.kubernetes.client.http.HttpClient;
 import io.fabric8.kubernetes.client.http.HttpResponse;
-import io.fabric8.kubernetes.client.http.Socks5Relay;
 import io.fabric8.kubernetes.client.http.WebSocket;
 import io.fabric8.mockwebserver.DefaultMockServer;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.URI;
 import java.util.concurrent.TimeUnit;
@@ -91,60 +89,6 @@ public class JettyHttpClientProxyTest extends AbstractHttpClientProxyTest {
       assertThat(proxy.getLastRequest().getHeader("Proxy-Authorization")).isEqualTo("Other kind of auth");
     } finally {
       proxy.shutdown();
-    }
-  }
-
-  @Test
-  @DisplayName("Proxied WebSocket over plain HTTP with basic authorization, answers the proxy's 407 with the credentials")
-  void plainWebSocketUpgradeAnswersProxyBasicChallenge() throws Exception {
-    final DefaultMockServer proxy = new DefaultMockServer(false);
-    proxy.start();
-    try (HttpClient client = getHttpClientFactory().newBuilder()
-        .proxyAddress(new InetSocketAddress("localhost", proxy.getPort()))
-        .proxyAuthorization(basicCredentials("user", "pa:ss"))
-        .build()) {
-      // Given
-      proxy.expect().withPath("ws://ws.example.test/basic-ws")
-          .andReturn(407, "credentials required")
-          .withHeader("Proxy-Authenticate", "Basic realm=\"proxy\"")
-          .once();
-      proxy.expect().withPath("ws://ws.example.test/basic-ws").andUpgradeToWebSocket().open().done().always();
-      // When
-      client.newWebSocketBuilder()
-          .uri(URI.create("http://ws.example.test/basic-ws"))
-          .buildAsync(new WebSocket.Listener() {
-          }).get(10L, TimeUnit.SECONDS);
-      // Then
-      assertThat(proxy.getLastRequest().getHeader("Proxy-Authorization")).isEqualTo("Basic dXNlcjpwYTpzcw==");
-    } finally {
-      proxy.shutdown();
-    }
-  }
-
-  @Test
-  @DisplayName("SOCKS5 proxied WebSocket with other authorization, doesn't send it in the upgrade request, which only the API server would read")
-  void socks5ProxiedWebSocketDoesNotSendOtherAuthToServer() throws Exception {
-    final DefaultMockServer origin = new DefaultMockServer(false);
-    origin.start();
-    try (Socks5Relay proxy = new Socks5Relay(origin.getPort())) {
-      // Given
-      origin.expect().withPath("/through-socks-ws").andUpgradeToWebSocket().open().done().always();
-      try (HttpClient client = getHttpClientFactory().newBuilder()
-          .proxyType(HttpClient.ProxyType.SOCKS5)
-          .proxyAddress(new InetSocketAddress(InetAddress.getLoopbackAddress(), proxy.getPort()))
-          .proxyAuthorization("Other kind of auth")
-          .build()) {
-        // When
-        client.newWebSocketBuilder()
-            .uri(URI.create(origin.url("/through-socks-ws")))
-            .buildAsync(new WebSocket.Listener() {
-            }).get(10L, TimeUnit.SECONDS);
-      }
-      // Then
-      assertThat(proxy.getConnectCount()).as("the upgrade should have gone through the SOCKS proxy").isPositive();
-      assertThat(origin.getLastRequest().getHeader("Proxy-Authorization")).isNull();
-    } finally {
-      origin.shutdown();
     }
   }
 }

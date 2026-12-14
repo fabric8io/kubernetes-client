@@ -10,7 +10,6 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import io.fabric8.kubernetes.api.builder.Editable;
 import io.fabric8.kubernetes.api.model.Container;
 import io.fabric8.kubernetes.api.model.ContainerPort;
@@ -29,13 +28,15 @@ import io.sundr.builder.annotations.BuildableReference;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import lombok.experimental.Accessors;
+import tools.jackson.databind.annotation.JsonDeserialize;
 
 /**
  * GatewaySpecAddress describes an address that can be bound to a Gateway.
  */
-@JsonDeserialize(using = com.fasterxml.jackson.databind.JsonDeserializer.None.class)
+@JsonDeserialize(using = tools.jackson.databind.ValueDeserializer.None.class)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
+    "routability",
     "type",
     "value"
 })
@@ -64,6 +65,8 @@ import lombok.experimental.Accessors;
 public class GatewaySpecAddress implements Editable<GatewaySpecAddressBuilder>, KubernetesResource
 {
 
+    @JsonProperty("routability")
+    private String routability;
     @JsonProperty("type")
     private String type;
     @JsonProperty("value")
@@ -77,10 +80,27 @@ public class GatewaySpecAddress implements Editable<GatewaySpecAddressBuilder>, 
     public GatewaySpecAddress() {
     }
 
-    public GatewaySpecAddress(String type, String value) {
+    public GatewaySpecAddress(String routability, String type, String value) {
         super();
+        this.routability = routability;
         this.type = type;
         this.value = value;
+    }
+
+    /**
+     * Routability specifies the requested reachability scope of this address. Valid values are empty, `Cluster`, or a prefixed implementation-specific value. The `k8s.io` domain and all its subdomains are reserved. When unset or empty, this field uses the implementation's default routability behavior.<br><p> <br><p> Support: Extended<br><p> <br><p> &lt;gateway:experimental&gt;
+     */
+    @JsonProperty("routability")
+    public String getRoutability() {
+        return routability;
+    }
+
+    /**
+     * Routability specifies the requested reachability scope of this address. Valid values are empty, `Cluster`, or a prefixed implementation-specific value. The `k8s.io` domain and all its subdomains are reserved. When unset or empty, this field uses the implementation's default routability behavior.<br><p> <br><p> Support: Extended<br><p> <br><p> &lt;gateway:experimental&gt;
+     */
+    @JsonProperty("routability")
+    public void setRoutability(String routability) {
+        this.routability = routability;
     }
 
     /**
