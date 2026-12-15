@@ -15,6 +15,7 @@
 * Fix #8237: (kubernetes-model-common) `Jackson2JdkTypesModule` keeps writing `Locale` map keys as `zh_TW_#Hant` and reading `und` as the root locale with Jackson 3.2.4 and 3.3
 * Fix #8239: (crd-generator) `org.w3c.dom.Node` properties keep the schema that accepts any value on Jackson 3.3, which describes them as strings
 * Fix #8264: (httpclient-vertx) WebSockets with per-message or per-frame compression enabled through `VertxHttpClientFactory.additionalConfig` connect again with Vert.x 4.5.35 or later, instead of never completing with `maxAllocation : -2147483137 (expected: >= 0)` logged
+* Fix #8284: (bom-generator-plugin) Both Kubernetes client BOMs now exclude modules that set `maven.deploy.skip` to `true`
 
 #### Improvements
 * Fix #8180: (kubernetes-client-api) Optimized `Utils.convertSystemPropertyNameToEnvVar`.

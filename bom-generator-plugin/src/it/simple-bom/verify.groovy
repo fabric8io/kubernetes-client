@@ -52,12 +52,13 @@ assert bom.scm.url.text() == "https://github.com/test/test-project/" : "SCM url 
 assert bom.distributionManagement.snapshotRepository.id.text() == "snapshots" : "Snapshot repo id should match"
 assert bom.distributionManagement.snapshotRepository.url.text() == "https://repo.example.com/snapshots/" : "Snapshot repo url should match"
 
-// Verify dependency management includes all reactor modules
+// Verify dependency management includes only published reactor modules
 def deps = bom.dependencyManagement.dependencies.dependency
 def artifactIds = deps.collect { it.artifactId.text() }
 assert artifactIds.contains("module-a") : "BOM should include module-a"
 assert artifactIds.contains("module-b") : "BOM should include module-b"
 assert artifactIds.contains("module-plugin") : "BOM should include module-plugin"
+assert !artifactIds.contains("module-private") : "BOM should exclude modules with maven.deploy.skip=true"
 
 // Verify versions are set correctly
 deps.each { dep ->
@@ -119,6 +120,7 @@ def filteredArtifactIds = filteredDeps.collect { it.artifactId.text() }
 assert filteredArtifactIds.contains("module-a") : "Filtered BOM should include module-a"
 assert !filteredArtifactIds.contains("module-b") : "Filtered BOM should NOT include module-b (excluded)"
 assert filteredArtifactIds.contains("module-plugin") : "Filtered BOM should include module-plugin"
+assert !filteredArtifactIds.contains("module-private") : "Filtered BOM should exclude modules with maven.deploy.skip=true"
 
 println "test-bom-filtered verification passed!"
 
