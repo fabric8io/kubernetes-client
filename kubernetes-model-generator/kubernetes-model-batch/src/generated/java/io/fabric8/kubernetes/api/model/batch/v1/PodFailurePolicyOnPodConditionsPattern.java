@@ -86,7 +86,7 @@ public class PodFailurePolicyOnPodConditionsPattern implements Editable<PodFailu
     }
 
     /**
-     * Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+     * status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
      */
     @JsonProperty("status")
     public String getStatus() {
@@ -94,7 +94,7 @@ public class PodFailurePolicyOnPodConditionsPattern implements Editable<PodFailu
     }
 
     /**
-     * Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+     * status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
      */
     @JsonProperty("status")
     public void setStatus(String status) {
@@ -102,7 +102,7 @@ public class PodFailurePolicyOnPodConditionsPattern implements Editable<PodFailu
     }
 
     /**
-     * Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+     * type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
      */
     @JsonProperty("type")
     public String getType() {
@@ -110,7 +110,7 @@ public class PodFailurePolicyOnPodConditionsPattern implements Editable<PodFailu
     }
 
     /**
-     * Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+     * type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
      */
     @JsonProperty("type")
     public void setType(String type) {

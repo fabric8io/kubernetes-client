@@ -94,7 +94,7 @@ public class PartitionTypeStatus implements Editable<PartitionTypeStatusBuilder>
     }
 
     /**
-     * Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+     * allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
      */
     @JsonProperty("allocatable")
     public Integer getAllocatable() {
@@ -102,7 +102,7 @@ public class PartitionTypeStatus implements Editable<PartitionTypeStatusBuilder>
     }
 
     /**
-     * Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+     * allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
      */
     @JsonProperty("allocatable")
     public void setAllocatable(Integer allocatable) {
@@ -110,7 +110,7 @@ public class PartitionTypeStatus implements Editable<PartitionTypeStatusBuilder>
     }
 
     /**
-     * Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
+     * attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
      */
     @JsonProperty("attribute")
     public String getAttribute() {
@@ -118,7 +118,7 @@ public class PartitionTypeStatus implements Editable<PartitionTypeStatusBuilder>
     }
 
     /**
-     * Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
+     * attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
      */
     @JsonProperty("attribute")
     public void setAttribute(String attribute) {
@@ -126,7 +126,7 @@ public class PartitionTypeStatus implements Editable<PartitionTypeStatusBuilder>
     }
 
     /**
-     * Total is the number of devices of this partition type in the pool.
+     * total is the number of devices of this partition type in the pool.
      */
     @JsonProperty("total")
     public Integer getTotal() {
@@ -134,7 +134,7 @@ public class PartitionTypeStatus implements Editable<PartitionTypeStatusBuilder>
     }
 
     /**
-     * Total is the number of devices of this partition type in the pool.
+     * total is the number of devices of this partition type in the pool.
      */
     @JsonProperty("total")
     public void setTotal(Integer total) {
@@ -142,7 +142,7 @@ public class PartitionTypeStatus implements Editable<PartitionTypeStatusBuilder>
     }
 
     /**
-     * Type is the partition type value (e.g. "Full" or "Half").
+     * type is the partition type value (e.g. "Full" or "Half").
      */
     @JsonProperty("type")
     public String getType() {
@@ -150,7 +150,7 @@ public class PartitionTypeStatus implements Editable<PartitionTypeStatusBuilder>
     }
 
     /**
-     * Type is the partition type value (e.g. "Full" or "Half").
+     * type is the partition type value (e.g. "Full" or "Half").
      */
     @JsonProperty("type")
     public void setType(String type) {

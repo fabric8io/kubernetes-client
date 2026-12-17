@@ -25,7 +25,7 @@ public class SubjectAccessReviewSpecBuilder extends SubjectAccessReviewSpecFluen
   }
 
   public SubjectAccessReviewSpec build() {
-    SubjectAccessReviewSpec buildable = new SubjectAccessReviewSpec(fluent.getExtra(), fluent.getGroups(), fluent.buildNonResourceAttributes(), fluent.buildResourceAttributes(), fluent.getUid(), fluent.getUser());
+    SubjectAccessReviewSpec buildable = new SubjectAccessReviewSpec(fluent.buildAuthorizationOptions(), fluent.getExtra(), fluent.getGroups(), fluent.buildNonResourceAttributes(), fluent.buildResourceAttributes(), fluent.getUid(), fluent.getUser());
     buildable.setAdditionalProperties(fluent.getAdditionalProperties());
     return buildable;
   }

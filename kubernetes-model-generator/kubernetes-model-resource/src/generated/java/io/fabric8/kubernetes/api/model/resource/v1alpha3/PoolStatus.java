@@ -129,7 +129,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * AllocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
+     * allocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
      */
     @JsonProperty("allocatedDevices")
     public Integer getAllocatedDevices() {
@@ -137,7 +137,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * AllocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
+     * allocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
      */
     @JsonProperty("allocatedDevices")
     public void setAllocatedDevices(Integer allocatedDevices) {
@@ -145,7 +145,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * AvailableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
+     * availableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
      */
     @JsonProperty("availableDevices")
     public Integer getAvailableDevices() {
@@ -153,7 +153,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * AvailableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
+     * availableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
      */
     @JsonProperty("availableDevices")
     public void setAvailableDevices(Integer availableDevices) {
@@ -161,7 +161,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * Driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
+     * driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
      */
     @JsonProperty("driver")
     public String getDriver() {
@@ -169,7 +169,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * Driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
+     * driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
      */
     @JsonProperty("driver")
     public void setDriver(String driver) {
@@ -177,7 +177,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * Generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
+     * generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
      */
     @JsonProperty("generation")
     public Long getGeneration() {
@@ -185,7 +185,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * Generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
+     * generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
      */
     @JsonProperty("generation")
     public void setGeneration(Long generation) {
@@ -193,7 +193,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * NodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
+     * nodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
      */
     @JsonProperty("nodeName")
     public String getNodeName() {
@@ -201,7 +201,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * NodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
+     * nodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
      */
     @JsonProperty("nodeName")
     public void setNodeName(String nodeName) {
@@ -209,7 +209,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+     * partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
      */
     @JsonProperty("partitionSummary")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -218,7 +218,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+     * partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
      */
     @JsonProperty("partitionSummary")
     public void setPartitionSummary(List<PartitionTypeStatus> partitionSummary) {
@@ -226,7 +226,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * PoolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
+     * poolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
      */
     @JsonProperty("poolName")
     public String getPoolName() {
@@ -234,7 +234,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * PoolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
+     * poolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
      */
     @JsonProperty("poolName")
     public void setPoolName(String poolName) {
@@ -242,7 +242,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * ResourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
+     * resourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
      */
     @JsonProperty("resourceSliceCount")
     public Integer getResourceSliceCount() {
@@ -250,7 +250,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * ResourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
+     * resourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
      */
     @JsonProperty("resourceSliceCount")
     public void setResourceSliceCount(Integer resourceSliceCount) {
@@ -274,7 +274,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * TotalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
+     * totalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
      */
     @JsonProperty("totalDevices")
     public Integer getTotalDevices() {
@@ -282,7 +282,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * TotalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
+     * totalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
      */
     @JsonProperty("totalDevices")
     public void setTotalDevices(Integer totalDevices) {
@@ -290,7 +290,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * UnavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
+     * unavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
      */
     @JsonProperty("unavailableDevices")
     public Integer getUnavailableDevices() {
@@ -298,7 +298,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * UnavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
+     * unavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
      */
     @JsonProperty("unavailableDevices")
     public void setUnavailableDevices(Integer unavailableDevices) {
@@ -306,7 +306,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * ValidationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
+     * validationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
      */
     @JsonProperty("validationError")
     public String getValidationError() {
@@ -314,7 +314,7 @@ public class PoolStatus implements Editable<PoolStatusBuilder>, KubernetesResour
     }
 
     /**
-     * ValidationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
+     * validationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
      */
     @JsonProperty("validationError")
     public void setValidationError(String validationError) {

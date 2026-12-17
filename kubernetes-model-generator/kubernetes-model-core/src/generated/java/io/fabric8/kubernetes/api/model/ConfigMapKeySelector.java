@@ -61,7 +61,7 @@ public class ConfigMapKeySelector implements Editable<ConfigMapKeySelectorBuilde
     }
 
     /**
-     * The key to select from the ConfigMap's Data field. Keys in the BinaryData field are not currently propagated to container env vars.
+     * key is the key to select from the ConfigMap's Data field. Keys in the BinaryData field are not currently propagated to container env vars.
      */
     @JsonProperty("key")
     public String getKey() {
@@ -69,7 +69,7 @@ public class ConfigMapKeySelector implements Editable<ConfigMapKeySelectorBuilde
     }
 
     /**
-     * The key to select from the ConfigMap's Data field. Keys in the BinaryData field are not currently propagated to container env vars.
+     * key is the key to select from the ConfigMap's Data field. Keys in the BinaryData field are not currently propagated to container env vars.
      */
     @JsonProperty("key")
     public void setKey(String key) {
@@ -77,7 +77,7 @@ public class ConfigMapKeySelector implements Editable<ConfigMapKeySelectorBuilde
     }
 
     /**
-     * Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+     * name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
      */
     @JsonProperty("name")
     public String getName() {
@@ -85,7 +85,7 @@ public class ConfigMapKeySelector implements Editable<ConfigMapKeySelectorBuilde
     }
 
     /**
-     * Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+     * name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -93,7 +93,7 @@ public class ConfigMapKeySelector implements Editable<ConfigMapKeySelectorBuilde
     }
 
     /**
-     * Specify whether the ConfigMap or its key must be defined
+     * optional specifies whether the ConfigMap or its key must be defined
      */
     @JsonProperty("optional")
     public Boolean getOptional() {
@@ -101,7 +101,7 @@ public class ConfigMapKeySelector implements Editable<ConfigMapKeySelectorBuilde
     }
 
     /**
-     * Specify whether the ConfigMap or its key must be defined
+     * optional specifies whether the ConfigMap or its key must be defined
      */
     @JsonProperty("optional")
     public void setOptional(Boolean optional) {

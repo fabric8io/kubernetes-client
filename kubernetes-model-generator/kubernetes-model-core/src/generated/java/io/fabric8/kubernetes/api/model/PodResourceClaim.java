@@ -61,7 +61,7 @@ public class PodResourceClaim implements Editable<PodResourceClaimBuilder>, Kube
     }
 
     /**
-     * Name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.
+     * name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.
      */
     @JsonProperty("name")
     public String getName() {
@@ -69,7 +69,7 @@ public class PodResourceClaim implements Editable<PodResourceClaimBuilder>, Kube
     }
 
     /**
-     * Name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.
+     * name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -77,7 +77,7 @@ public class PodResourceClaim implements Editable<PodResourceClaimBuilder>, Kube
     }
 
     /**
-     * ResourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.<br><p> <br><p> Exactly one of ResourceClaimName and ResourceClaimTemplateName must be set.
+     * resourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.<br><p> <br><p> Exactly one of ResourceClaimName and ResourceClaimTemplateName must be set.
      */
     @JsonProperty("resourceClaimName")
     public String getResourceClaimName() {
@@ -85,7 +85,7 @@ public class PodResourceClaim implements Editable<PodResourceClaimBuilder>, Kube
     }
 
     /**
-     * ResourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.<br><p> <br><p> Exactly one of ResourceClaimName and ResourceClaimTemplateName must be set.
+     * resourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.<br><p> <br><p> Exactly one of ResourceClaimName and ResourceClaimTemplateName must be set.
      */
     @JsonProperty("resourceClaimName")
     public void setResourceClaimName(String resourceClaimName) {
@@ -93,7 +93,7 @@ public class PodResourceClaim implements Editable<PodResourceClaimBuilder>, Kube
     }
 
     /**
-     * ResourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.<br><p> <br><p> The template will be used to create a new ResourceClaim, which will be bound to this pod. When this pod is deleted, the ResourceClaim will also be deleted. The pod name and resource name, along with a generated component, will be used to form a unique name for the ResourceClaim, which will be recorded in pod.status.resourceClaimStatuses.<br><p> <br><p> When the DRAWorkloadResourceClaims feature gate is enabled and the pod belongs to a PodGroup that defines a PodGroupResourceClaim with the same Name and ResourceClaimTemplateName, this PodResourceClaim resolves to the ResourceClaim generated for the PodGroup. All pods in the group that define an equivalent PodResourceClaim matching the PodGroupResourceClaim's Name and ResourceClaimTemplateName share the same generated ResourceClaim. ResourceClaims generated for a PodGroup are owned by the PodGroup and their lifecycles are tied to the PodGroup instead of any individual pod.<br><p> <br><p> This field is immutable and no changes will be made to the corresponding ResourceClaim by the control plane after creating the ResourceClaim.<br><p> <br><p> Exactly one of ResourceClaimName and ResourceClaimTemplateName must be set.
+     * resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.<br><p> <br><p> The template will be used to create a new ResourceClaim, which will be bound to this pod. When this pod is deleted, the ResourceClaim will also be deleted. The pod name and resource name, along with a generated component, will be used to form a unique name for the ResourceClaim, which will be recorded in pod.status.resourceClaimStatuses.<br><p> <br><p> When the DRAWorkloadResourceClaims feature gate is enabled and the pod belongs to a PodGroup that defines a PodGroupResourceClaim with the same Name and ResourceClaimTemplateName, this PodResourceClaim resolves to the ResourceClaim generated for the PodGroup. All pods in the group that define an equivalent PodResourceClaim matching the PodGroupResourceClaim's Name and ResourceClaimTemplateName share the same generated ResourceClaim. ResourceClaims generated for a PodGroup are owned by the PodGroup and their lifecycles are tied to the PodGroup instead of any individual pod.<br><p> <br><p> This field is immutable and no changes will be made to the corresponding ResourceClaim by the control plane after creating the ResourceClaim.<br><p> <br><p> Exactly one of ResourceClaimName and ResourceClaimTemplateName must be set.
      */
     @JsonProperty("resourceClaimTemplateName")
     public String getResourceClaimTemplateName() {
@@ -101,7 +101,7 @@ public class PodResourceClaim implements Editable<PodResourceClaimBuilder>, Kube
     }
 
     /**
-     * ResourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.<br><p> <br><p> The template will be used to create a new ResourceClaim, which will be bound to this pod. When this pod is deleted, the ResourceClaim will also be deleted. The pod name and resource name, along with a generated component, will be used to form a unique name for the ResourceClaim, which will be recorded in pod.status.resourceClaimStatuses.<br><p> <br><p> When the DRAWorkloadResourceClaims feature gate is enabled and the pod belongs to a PodGroup that defines a PodGroupResourceClaim with the same Name and ResourceClaimTemplateName, this PodResourceClaim resolves to the ResourceClaim generated for the PodGroup. All pods in the group that define an equivalent PodResourceClaim matching the PodGroupResourceClaim's Name and ResourceClaimTemplateName share the same generated ResourceClaim. ResourceClaims generated for a PodGroup are owned by the PodGroup and their lifecycles are tied to the PodGroup instead of any individual pod.<br><p> <br><p> This field is immutable and no changes will be made to the corresponding ResourceClaim by the control plane after creating the ResourceClaim.<br><p> <br><p> Exactly one of ResourceClaimName and ResourceClaimTemplateName must be set.
+     * resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.<br><p> <br><p> The template will be used to create a new ResourceClaim, which will be bound to this pod. When this pod is deleted, the ResourceClaim will also be deleted. The pod name and resource name, along with a generated component, will be used to form a unique name for the ResourceClaim, which will be recorded in pod.status.resourceClaimStatuses.<br><p> <br><p> When the DRAWorkloadResourceClaims feature gate is enabled and the pod belongs to a PodGroup that defines a PodGroupResourceClaim with the same Name and ResourceClaimTemplateName, this PodResourceClaim resolves to the ResourceClaim generated for the PodGroup. All pods in the group that define an equivalent PodResourceClaim matching the PodGroupResourceClaim's Name and ResourceClaimTemplateName share the same generated ResourceClaim. ResourceClaims generated for a PodGroup are owned by the PodGroup and their lifecycles are tied to the PodGroup instead of any individual pod.<br><p> <br><p> This field is immutable and no changes will be made to the corresponding ResourceClaim by the control plane after creating the ResourceClaim.<br><p> <br><p> Exactly one of ResourceClaimName and ResourceClaimTemplateName must be set.
      */
     @JsonProperty("resourceClaimTemplateName")
     public void setResourceClaimTemplateName(String resourceClaimTemplateName) {

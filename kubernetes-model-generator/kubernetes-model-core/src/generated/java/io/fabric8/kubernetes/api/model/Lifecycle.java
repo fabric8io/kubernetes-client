@@ -93,7 +93,7 @@ public class Lifecycle implements Editable<LifecycleBuilder>, KubernetesResource
     }
 
     /**
-     * StopSignal defines which signal will be sent to a container when it is being stopped. If not specified, the default is defined by the container runtime in use. StopSignal can only be set for Pods with a non-empty .spec.os.name
+     * stopSignal defines which signal will be sent to a container when it is being stopped. If not specified, the default is defined by the container runtime in use. StopSignal can only be set for Pods with a non-empty .spec.os.name
      */
     @JsonProperty("stopSignal")
     public String getStopSignal() {
@@ -101,7 +101,7 @@ public class Lifecycle implements Editable<LifecycleBuilder>, KubernetesResource
     }
 
     /**
-     * StopSignal defines which signal will be sent to a container when it is being stopped. If not specified, the default is defined by the container runtime in use. StopSignal can only be set for Pods with a non-empty .spec.os.name
+     * stopSignal defines which signal will be sent to a container when it is being stopped. If not specified, the default is defined by the container runtime in use. StopSignal can only be set for Pods with a non-empty .spec.os.name
      */
     @JsonProperty("stopSignal")
     public void setStopSignal(String stopSignal) {

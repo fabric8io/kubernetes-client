@@ -114,7 +114,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * AllocatedResources represents the compute resources allocated for this container by the node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission and after successfully admitting desired pod resize.
+     * allocatedResources represents the compute resources allocated for this container by the node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission and after successfully admitting desired pod resize.
      */
     @JsonProperty("allocatedResources")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -123,7 +123,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * AllocatedResources represents the compute resources allocated for this container by the node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission and after successfully admitting desired pod resize.
+     * allocatedResources represents the compute resources allocated for this container by the node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission and after successfully admitting desired pod resize.
      */
     @JsonProperty("allocatedResources")
     public void setAllocatedResources(Map<String, Quantity> allocatedResources) {
@@ -131,7 +131,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * AllocatedResourcesStatus represents the status of various resources allocated for this Pod.
+     * allocatedResourcesStatus represents the status of various resources allocated for this Pod.
      */
     @JsonProperty("allocatedResourcesStatus")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -140,7 +140,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * AllocatedResourcesStatus represents the status of various resources allocated for this Pod.
+     * allocatedResourcesStatus represents the status of various resources allocated for this Pod.
      */
     @JsonProperty("allocatedResourcesStatus")
     public void setAllocatedResourcesStatus(List<ResourceStatus> allocatedResourcesStatus) {
@@ -148,7 +148,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * ContainerID is the ID of the container in the format '&lt;type&gt;://&lt;container_id&gt;'. Where type is a container runtime identifier, returned from Version call of CRI API (for example "containerd").
+     * containerID is the ID of the container in the format '&lt;type&gt;://&lt;container_id&gt;'. Where type is a container runtime identifier, returned from Version call of CRI API (for example "containerd").
      */
     @JsonProperty("containerID")
     public String getContainerID() {
@@ -156,7 +156,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * ContainerID is the ID of the container in the format '&lt;type&gt;://&lt;container_id&gt;'. Where type is a container runtime identifier, returned from Version call of CRI API (for example "containerd").
+     * containerID is the ID of the container in the format '&lt;type&gt;://&lt;container_id&gt;'. Where type is a container runtime identifier, returned from Version call of CRI API (for example "containerd").
      */
     @JsonProperty("containerID")
     public void setContainerID(String containerID) {
@@ -164,7 +164,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * Image is the name of container image that the container is running. The container image may not match the image used in the PodSpec, as it may have been resolved by the runtime. More info: https://kubernetes.io/docs/concepts/containers/images.
+     * image is the name of container image that the container is running. The container image may not match the image used in the PodSpec, as it may have been resolved by the runtime. More info: https://kubernetes.io/docs/concepts/containers/images.
      */
     @JsonProperty("image")
     public String getImage() {
@@ -172,7 +172,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * Image is the name of container image that the container is running. The container image may not match the image used in the PodSpec, as it may have been resolved by the runtime. More info: https://kubernetes.io/docs/concepts/containers/images.
+     * image is the name of container image that the container is running. The container image may not match the image used in the PodSpec, as it may have been resolved by the runtime. More info: https://kubernetes.io/docs/concepts/containers/images.
      */
     @JsonProperty("image")
     public void setImage(String image) {
@@ -180,7 +180,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * ImageID is the image ID of the container's image. The image ID may not match the image ID of the image used in the PodSpec, as it may have been resolved by the runtime.
+     * imageID is the image ID of the container's image. The image ID may not match the image ID of the image used in the PodSpec, as it may have been resolved by the runtime.
      */
     @JsonProperty("imageID")
     public String getImageID() {
@@ -188,7 +188,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * ImageID is the image ID of the container's image. The image ID may not match the image ID of the image used in the PodSpec, as it may have been resolved by the runtime.
+     * imageID is the image ID of the container's image. The image ID may not match the image ID of the image used in the PodSpec, as it may have been resolved by the runtime.
      */
     @JsonProperty("imageID")
     public void setImageID(String imageID) {
@@ -212,7 +212,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * Name is a DNS_LABEL representing the unique name of the container. Each container in a pod must have a unique name across all container types. Cannot be updated.
+     * name is a DNS_LABEL representing the unique name of the container. Each container in a pod must have a unique name across all container types. Cannot be updated.
      */
     @JsonProperty("name")
     public String getName() {
@@ -220,7 +220,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * Name is a DNS_LABEL representing the unique name of the container. Each container in a pod must have a unique name across all container types. Cannot be updated.
+     * name is a DNS_LABEL representing the unique name of the container. Each container in a pod must have a unique name across all container types. Cannot be updated.
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -228,7 +228,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * Ready specifies whether the container is currently passing its readiness check. The value will change as readiness probes keep executing. If no readiness probes are specified, this field defaults to true once the container is fully started (see Started field).<br><p> <br><p> The value is typically used to determine whether a container is ready to accept traffic.
+     * ready specifies whether the container is currently passing its readiness check. The value will change as readiness probes keep executing. If no readiness probes are specified, this field defaults to true once the container is fully started (see Started field).<br><p> <br><p> The value is typically used to determine whether a container is ready to accept traffic.
      */
     @JsonProperty("ready")
     public Boolean getReady() {
@@ -236,7 +236,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * Ready specifies whether the container is currently passing its readiness check. The value will change as readiness probes keep executing. If no readiness probes are specified, this field defaults to true once the container is fully started (see Started field).<br><p> <br><p> The value is typically used to determine whether a container is ready to accept traffic.
+     * ready specifies whether the container is currently passing its readiness check. The value will change as readiness probes keep executing. If no readiness probes are specified, this field defaults to true once the container is fully started (see Started field).<br><p> <br><p> The value is typically used to determine whether a container is ready to accept traffic.
      */
     @JsonProperty("ready")
     public void setReady(Boolean ready) {
@@ -260,7 +260,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * RestartCount holds the number of times the container has been restarted. Kubelet makes an effort to always increment the value, but there are cases when the state may be lost due to node restarts and then the value may be reset to 0. The value is never negative.
+     * restartCount holds the number of times the container has been restarted. Kubelet makes an effort to always increment the value, but there are cases when the state may be lost due to node restarts and then the value may be reset to 0. The value is never negative.
      */
     @JsonProperty("restartCount")
     public Integer getRestartCount() {
@@ -268,7 +268,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * RestartCount holds the number of times the container has been restarted. Kubelet makes an effort to always increment the value, but there are cases when the state may be lost due to node restarts and then the value may be reset to 0. The value is never negative.
+     * restartCount holds the number of times the container has been restarted. Kubelet makes an effort to always increment the value, but there are cases when the state may be lost due to node restarts and then the value may be reset to 0. The value is never negative.
      */
     @JsonProperty("restartCount")
     public void setRestartCount(Integer restartCount) {
@@ -276,7 +276,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * Started indicates whether the container has finished its postStart lifecycle hook and passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. In both cases, startup probes will run again. Is always true when no startupProbe is defined and container is running and has passed the postStart lifecycle hook. The null value must be treated the same as false.
+     * started indicates whether the container has finished its postStart lifecycle hook and passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. In both cases, startup probes will run again. Is always true when no startupProbe is defined and container is running and has passed the postStart lifecycle hook. The null value must be treated the same as false.
      */
     @JsonProperty("started")
     public Boolean getStarted() {
@@ -284,7 +284,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * Started indicates whether the container has finished its postStart lifecycle hook and passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. In both cases, startup probes will run again. Is always true when no startupProbe is defined and container is running and has passed the postStart lifecycle hook. The null value must be treated the same as false.
+     * started indicates whether the container has finished its postStart lifecycle hook and passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. In both cases, startup probes will run again. Is always true when no startupProbe is defined and container is running and has passed the postStart lifecycle hook. The null value must be treated the same as false.
      */
     @JsonProperty("started")
     public void setStarted(Boolean started) {
@@ -308,7 +308,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * StopSignal reports the effective stop signal for this container
+     * stopSignal reports the effective stop signal for this container
      */
     @JsonProperty("stopSignal")
     public String getStopSignal() {
@@ -316,7 +316,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * StopSignal reports the effective stop signal for this container
+     * stopSignal reports the effective stop signal for this container
      */
     @JsonProperty("stopSignal")
     public void setStopSignal(String stopSignal) {
@@ -340,7 +340,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * Status of volume mounts.
+     * volumeMounts represents the status of volume mounts.
      */
     @JsonProperty("volumeMounts")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -349,7 +349,7 @@ public class ContainerStatus implements Editable<ContainerStatusBuilder>, Kubern
     }
 
     /**
-     * Status of volume mounts.
+     * volumeMounts represents the status of volume mounts.
      */
     @JsonProperty("volumeMounts")
     public void setVolumeMounts(List<VolumeMountStatus> volumeMounts) {

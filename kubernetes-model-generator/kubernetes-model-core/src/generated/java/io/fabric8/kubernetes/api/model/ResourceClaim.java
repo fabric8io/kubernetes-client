@@ -57,7 +57,7 @@ public class ResourceClaim implements Editable<ResourceClaimBuilder>, Kubernetes
     }
 
     /**
-     * Name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container.
+     * name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container.
      */
     @JsonProperty("name")
     public String getName() {
@@ -65,7 +65,7 @@ public class ResourceClaim implements Editable<ResourceClaimBuilder>, Kubernetes
     }
 
     /**
-     * Name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container.
+     * name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container.
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -73,7 +73,7 @@ public class ResourceClaim implements Editable<ResourceClaimBuilder>, Kubernetes
     }
 
     /**
-     * Request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.
+     * request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.
      */
     @JsonProperty("request")
     public String getRequest() {
@@ -81,7 +81,7 @@ public class ResourceClaim implements Editable<ResourceClaimBuilder>, Kubernetes
     }
 
     /**
-     * Request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.
+     * request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.
      */
     @JsonProperty("request")
     public void setRequest(String request) {

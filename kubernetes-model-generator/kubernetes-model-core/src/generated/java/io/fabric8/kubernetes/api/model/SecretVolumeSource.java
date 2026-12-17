@@ -88,7 +88,7 @@ public class SecretVolumeSource implements Editable<SecretVolumeSourceBuilder>, 
     }
 
     /**
-     * defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+     * defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
      */
     @JsonProperty("defaultUser")
     public Long getDefaultUser() {
@@ -96,7 +96,7 @@ public class SecretVolumeSource implements Editable<SecretVolumeSourceBuilder>, 
     }
 
     /**
-     * defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+     * defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
      */
     @JsonProperty("defaultUser")
     public void setDefaultUser(Long defaultUser) {

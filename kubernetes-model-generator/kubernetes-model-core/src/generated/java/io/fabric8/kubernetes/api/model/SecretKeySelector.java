@@ -61,7 +61,7 @@ public class SecretKeySelector implements Editable<SecretKeySelectorBuilder>, Ku
     }
 
     /**
-     * The key of the secret to select from.  Must be a valid secret key.
+     * key is the key of the secret to select from.  Must be a valid secret key.
      */
     @JsonProperty("key")
     public String getKey() {
@@ -69,7 +69,7 @@ public class SecretKeySelector implements Editable<SecretKeySelectorBuilder>, Ku
     }
 
     /**
-     * The key of the secret to select from.  Must be a valid secret key.
+     * key is the key of the secret to select from.  Must be a valid secret key.
      */
     @JsonProperty("key")
     public void setKey(String key) {
@@ -77,7 +77,7 @@ public class SecretKeySelector implements Editable<SecretKeySelectorBuilder>, Ku
     }
 
     /**
-     * Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+     * name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
      */
     @JsonProperty("name")
     public String getName() {
@@ -85,7 +85,7 @@ public class SecretKeySelector implements Editable<SecretKeySelectorBuilder>, Ku
     }
 
     /**
-     * Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+     * name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -93,7 +93,7 @@ public class SecretKeySelector implements Editable<SecretKeySelectorBuilder>, Ku
     }
 
     /**
-     * Specify whether the Secret or its key must be defined
+     * optional specifies whether the Secret or its key must be defined
      */
     @JsonProperty("optional")
     public Boolean getOptional() {
@@ -101,7 +101,7 @@ public class SecretKeySelector implements Editable<SecretKeySelectorBuilder>, Ku
     }
 
     /**
-     * Specify whether the Secret or its key must be defined
+     * optional specifies whether the Secret or its key must be defined
      */
     @JsonProperty("optional")
     public void setOptional(Boolean optional) {

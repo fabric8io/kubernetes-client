@@ -57,7 +57,7 @@ public class EventSeries implements Editable<EventSeriesBuilder>, KubernetesReso
     }
 
     /**
-     * Number of occurrences in this series up to the last heartbeat time
+     * count is the number of occurrences in this series up to the last heartbeat time
      */
     @JsonProperty("count")
     public Integer getCount() {
@@ -65,7 +65,7 @@ public class EventSeries implements Editable<EventSeriesBuilder>, KubernetesReso
     }
 
     /**
-     * Number of occurrences in this series up to the last heartbeat time
+     * count is the number of occurrences in this series up to the last heartbeat time
      */
     @JsonProperty("count")
     public void setCount(Integer count) {

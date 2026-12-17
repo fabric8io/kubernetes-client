@@ -196,8 +196,8 @@ public class NodeRuntimeHandlerFluent<A extends io.fabric8.kubernetes.api.model.
     return new FeaturesNested(null);
   }
   
-  public A withNewFeatures(Boolean recursiveReadOnlyMounts,Boolean userNamespaces) {
-    return (A) this.withFeatures(new NodeRuntimeHandlerFeatures(recursiveReadOnlyMounts, userNamespaces));
+  public A withNewFeatures(Boolean cgroupNamespaces,Boolean recursiveReadOnlyMounts,Boolean userNamespaces) {
+    return (A) this.withFeatures(new NodeRuntimeHandlerFeatures(cgroupNamespaces, recursiveReadOnlyMounts, userNamespaces));
   }
   
   public FeaturesNested<A> withNewFeaturesLike(NodeRuntimeHandlerFeatures item) {

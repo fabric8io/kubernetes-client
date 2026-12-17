@@ -121,7 +121,7 @@ public class StatefulSetStatus implements Editable<StatefulSetStatusBuilder>, Ku
     }
 
     /**
-     * Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+     * availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
      */
     @JsonProperty("availableReplicas")
     public Integer getAvailableReplicas() {
@@ -129,7 +129,7 @@ public class StatefulSetStatus implements Editable<StatefulSetStatusBuilder>, Ku
     }
 
     /**
-     * Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+     * availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
      */
     @JsonProperty("availableReplicas")
     public void setAvailableReplicas(Integer availableReplicas) {
@@ -153,7 +153,7 @@ public class StatefulSetStatus implements Editable<StatefulSetStatusBuilder>, Ku
     }
 
     /**
-     * Represents the latest available observations of a statefulset's current state.
+     * conditions lists the latest available observations of a StatefulSet's current state.
      */
     @JsonProperty("conditions")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -162,7 +162,7 @@ public class StatefulSetStatus implements Editable<StatefulSetStatusBuilder>, Ku
     }
 
     /**
-     * Represents the latest available observations of a statefulset's current state.
+     * conditions lists the latest available observations of a StatefulSet's current state.
      */
     @JsonProperty("conditions")
     public void setConditions(List<StatefulSetCondition> conditions) {
@@ -250,7 +250,7 @@ public class StatefulSetStatus implements Editable<StatefulSetStatusBuilder>, Ku
     }
 
     /**
-     * updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+     * updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
      */
     @JsonProperty("updateRevision")
     public String getUpdateRevision() {
@@ -258,7 +258,7 @@ public class StatefulSetStatus implements Editable<StatefulSetStatusBuilder>, Ku
     }
 
     /**
-     * updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+     * updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
      */
     @JsonProperty("updateRevision")
     public void setUpdateRevision(String updateRevision) {

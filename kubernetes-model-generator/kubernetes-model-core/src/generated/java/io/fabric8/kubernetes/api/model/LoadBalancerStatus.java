@@ -56,7 +56,7 @@ public class LoadBalancerStatus implements Editable<LoadBalancerStatusBuilder>, 
     }
 
     /**
-     * Ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
+     * ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
      */
     @JsonProperty("ingress")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -65,7 +65,7 @@ public class LoadBalancerStatus implements Editable<LoadBalancerStatusBuilder>, 
     }
 
     /**
-     * Ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
+     * ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
      */
     @JsonProperty("ingress")
     public void setIngress(List<LoadBalancerIngress> ingress) {

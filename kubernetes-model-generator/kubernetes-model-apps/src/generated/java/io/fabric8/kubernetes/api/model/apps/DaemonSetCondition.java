@@ -114,7 +114,7 @@ public class DaemonSetCondition implements Editable<DaemonSetConditionBuilder>, 
     }
 
     /**
-     * A human readable message indicating details about the transition.
+     * message is a human readable string indicating details about the transition.
      */
     @JsonProperty("message")
     public String getMessage() {
@@ -122,7 +122,7 @@ public class DaemonSetCondition implements Editable<DaemonSetConditionBuilder>, 
     }
 
     /**
-     * A human readable message indicating details about the transition.
+     * message is a human readable string indicating details about the transition.
      */
     @JsonProperty("message")
     public void setMessage(String message) {
@@ -130,7 +130,7 @@ public class DaemonSetCondition implements Editable<DaemonSetConditionBuilder>, 
     }
 
     /**
-     * The reason for the condition's last transition.
+     * reason for the condition's last transition.
      */
     @JsonProperty("reason")
     public String getReason() {
@@ -138,7 +138,7 @@ public class DaemonSetCondition implements Editable<DaemonSetConditionBuilder>, 
     }
 
     /**
-     * The reason for the condition's last transition.
+     * reason for the condition's last transition.
      */
     @JsonProperty("reason")
     public void setReason(String reason) {
@@ -146,7 +146,7 @@ public class DaemonSetCondition implements Editable<DaemonSetConditionBuilder>, 
     }
 
     /**
-     * Status of the condition, one of True, False, Unknown.
+     * status of the condition, one of True, False, Unknown.
      */
     @JsonProperty("status")
     public String getStatus() {
@@ -154,7 +154,7 @@ public class DaemonSetCondition implements Editable<DaemonSetConditionBuilder>, 
     }
 
     /**
-     * Status of the condition, one of True, False, Unknown.
+     * status of the condition, one of True, False, Unknown.
      */
     @JsonProperty("status")
     public void setStatus(String status) {
@@ -162,7 +162,7 @@ public class DaemonSetCondition implements Editable<DaemonSetConditionBuilder>, 
     }
 
     /**
-     * Type of DaemonSet condition.
+     * type of DaemonSet condition.
      */
     @JsonProperty("type")
     public String getType() {
@@ -170,7 +170,7 @@ public class DaemonSetCondition implements Editable<DaemonSetConditionBuilder>, 
     }
 
     /**
-     * Type of DaemonSet condition.
+     * type of DaemonSet condition.
      */
     @JsonProperty("type")
     public void setType(String type) {

@@ -53,7 +53,7 @@ public class NodeFeatures implements Editable<NodeFeaturesBuilder>, KubernetesRe
     }
 
     /**
-     * SupplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
+     * supplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
      */
     @JsonProperty("supplementalGroupsPolicy")
     public Boolean getSupplementalGroupsPolicy() {
@@ -61,7 +61,7 @@ public class NodeFeatures implements Editable<NodeFeaturesBuilder>, KubernetesRe
     }
 
     /**
-     * SupplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
+     * supplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
      */
     @JsonProperty("supplementalGroupsPolicy")
     public void setSupplementalGroupsPolicy(Boolean supplementalGroupsPolicy) {

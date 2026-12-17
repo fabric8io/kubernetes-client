@@ -57,7 +57,7 @@ public class HTTPHeader implements Editable<HTTPHeaderBuilder>, KubernetesResour
     }
 
     /**
-     * The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
+     * name is the header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
      */
     @JsonProperty("name")
     public String getName() {
@@ -65,7 +65,7 @@ public class HTTPHeader implements Editable<HTTPHeaderBuilder>, KubernetesResour
     }
 
     /**
-     * The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
+     * name is the header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -73,7 +73,7 @@ public class HTTPHeader implements Editable<HTTPHeaderBuilder>, KubernetesResour
     }
 
     /**
-     * The header field value
+     * value is the header field value
      */
     @JsonProperty("value")
     public String getValue() {
@@ -81,7 +81,7 @@ public class HTTPHeader implements Editable<HTTPHeaderBuilder>, KubernetesResour
     }
 
     /**
-     * The header field value
+     * value is the header field value
      */
     @JsonProperty("value")
     public void setValue(String value) {

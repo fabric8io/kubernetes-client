@@ -25,7 +25,7 @@ public class PodFailurePolicyRuleBuilder extends PodFailurePolicyRuleFluent<PodF
   }
 
   public PodFailurePolicyRule build() {
-    PodFailurePolicyRule buildable = new PodFailurePolicyRule(fluent.getAction(), fluent.buildOnExitCodes(), fluent.buildOnPodConditions());
+    PodFailurePolicyRule buildable = new PodFailurePolicyRule(fluent.getAction(), fluent.getName(), fluent.buildOnExitCodes(), fluent.buildOnPodConditions());
     buildable.setAdditionalProperties(fluent.getAdditionalProperties());
     return buildable;
   }

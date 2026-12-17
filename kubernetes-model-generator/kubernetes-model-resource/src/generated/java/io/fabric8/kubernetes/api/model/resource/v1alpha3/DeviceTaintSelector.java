@@ -38,6 +38,7 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 @JsonDeserialize(using = tools.jackson.databind.ValueDeserializer.None.class)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
+    "all",
     "device",
     "driver",
     "pool"
@@ -67,6 +68,8 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 public class DeviceTaintSelector implements Editable<DeviceTaintSelectorBuilder>, KubernetesResource
 {
 
+    @JsonProperty("all")
+    private Boolean all;
     @JsonProperty("device")
     private String device;
     @JsonProperty("driver")
@@ -82,15 +85,32 @@ public class DeviceTaintSelector implements Editable<DeviceTaintSelectorBuilder>
     public DeviceTaintSelector() {
     }
 
-    public DeviceTaintSelector(String device, String driver, String pool) {
+    public DeviceTaintSelector(Boolean all, String device, String driver, String pool) {
         super();
+        this.all = all;
         this.device = device;
         this.driver = driver;
         this.pool = pool;
     }
 
     /**
-     * If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.<br><p> <br><p> Setting also driver and pool may be required to avoid ambiguity, but is not required.
+     * all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.<br><p> <br><p> Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+     */
+    @JsonProperty("all")
+    public Boolean getAll() {
+        return all;
+    }
+
+    /**
+     * all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.<br><p> <br><p> Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+     */
+    @JsonProperty("all")
+    public void setAll(Boolean all) {
+        this.all = all;
+    }
+
+    /**
+     * device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.<br><p> <br><p> Setting also driver and pool may be required to avoid ambiguity, but is not required.
      */
     @JsonProperty("device")
     public String getDevice() {
@@ -98,7 +118,7 @@ public class DeviceTaintSelector implements Editable<DeviceTaintSelectorBuilder>
     }
 
     /**
-     * If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.<br><p> <br><p> Setting also driver and pool may be required to avoid ambiguity, but is not required.
+     * device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.<br><p> <br><p> Setting also driver and pool may be required to avoid ambiguity, but is not required.
      */
     @JsonProperty("device")
     public void setDevice(String device) {
@@ -106,7 +126,7 @@ public class DeviceTaintSelector implements Editable<DeviceTaintSelectorBuilder>
     }
 
     /**
-     * If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+     * driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
      */
     @JsonProperty("driver")
     public String getDriver() {
@@ -114,7 +134,7 @@ public class DeviceTaintSelector implements Editable<DeviceTaintSelectorBuilder>
     }
 
     /**
-     * If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+     * driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
      */
     @JsonProperty("driver")
     public void setDriver(String driver) {
@@ -122,7 +142,7 @@ public class DeviceTaintSelector implements Editable<DeviceTaintSelectorBuilder>
     }
 
     /**
-     * If pool is set, only devices in that pool are selected.<br><p> <br><p> Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
+     * pool is the pool name. If pool is set, only devices in that pool are selected.<br><p> <br><p> Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
      */
     @JsonProperty("pool")
     public String getPool() {
@@ -130,7 +150,7 @@ public class DeviceTaintSelector implements Editable<DeviceTaintSelectorBuilder>
     }
 
     /**
-     * If pool is set, only devices in that pool are selected.<br><p> <br><p> Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
+     * pool is the pool name. If pool is set, only devices in that pool are selected.<br><p> <br><p> Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
      */
     @JsonProperty("pool")
     public void setPool(String pool) {

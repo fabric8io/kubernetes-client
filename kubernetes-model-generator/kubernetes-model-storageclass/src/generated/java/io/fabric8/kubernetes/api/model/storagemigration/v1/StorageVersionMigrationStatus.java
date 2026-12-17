@@ -90,7 +90,7 @@ public class StorageVersionMigrationStatus implements Editable<StorageVersionMig
     }
 
     /**
-     * The latest available observations of the migration's current state.
+     * conditions is the latest available observations of the migration's current state.
      */
     @JsonProperty("conditions")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -99,7 +99,7 @@ public class StorageVersionMigrationStatus implements Editable<StorageVersionMig
     }
 
     /**
-     * The latest available observations of the migration's current state.
+     * conditions is the latest available observations of the migration's current state.
      */
     @JsonProperty("conditions")
     public void setConditions(List<Condition> conditions) {
@@ -107,7 +107,7 @@ public class StorageVersionMigrationStatus implements Editable<StorageVersionMig
     }
 
     /**
-     * ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+     * resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
      */
     @JsonProperty("resourceVersion")
     public String getResourceVersion() {
@@ -115,7 +115,7 @@ public class StorageVersionMigrationStatus implements Editable<StorageVersionMig
     }
 
     /**
-     * ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+     * resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
      */
     @JsonProperty("resourceVersion")
     public void setResourceVersion(String resourceVersion) {

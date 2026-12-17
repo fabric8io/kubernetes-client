@@ -35,7 +35,7 @@ import lombok.experimental.Accessors;
 import tools.jackson.databind.annotation.JsonDeserialize;
 
 /**
- * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+ * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
  */
 @JsonDeserialize(using = tools.jackson.databind.ValueDeserializer.None.class)
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -134,7 +134,7 @@ public class ResourcePoolStatusRequest implements Editable<ResourcePoolStatusReq
     }
 
     /**
-     * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+     * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
      */
     @JsonProperty("metadata")
     public ObjectMeta getMetadata() {
@@ -142,7 +142,7 @@ public class ResourcePoolStatusRequest implements Editable<ResourcePoolStatusReq
     }
 
     /**
-     * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+     * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
      */
     @JsonProperty("metadata")
     public void setMetadata(ObjectMeta metadata) {
@@ -150,7 +150,7 @@ public class ResourcePoolStatusRequest implements Editable<ResourcePoolStatusReq
     }
 
     /**
-     * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+     * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
      */
     @JsonProperty("spec")
     public ResourcePoolStatusRequestSpec getSpec() {
@@ -158,7 +158,7 @@ public class ResourcePoolStatusRequest implements Editable<ResourcePoolStatusReq
     }
 
     /**
-     * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+     * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
      */
     @JsonProperty("spec")
     public void setSpec(ResourcePoolStatusRequestSpec spec) {
@@ -166,7 +166,7 @@ public class ResourcePoolStatusRequest implements Editable<ResourcePoolStatusReq
     }
 
     /**
-     * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+     * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
      */
     @JsonProperty("status")
     public ResourcePoolStatusRequestStatus getStatus() {
@@ -174,7 +174,7 @@ public class ResourcePoolStatusRequest implements Editable<ResourcePoolStatusReq
     }
 
     /**
-     * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+     * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
      */
     @JsonProperty("status")
     public void setStatus(ResourcePoolStatusRequestStatus status) {

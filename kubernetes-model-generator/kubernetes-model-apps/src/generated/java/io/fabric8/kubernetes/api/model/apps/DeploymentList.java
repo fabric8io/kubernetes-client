@@ -119,7 +119,7 @@ public class DeploymentList implements Editable<DeploymentListBuilder>, Kubernet
     }
 
     /**
-     * Items is the list of Deployments.
+     * items is the list of Deployments.
      */
     @JsonProperty("items")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -128,7 +128,7 @@ public class DeploymentList implements Editable<DeploymentListBuilder>, Kubernet
     }
 
     /**
-     * Items is the list of Deployments.
+     * items is the list of Deployments.
      */
     @JsonProperty("items")
     public void setItems(List<io.fabric8.kubernetes.api.model.apps.Deployment> items) {

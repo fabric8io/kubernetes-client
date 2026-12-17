@@ -76,7 +76,7 @@ public class HTTPGetAction implements Editable<HTTPGetActionBuilder>, Kubernetes
     }
 
     /**
-     * Host name to connect to, defaults to the pod IP. You probably want to set "Host" in httpHeaders instead.
+     * host is the host name to connect to, defaults to the pod IP. You probably want to set "Host" in httpHeaders instead.
      */
     @JsonProperty("host")
     public String getHost() {
@@ -84,7 +84,7 @@ public class HTTPGetAction implements Editable<HTTPGetActionBuilder>, Kubernetes
     }
 
     /**
-     * Host name to connect to, defaults to the pod IP. You probably want to set "Host" in httpHeaders instead.
+     * host is the host name to connect to, defaults to the pod IP. You probably want to set "Host" in httpHeaders instead.
      */
     @JsonProperty("host")
     public void setHost(String host) {
@@ -92,7 +92,7 @@ public class HTTPGetAction implements Editable<HTTPGetActionBuilder>, Kubernetes
     }
 
     /**
-     * Custom headers to set in the request. HTTP allows repeated headers.
+     * httpHeaders are the custom headers to set in the request. HTTP allows repeated headers.
      */
     @JsonProperty("httpHeaders")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -101,7 +101,7 @@ public class HTTPGetAction implements Editable<HTTPGetActionBuilder>, Kubernetes
     }
 
     /**
-     * Custom headers to set in the request. HTTP allows repeated headers.
+     * httpHeaders are the custom headers to set in the request. HTTP allows repeated headers.
      */
     @JsonProperty("httpHeaders")
     public void setHttpHeaders(List<HTTPHeader> httpHeaders) {
@@ -109,7 +109,7 @@ public class HTTPGetAction implements Editable<HTTPGetActionBuilder>, Kubernetes
     }
 
     /**
-     * Path to access on the HTTP server.
+     * path is the path to access on the HTTP server.
      */
     @JsonProperty("path")
     public String getPath() {
@@ -117,7 +117,7 @@ public class HTTPGetAction implements Editable<HTTPGetActionBuilder>, Kubernetes
     }
 
     /**
-     * Path to access on the HTTP server.
+     * path is the path to access on the HTTP server.
      */
     @JsonProperty("path")
     public void setPath(String path) {
@@ -141,7 +141,7 @@ public class HTTPGetAction implements Editable<HTTPGetActionBuilder>, Kubernetes
     }
 
     /**
-     * Protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
+     * protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
      */
     @JsonProperty("protocol")
     public String getProtocol() {
@@ -149,7 +149,7 @@ public class HTTPGetAction implements Editable<HTTPGetActionBuilder>, Kubernetes
     }
 
     /**
-     * Protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
+     * protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
      */
     @JsonProperty("protocol")
     public void setProtocol(String protocol) {
@@ -157,7 +157,7 @@ public class HTTPGetAction implements Editable<HTTPGetActionBuilder>, Kubernetes
     }
 
     /**
-     * Scheme to use for connecting to the host. Defaults to HTTP.
+     * scheme is the scheme to use for connecting to the host. Defaults to HTTP.
      */
     @JsonProperty("scheme")
     public String getScheme() {
@@ -165,7 +165,7 @@ public class HTTPGetAction implements Editable<HTTPGetActionBuilder>, Kubernetes
     }
 
     /**
-     * Scheme to use for connecting to the host. Defaults to HTTP.
+     * scheme is the scheme to use for connecting to the host. Defaults to HTTP.
      */
     @JsonProperty("scheme")
     public void setScheme(String scheme) {

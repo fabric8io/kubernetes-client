@@ -102,7 +102,7 @@ public class LimitResponse implements Editable<LimitResponseBuilder>, Kubernetes
     }
 
     /**
-     * `type` is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
+     * type is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
      */
     @JsonProperty("type")
     public String getType() {
@@ -110,7 +110,7 @@ public class LimitResponse implements Editable<LimitResponseBuilder>, Kubernetes
     }
 
     /**
-     * `type` is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
+     * type is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
      */
     @JsonProperty("type")
     public void setType(String type) {
