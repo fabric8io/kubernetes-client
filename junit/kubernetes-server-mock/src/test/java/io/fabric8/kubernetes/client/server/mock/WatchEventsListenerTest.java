@@ -21,6 +21,12 @@ import io.fabric8.mockwebserver.Context;
 import io.fabric8.mockwebserver.crud.AttributeSet;
 import io.fabric8.mockwebserver.http.RecordedRequest;
 import io.fabric8.mockwebserver.http.WebSocket;
+import io.fabric8.mockwebserver.vertx.VertxMockWebSocket;
+import io.vertx.core.Future;
+import io.vertx.core.Promise;
+import io.vertx.core.Vertx;
+import io.vertx.core.VertxOptions;
+import io.vertx.core.http.ServerWebSocket;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -32,21 +38,22 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 class WatchEventsListenerTest {
 
   @ParameterizedTest(name = "failure = {0}")
   @ValueSource(booleans = { false, true })
-  @DisplayName("Terminal cleanup unregisters the watch before waiting and skips late events while draining queued sends")
-  void terminalCleanupSkipsLateEvents(boolean failure) throws Exception {
+  @DisplayName("Terminal cleanup returns while a write needs the event loop and skips late events")
+  void terminalCleanupLeavesEventLoopFree(boolean failure) throws Exception {
     final Set<WatchEventsListener> registry = new CopyOnWriteArraySet<>();
     final WatchEventsListener listener = new WatchEventsListener(
         new Context(Serialization.jsonMapper()), new AttributeSet(), registry,
@@ -57,76 +64,55 @@ class WatchEventsListenerTest {
     final Iterator<WatchEventsListener> inProgressDispatch = registry.iterator();
     final List<String> sends = Collections.synchronizedList(new ArrayList<>());
     final CountDownLatch firstSendStarted = new CountDownLatch(1);
-    final CountDownLatch releaseFirstSend = new CountDownLatch(1);
-    final CountDownLatch closeStarted = new CountDownLatch(1);
-    final WebSocket ws = new WebSocket() {
-      @Override
-      public RecordedRequest request() {
-        return null;
-      }
-
-      @Override
-      public boolean send(String text) {
-        sends.add(text);
+    final CountDownLatch queuedSend = new CountDownLatch(1);
+    final Promise<Void> firstWrite = Promise.promise();
+    final ServerWebSocket serverSocket = mock(ServerWebSocket.class);
+    when(serverSocket.writeTextMessage(anyString())).thenAnswer(invocation -> {
+      sends.add(invocation.getArgument(0));
+      if (sends.size() == 1) {
         firstSendStarted.countDown();
-        try {
-          if (!releaseFirstSend.await(10, TimeUnit.SECONDS)) {
-            throw new IllegalStateException("Test did not release the pending send");
-          }
-        } catch (InterruptedException e) {
-          Thread.currentThread().interrupt();
-        }
-        return true;
+        return firstWrite.future();
       }
-
-      @Override
-      public boolean send(byte[] bytes) {
-        return true;
-      }
-
-      @Override
-      public boolean close(int code, String reason) {
-        closeStarted.countDown();
-        return true;
-      }
-    };
-    final ExecutorService cleanupExecutor = Executors.newSingleThreadExecutor();
+      queuedSend.countDown();
+      return Future.succeededFuture();
+    });
+    final WebSocket ws = new VertxMockWebSocket(null, serverSocket);
+    final Vertx vertx = Vertx.vertx(new VertxOptions().setEventLoopPoolSize(1));
     try {
+      final io.vertx.core.Context eventLoop = vertx.getOrCreateContext();
+      final CompletableFuture<Void> cleanup = new CompletableFuture<>();
+      eventLoop.exceptionHandler(cleanup::completeExceptionally);
       listener.onOpen(ws, null);
       listener.sendWebSocketResponse("{\"metadata\":{\"name\":\"first\"}}", Watcher.Action.ADDED);
       assertThat(firstSendStarted.await(10, TimeUnit.SECONDS)).isTrue();
       listener.sendWebSocketResponse("{\"metadata\":{\"name\":\"queued\"}}", Watcher.Action.MODIFIED);
 
-      final Future<?> cleanup = cleanupExecutor.submit(() -> {
+      eventLoop.runOnContext(ignored -> {
         if (failure) {
           listener.onFailure(ws, new IllegalStateException("transport failed"), null);
         } else {
           listener.onClosed(ws, 1000, "client closed");
         }
+        cleanup.complete(null);
       });
-      assertThat(closeStarted.await(10, TimeUnit.SECONDS)).isTrue();
-      assertThat(registry).as("watch is removed before transport cleanup and executor termination").isEmpty();
-      assertThat(cleanup.isDone()).as("cleanup waits for the pending sends").isFalse();
+      cleanup.get(5, TimeUnit.SECONDS);
+      assertThat(registry).isEmpty();
 
-      // This must neither throw RejectedExecutionException nor enqueue another send.
+      // A dispatcher holding the old snapshot can still try to submit an event.
       inProgressDispatch.next().sendWebSocketResponse("{\"metadata\":{\"name\":\"late\"}}", Watcher.Action.MODIFIED);
-      releaseFirstSend.countDown();
-      cleanup.get(10, TimeUnit.SECONDS);
+      eventLoop.runOnContext(ignored -> firstWrite.tryComplete());
+      assertThat(queuedSend.await(10, TimeUnit.SECONDS)).isTrue();
       assertThat(sends).satisfiesExactly(
           text -> assertThat(text).contains("\"first\""),
           text -> assertThat(text).contains("\"queued\""));
     } finally {
-      releaseFirstSend.countDown();
-      cleanupExecutor.shutdownNow();
-      assertThat(cleanupExecutor.awaitTermination(10, TimeUnit.SECONDS)).isTrue();
+      firstWrite.tryComplete();
       listener.onClosed(ws, 1000, "test cleanup");
+      vertx.close().toCompletionStage().toCompletableFuture().get(10, TimeUnit.SECONDS);
     }
   }
 
-  // Regression for #7857: when the client closes the watch while events are still
-  // queued on the listener's executor, the server must deliver those events before
-  // it processes the close. Previously onClosing called WebSocket.close synchronously
-  // on the Vert.x event loop, racing past any sends still sitting in the executor.
+  // Regression for #7857: the listener's close request must stay behind queued send attempts.
   @Test
   void onClosingDrainsPendingSendsBeforeClose() throws Exception {
     final Context context = new Context(Serialization.jsonMapper());
@@ -173,12 +159,8 @@ class WatchEventsListenerTest {
 
       @Override
       public boolean close(int code, String reason) {
-        // onClosed also invokes close after the executor drains; only record the
-        // first invocation so the test can assert on relative ordering.
-        if (closeInvoked.getCount() > 0) {
-          operations.add("close");
-          closeInvoked.countDown();
-        }
+        operations.add("close");
+        closeInvoked.countDown();
         return true;
       }
     };
@@ -195,16 +177,13 @@ class WatchEventsListenerTest {
       // Second event — queued behind the blocked first send.
       listener.sendWebSocketResponse("{\"metadata\":{\"name\":\"second\"}}", Watcher.Action.ADDED);
 
-      // Client closes the watch. Before the fix this called ws.close() synchronously,
-      // recording "close" while "send:second" was still queued.
+      // Vert.x calls the frame handler and then the end handler for the close frame.
       listener.onClosing(ws, 1000, "client close");
+      listener.onClosed(ws, 1000, "client close");
+      assertThat(operations).containsExactly("send:first");
 
       releaseFirstSend.countDown();
 
-      // Wait for the close task to run on the executor. In production Vert.x only
-      // fires onClosed after its endHandler observes the close handshake, which
-      // can only happen after our scheduled close task has actually called
-      // ws.close(); the test reproduces that ordering with this latch.
       assertThat(closeInvoked.await(10, TimeUnit.SECONDS))
           .as("close must eventually be invoked on the executor")
           .isTrue();

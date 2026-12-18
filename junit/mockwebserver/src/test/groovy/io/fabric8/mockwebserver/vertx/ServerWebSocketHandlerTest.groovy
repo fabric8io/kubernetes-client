@@ -18,6 +18,7 @@ package io.fabric8.mockwebserver.vertx
 import io.fabric8.mockwebserver.http.Response
 import io.fabric8.mockwebserver.http.WebSocket
 import io.fabric8.mockwebserver.http.WebSocketListener
+import io.vertx.core.Context
 import io.vertx.core.Handler
 import io.vertx.core.Vertx
 import io.vertx.core.VertxOptions
@@ -38,7 +39,7 @@ class ServerWebSocketHandlerTest extends Specification {
 		vertx.close().toCompletionStage().toCompletableFuture().get(10, TimeUnit.SECONDS)
 	}
 
-	def "#callback listener cleanup can wait for work on the originating event loop"() {
+	def "#callback runs on the event loop and reports errors thrown by the listener"() {
 		given: "Terminal callbacks registered on a WebSocket"
 		Handler<Void> closedHandler
 		Handler<Throwable> failureHandler
@@ -57,29 +58,29 @@ class ServerWebSocketHandlerTest extends Specification {
 		def mockSocket = new VertxMockWebSocket(null, serverSocket)
 		def response = Stub(Response)
 		def context = vertx.getOrCreateContext()
-		def completed = new CompletableFuture<List>()
-		def failure = new IllegalStateException("connection failed")
+		def received = new CompletableFuture<List>()
+		def reported = new CompletableFuture<Throwable>()
+		def transportFailure = new IllegalStateException("connection failed")
+		def listenerFailure = new AssertionError((Object) "terminal listener failed")
+		context.exceptionHandler { reported.complete(it) }
 
-		and: "Listener cleanup needs the originating event loop to make progress"
-		def finishCleanup = { List arguments ->
-			try {
-				def eventLoopProgress = new CompletableFuture<Void>()
-				context.runOnContext { eventLoopProgress.complete(null) }
-				eventLoopProgress.get(5, TimeUnit.SECONDS)
-				completed.complete(arguments)
-			} catch (Throwable cause) {
-				completed.completeExceptionally(cause)
-			}
+		and: "The listener throws after receiving the terminal event"
+		def recordAndFail = { List arguments ->
+			received.complete([
+				Context.isOnEventLoopThread(),
+				arguments
+			])
+			throw listenerFailure
 		}
 		WebSocketListener listener = new WebSocketListener() {
 					@Override
 					void onClosed(WebSocket socket, int code, String reason) {
-						finishCleanup([socket, code, reason])
+						recordAndFail([socket, code, reason])
 					}
 
 					@Override
 					void onFailure(WebSocket socket, Throwable cause, Response receivedResponse) {
-						finishCleanup([
+						recordAndFail([
 							socket,
 							cause,
 							receivedResponse
@@ -93,13 +94,20 @@ class ServerWebSocketHandlerTest extends Specification {
 			if (callback == "onClosed") {
 				closedHandler.handle(null)
 			} else {
-				failureHandler.handle(failure)
+				failureHandler.handle(transportFailure)
 			}
 		}
 
-		then: "Cleanup finishes without blocking the event loop and retains its arguments"
-		completed.get(10, TimeUnit.SECONDS) ==
-				(callback == "onClosed" ? [mockSocket, 1000, "closed"] : [mockSocket, failure, response])
+		then: "The listener received the event on the event loop and Vert.x surfaced the assertion"
+		received.get(10, TimeUnit.SECONDS) == [
+			true,
+			(callback == "onClosed" ? [mockSocket, 1000, "closed"] : [
+				mockSocket,
+				transportFailure,
+				response
+			])
+		]
+		reported.get(10, TimeUnit.SECONDS).is(listenerFailure)
 
 		where:
 		callback << ["onClosed", "onFailure"]
