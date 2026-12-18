@@ -48,8 +48,8 @@ class WatchEventsListener extends WebSocketListener {
   private final Set<WatchEventsListener> watchEventListenerList;
   private final Logger logger;
   private final Consumer<WatchEventsListener> onOpenAction;
-  // Guards open and pendingMessages so the buffer-vs-drain handoff in onOpen is atomic
-  // with respect to concurrent sendWebSocketResponse calls (#7867).
+  // Guards open, pendingMessages, and executor shutdown so buffering, draining, and
+  // scheduling sends cannot race with terminal cleanup.
   private final Object sendLock = new Object();
   // false until onOpen has populated webSocketRef. While false, outgoing events are
   // buffered instead of scheduled: a scheduled task would otherwise dereference a null
@@ -73,9 +73,12 @@ class WatchEventsListener extends WebSocketListener {
 
   @Override
   public void onOpen(WebSocket webSocket, Response response) {
-    webSocketRef.set(webSocket);
     final List<WebSocketMessage> buffered;
     synchronized (sendLock) {
+      if (executor.isShutdown()) {
+        return;
+      }
+      webSocketRef.set(webSocket);
       open = true;
       buffered = new ArrayList<>(pendingMessages);
       pendingMessages.clear();
@@ -111,33 +114,38 @@ class WatchEventsListener extends WebSocketListener {
 
   @Override
   public void onClosed(WebSocket webSocket, int code, String reason) {
+    stopAcceptingEvents();
     if (webSocketRef.get() != null) {
       webSocketRef.get().close(code, reason);
     }
-    executor.shutdown();
     try {
       executor.awaitTermination(1, TimeUnit.MINUTES);
     } catch (InterruptedException e) {
       logger.debug("Interrupted waiting for the executor service to shutdown: {}", e.getMessage());
       Thread.currentThread().interrupt();
     }
-    watchEventListenerList.remove(this);
   }
 
   @Override
   public void onFailure(WebSocket webSocket, Throwable t, Response response) {
+    stopAcceptingEvents();
     // Abnormal termination: transport is already broken, so deliberately do NOT
     // route the close through the executor (see onClosing). Any queued events
     // could not be delivered anyway.
     webSocket.close(1000, t.getMessage());
-    executor.shutdown();
     try {
       executor.awaitTermination(1, TimeUnit.MINUTES);
     } catch (InterruptedException e) {
       logger.debug("Interrupted waiting for the executor service to shutdown: {}", e.getMessage());
       Thread.currentThread().interrupt();
     }
+  }
+
+  private void stopAcceptingEvents() {
     watchEventListenerList.remove(this);
+    synchronized (sendLock) {
+      executor.shutdown();
+    }
   }
 
   public void sendWebSocketResponse(String object, Watcher.Action action) {
@@ -155,7 +163,11 @@ class WatchEventsListener extends WebSocketListener {
   }
 
   private void scheduleSend(WebSocketMessage message) {
-    executor.schedule(() -> webSocketRef.get().send(message.getBody()), message.getDelay(), TimeUnit.SECONDS);
+    synchronized (sendLock) {
+      if (!executor.isShutdown()) {
+        executor.schedule(() -> webSocketRef.get().send(message.getBody()), message.getDelay(), TimeUnit.SECONDS);
+      }
+    }
   }
 
   private static WebSocketMessage toWebSocketMessage(Context context, Object content) {

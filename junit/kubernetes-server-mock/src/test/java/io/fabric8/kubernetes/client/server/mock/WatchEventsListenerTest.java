@@ -21,20 +21,107 @@ import io.fabric8.mockwebserver.Context;
 import io.fabric8.mockwebserver.crud.AttributeSet;
 import io.fabric8.mockwebserver.http.RecordedRequest;
 import io.fabric8.mockwebserver.http.WebSocket;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 class WatchEventsListenerTest {
+
+  @ParameterizedTest(name = "failure = {0}")
+  @ValueSource(booleans = { false, true })
+  @DisplayName("Terminal cleanup unregisters the watch before waiting and skips late events while draining queued sends")
+  void terminalCleanupSkipsLateEvents(boolean failure) throws Exception {
+    final Set<WatchEventsListener> registry = new CopyOnWriteArraySet<>();
+    final WatchEventsListener listener = new WatchEventsListener(
+        new Context(Serialization.jsonMapper()), new AttributeSet(), registry,
+        LoggerFactory.getLogger(WatchEventsListenerTest.class), l -> {
+        });
+    registry.add(listener);
+    // A dispatcher may already be iterating over a snapshot when the watch is removed.
+    final Iterator<WatchEventsListener> inProgressDispatch = registry.iterator();
+    final List<String> sends = Collections.synchronizedList(new ArrayList<>());
+    final CountDownLatch firstSendStarted = new CountDownLatch(1);
+    final CountDownLatch releaseFirstSend = new CountDownLatch(1);
+    final CountDownLatch closeStarted = new CountDownLatch(1);
+    final WebSocket ws = new WebSocket() {
+      @Override
+      public RecordedRequest request() {
+        return null;
+      }
+
+      @Override
+      public boolean send(String text) {
+        sends.add(text);
+        firstSendStarted.countDown();
+        try {
+          if (!releaseFirstSend.await(10, TimeUnit.SECONDS)) {
+            throw new IllegalStateException("Test did not release the pending send");
+          }
+        } catch (InterruptedException e) {
+          Thread.currentThread().interrupt();
+        }
+        return true;
+      }
+
+      @Override
+      public boolean send(byte[] bytes) {
+        return true;
+      }
+
+      @Override
+      public boolean close(int code, String reason) {
+        closeStarted.countDown();
+        return true;
+      }
+    };
+    final ExecutorService cleanupExecutor = Executors.newSingleThreadExecutor();
+    try {
+      listener.onOpen(ws, null);
+      listener.sendWebSocketResponse("{\"metadata\":{\"name\":\"first\"}}", Watcher.Action.ADDED);
+      assertThat(firstSendStarted.await(10, TimeUnit.SECONDS)).isTrue();
+      listener.sendWebSocketResponse("{\"metadata\":{\"name\":\"queued\"}}", Watcher.Action.MODIFIED);
+
+      final Future<?> cleanup = cleanupExecutor.submit(() -> {
+        if (failure) {
+          listener.onFailure(ws, new IllegalStateException("transport failed"), null);
+        } else {
+          listener.onClosed(ws, 1000, "client closed");
+        }
+      });
+      assertThat(closeStarted.await(10, TimeUnit.SECONDS)).isTrue();
+      assertThat(registry).as("watch is removed before transport cleanup and executor termination").isEmpty();
+      assertThat(cleanup.isDone()).as("cleanup waits for the pending sends").isFalse();
+
+      // This must neither throw RejectedExecutionException nor enqueue another send.
+      inProgressDispatch.next().sendWebSocketResponse("{\"metadata\":{\"name\":\"late\"}}", Watcher.Action.MODIFIED);
+      releaseFirstSend.countDown();
+      cleanup.get(10, TimeUnit.SECONDS);
+      assertThat(sends).satisfiesExactly(
+          text -> assertThat(text).contains("\"first\""),
+          text -> assertThat(text).contains("\"queued\""));
+    } finally {
+      releaseFirstSend.countDown();
+      cleanupExecutor.shutdownNow();
+      assertThat(cleanupExecutor.awaitTermination(10, TimeUnit.SECONDS)).isTrue();
+      listener.onClosed(ws, 1000, "test cleanup");
+    }
+  }
 
   // Regression for #7857: when the client closes the watch while events are still
   // queued on the listener's executor, the server must deliver those events before
