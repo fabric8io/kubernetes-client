@@ -41,6 +41,8 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -55,16 +57,16 @@ class WatchEventsListenerTest {
   @DisplayName("Terminal cleanup returns while a write needs the event loop and skips late events")
   void terminalCleanupLeavesEventLoopFree(boolean failure) throws Exception {
     final Set<WatchEventsListener> registry = new CopyOnWriteArraySet<>();
+    final ScheduledExecutorService senderExecutor = Executors.newSingleThreadScheduledExecutor();
     final WatchEventsListener listener = new WatchEventsListener(
         new Context(Serialization.jsonMapper()), new AttributeSet(), registry,
         LoggerFactory.getLogger(WatchEventsListenerTest.class), l -> {
-        });
+        }, senderExecutor);
     registry.add(listener);
     // A dispatcher may already be iterating over a snapshot when the watch is removed.
     final Iterator<WatchEventsListener> inProgressDispatch = registry.iterator();
     final List<String> sends = Collections.synchronizedList(new ArrayList<>());
     final CountDownLatch firstSendStarted = new CountDownLatch(1);
-    final CountDownLatch queuedSend = new CountDownLatch(1);
     final Promise<Void> firstWrite = Promise.promise();
     final ServerWebSocket serverSocket = mock(ServerWebSocket.class);
     when(serverSocket.writeTextMessage(anyString())).thenAnswer(invocation -> {
@@ -73,7 +75,6 @@ class WatchEventsListenerTest {
         firstSendStarted.countDown();
         return firstWrite.future();
       }
-      queuedSend.countDown();
       return Future.succeededFuture();
     });
     final WebSocket ws = new VertxMockWebSocket(null, serverSocket);
@@ -101,13 +102,13 @@ class WatchEventsListenerTest {
       // A dispatcher holding the old snapshot can still try to submit an event.
       inProgressDispatch.next().sendWebSocketResponse("{\"metadata\":{\"name\":\"late\"}}", Watcher.Action.MODIFIED);
       eventLoop.runOnContext(ignored -> firstWrite.tryComplete());
-      assertThat(queuedSend.await(10, TimeUnit.SECONDS)).isTrue();
+      assertThat(senderExecutor.awaitTermination(10, TimeUnit.SECONDS)).as("watch sender drained its queue").isTrue();
       assertThat(sends).satisfiesExactly(
           text -> assertThat(text).contains("\"first\""),
           text -> assertThat(text).contains("\"queued\""));
     } finally {
       firstWrite.tryComplete();
-      listener.onClosed(ws, 1000, "test cleanup");
+      senderExecutor.shutdownNow();
       vertx.close().toCompletionStage().toCompletableFuture().get(10, TimeUnit.SECONDS);
     }
   }

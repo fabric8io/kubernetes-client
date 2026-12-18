@@ -42,7 +42,7 @@ import java.util.function.Consumer;
 
 class WatchEventsListener extends WebSocketListener {
   private final AtomicReference<WebSocket> webSocketRef = new AtomicReference<>();
-  private final ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
+  private final ScheduledExecutorService executor;
   private final AttributeSet attributeSet;
   private final Context context;
   private final Set<WatchEventsListener> watchEventListenerList;
@@ -59,11 +59,18 @@ class WatchEventsListener extends WebSocketListener {
 
   public WatchEventsListener(Context context, AttributeSet attributeSet, final Set<WatchEventsListener> watchEventListenerList,
       Logger logger, Consumer<WatchEventsListener> onOpenAction) {
+    this(context, attributeSet, watchEventListenerList, logger, onOpenAction, Executors.newSingleThreadScheduledExecutor());
+  }
+
+  // Test seam
+  WatchEventsListener(Context context, AttributeSet attributeSet, Set<WatchEventsListener> watchEventListenerList,
+      Logger logger, Consumer<WatchEventsListener> onOpenAction, ScheduledExecutorService executor) {
     this.logger = logger;
     this.context = context;
     this.attributeSet = attributeSet;
     this.watchEventListenerList = watchEventListenerList;
     this.onOpenAction = onOpenAction;
+    this.executor = executor;
   }
 
   public boolean attributeMatches(AttributeSet set) {
