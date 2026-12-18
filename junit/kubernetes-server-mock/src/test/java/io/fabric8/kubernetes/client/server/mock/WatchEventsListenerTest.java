@@ -48,6 +48,7 @@ import java.util.concurrent.TimeUnit;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 class WatchEventsListenerTest {
@@ -59,7 +60,7 @@ class WatchEventsListenerTest {
     final Set<WatchEventsListener> registry = new CopyOnWriteArraySet<>();
     final ScheduledExecutorService senderExecutor = Executors.newSingleThreadScheduledExecutor();
     final WatchEventsListener listener = new WatchEventsListener(
-        new Context(Serialization.jsonMapper()), new AttributeSet(), registry,
+        new Context(), new AttributeSet(), registry,
         LoggerFactory.getLogger(WatchEventsListenerTest.class), l -> {
         }, senderExecutor);
     registry.add(listener);
@@ -98,6 +99,9 @@ class WatchEventsListenerTest {
       });
       cleanup.get(5, TimeUnit.SECONDS);
       assertThat(registry).isEmpty();
+      if (failure) {
+        verify(serverSocket).close((short) 1000, "transport failed");
+      }
 
       // A dispatcher holding the old snapshot can still try to submit an event.
       inProgressDispatch.next().sendWebSocketResponse("{\"metadata\":{\"name\":\"late\"}}", Watcher.Action.MODIFIED);
