@@ -15,6 +15,8 @@
  */
 package io.fabric8.kubernetes.client.impl;
 
+import io.fabric8.kubernetes.api.model.scheduling.v1beta1.CompositePodGroup;
+import io.fabric8.kubernetes.api.model.scheduling.v1beta1.CompositePodGroupList;
 import io.fabric8.kubernetes.api.model.scheduling.v1beta1.PodGroup;
 import io.fabric8.kubernetes.api.model.scheduling.v1beta1.PodGroupList;
 import io.fabric8.kubernetes.api.model.scheduling.v1beta1.PriorityClass;
@@ -38,6 +40,11 @@ public class V1beta1SchedulingAPIGroupClient extends ClientAdapter<V1beta1Schedu
   @Override
   public MixedOperation<PodGroup, PodGroupList, Resource<PodGroup>> podGroups() {
     return resources(PodGroup.class, PodGroupList.class);
+  }
+
+  @Override
+  public MixedOperation<CompositePodGroup, CompositePodGroupList, Resource<CompositePodGroup>> compositePodGroups() {
+    return resources(CompositePodGroup.class, CompositePodGroupList.class);
   }
 
   @Override
