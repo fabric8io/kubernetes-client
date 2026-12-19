@@ -29,8 +29,10 @@ import java.nio.channels.WritableByteChannel;
 import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
+import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.atomic.AtomicReference;
 
 class JdkWebSocketImpl implements WebSocket, java.net.http.WebSocket.Listener {
 
@@ -45,13 +47,29 @@ class JdkWebSocketImpl implements WebSocket, java.net.http.WebSocket.Listener {
   private final WritableByteChannel byteChannel = Channels.newChannel(byteArrayOutputStream);
   private final CompletableFuture<Void> terminated = new CompletableFuture<>();
   private final Duration pingInterval;
+  private final Timer timer;
+  private final AtomicReference<Future<?>> nextPing = new AtomicReference<>();
+
+  /**
+   * Runs a task once after a delay. Cancelling the returned future cancels the task if it hasn't run yet.
+   */
+  @FunctionalInterface
+  interface Timer {
+    Future<?> schedule(Runnable task, Duration delay);
+  }
 
   /**
    * @param pingInterval interval at which ping frames keep the idle connection alive, or null to disable them
    */
   public JdkWebSocketImpl(Listener listener, Duration pingInterval) {
+    this(listener, pingInterval,
+        (task, delay) -> Utils.schedule(Runnable::run, task, delay.toMillis(), TimeUnit.MILLISECONDS));
+  }
+
+  JdkWebSocketImpl(Listener listener, Duration pingInterval, Timer timer) {
     this.listener = listener;
     this.pingInterval = pingInterval;
+    this.timer = timer;
   }
 
   @Override
@@ -102,12 +120,24 @@ class JdkWebSocketImpl implements WebSocket, java.net.http.WebSocket.Listener {
     this.webSocket = webSocket;
     webSocket.request(1);
     if (pingInterval != null) {
-      final CompletableFuture<?> pings = Utils.scheduleWithFixedDelay(Runnable::run,
-          () -> webSocket.sendPing(ByteBuffer.allocate(0)), pingInterval.toMillis(), pingInterval.toMillis(),
-          TimeUnit.MILLISECONDS);
-      terminated.whenComplete((v, t) -> pings.cancel(true));
+      schedulePing(webSocket);
+      terminated.whenComplete((v, t) -> nextPing.get().cancel(true));
     }
     listener.onOpen(this);
+  }
+
+  /**
+   * Each ping arms the timer for the next one, so after a stall the pings keep {@code pingInterval} between them
+   * instead of the missed ones going out back-to-back, as with a fixed rate. A tick after the WebSocket terminated
+   * neither pings nor arms another timer.
+   */
+  private void schedulePing(java.net.http.WebSocket webSocket) {
+    nextPing.set(timer.schedule(() -> {
+      if (!terminated.isDone()) {
+        webSocket.sendPing(ByteBuffer.allocate(0));
+        schedulePing(webSocket);
+      }
+    }, pingInterval));
   }
 
   @Override
