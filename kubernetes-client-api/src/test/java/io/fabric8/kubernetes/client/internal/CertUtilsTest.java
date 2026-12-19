@@ -19,7 +19,9 @@ import io.fabric8.kubernetes.client.KubernetesClientException;
 import io.fabric8.kubernetes.client.RestoreSystemProperties;
 import io.fabric8.kubernetes.client.utils.IOHelpers;
 import io.fabric8.kubernetes.client.utils.Utils;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 
 import java.io.File;
@@ -63,6 +65,28 @@ class CertUtilsTest {
         CertUtils.getInputStreamFromDataOrFile(null, "src/test/resources/ssl-test/multiple-certs.pem"), trustStore, true);
 
     assertNotSame(trustStore, result);
+    assertThat(Collections.list(result.aliases()))
+        .hasSizeGreaterThanOrEqualTo(2)
+        .satisfiesOnlyOnce(alias -> assertThat(alias).contains("openshift-signer"))
+        .satisfiesOnlyOnce(alias -> assertThat(alias).contains("openshift-service-serving-signer"));
+  }
+
+  @Test
+  @DisplayName("Read-only trust store is copied into a default-type KeyStore when PKCS12 isn't available (e.g. FIPS JREs without SUN)")
+  void handleReadOnlyJavaTrustStoreWithoutPkcs12() throws Exception {
+    KeyStore system = CertUtils.loadTrustStore(null, "changeit".toCharArray());
+    KeyStore trustStore = Mockito.spy(system);
+    Mockito.doThrow(KeyStoreException.class).when(trustStore).setCertificateEntry(Mockito.anyString(), Mockito.any());
+    KeyStore result;
+    try (MockedStatic<KeyStore> keyStore = Mockito.mockStatic(KeyStore.class, Mockito.CALLS_REAL_METHODS)) {
+      keyStore.when(() -> KeyStore.getInstance("PKCS12")).thenThrow(new KeyStoreException("PKCS12 not found"));
+      keyStore.when(KeyStore::getDefaultType).thenReturn("JKS");
+      result = CertUtils.mergePemCertsIntoTrustStore(
+          CertUtils.getInputStreamFromDataOrFile(null, "src/test/resources/ssl-test/multiple-certs.pem"), trustStore, true);
+    }
+
+    assertNotSame(trustStore, result);
+    assertThat(result.getType()).isEqualTo("JKS");
     assertThat(Collections.list(result.aliases()))
         .hasSizeGreaterThanOrEqualTo(2)
         .satisfiesOnlyOnce(alias -> assertThat(alias).contains("openshift-signer"))
