@@ -76,7 +76,7 @@ public class DeviceCounterConsumption implements Editable<DeviceCounterConsumpti
     private String counterSet;
     @JsonProperty("counters")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private Map<String, Counter> counters = new LinkedHashMap<>();
+    private Map<String, CounterRequirement> counters = new LinkedHashMap<>();
     @JsonIgnore
     private Map<String, Object> additionalProperties = new LinkedHashMap<String, Object>();
 
@@ -86,7 +86,7 @@ public class DeviceCounterConsumption implements Editable<DeviceCounterConsumpti
     public DeviceCounterConsumption() {
     }
 
-    public DeviceCounterConsumption(List<String> compatibilityGroups, String counterSet, Map<String, Counter> counters) {
+    public DeviceCounterConsumption(List<String> compatibilityGroups, String counterSet, Map<String, CounterRequirement> counters) {
         super();
         this.compatibilityGroups = compatibilityGroups;
         this.counterSet = counterSet;
@@ -94,7 +94,7 @@ public class DeviceCounterConsumption implements Editable<DeviceCounterConsumpti
     }
 
     /**
-     * CompatibilityGroups is a list of opaque group names for this counter set consumption.<br><p> <br><p> Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.<br><p> <br><p> An unset field, an explicit nil, and an empty list are equivalent and mean "no groups": such a device is only co-allocatable with sibling devices on the same counter set that also have no groups, and is never co-allocatable with a device that declares one or more groups.<br><p> <br><p> Group names are opaque and meaningful only within the publishing driver's pool.<br><p> <br><p> The maximum number of groups is 2, and the names must be unique.
+     * compatibilityGroups is a list of opaque group names for this counter set consumption.<br><p> <br><p> Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.<br><p> <br><p> An unset field, an explicit nil, and an empty list are equivalent and mean "no groups": such a device is only co-allocatable with sibling devices on the same counter set that also have no groups, and is never co-allocatable with a device that declares one or more groups.<br><p> <br><p> Group names are opaque and meaningful only within the publishing driver's pool.<br><p> <br><p> The maximum number of groups is 2, and the names must be unique.
      */
     @JsonProperty("compatibilityGroups")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -103,7 +103,7 @@ public class DeviceCounterConsumption implements Editable<DeviceCounterConsumpti
     }
 
     /**
-     * CompatibilityGroups is a list of opaque group names for this counter set consumption.<br><p> <br><p> Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.<br><p> <br><p> An unset field, an explicit nil, and an empty list are equivalent and mean "no groups": such a device is only co-allocatable with sibling devices on the same counter set that also have no groups, and is never co-allocatable with a device that declares one or more groups.<br><p> <br><p> Group names are opaque and meaningful only within the publishing driver's pool.<br><p> <br><p> The maximum number of groups is 2, and the names must be unique.
+     * compatibilityGroups is a list of opaque group names for this counter set consumption.<br><p> <br><p> Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.<br><p> <br><p> An unset field, an explicit nil, and an empty list are equivalent and mean "no groups": such a device is only co-allocatable with sibling devices on the same counter set that also have no groups, and is never co-allocatable with a device that declares one or more groups.<br><p> <br><p> Group names are opaque and meaningful only within the publishing driver's pool.<br><p> <br><p> The maximum number of groups is 2, and the names must be unique.
      */
     @JsonProperty("compatibilityGroups")
     public void setCompatibilityGroups(List<String> compatibilityGroups) {
@@ -111,7 +111,7 @@ public class DeviceCounterConsumption implements Editable<DeviceCounterConsumpti
     }
 
     /**
-     * CounterSet is the name of the set from which the counters defined will be consumed.
+     * counterSet is the name of the set from which the counters defined will be consumed.
      */
     @JsonProperty("counterSet")
     public String getCounterSet() {
@@ -119,7 +119,7 @@ public class DeviceCounterConsumption implements Editable<DeviceCounterConsumpti
     }
 
     /**
-     * CounterSet is the name of the set from which the counters defined will be consumed.
+     * counterSet is the name of the set from which the counters defined will be consumed.
      */
     @JsonProperty("counterSet")
     public void setCounterSet(String counterSet) {
@@ -127,19 +127,19 @@ public class DeviceCounterConsumption implements Editable<DeviceCounterConsumpti
     }
 
     /**
-     * Counters defines the counters that will be consumed by the device.<br><p> <br><p> The maximum number of counters is 32.
+     * counters defines the counters that will be consumed by the device.<br><p> <br><p> The maximum number of counters is 32.
      */
     @JsonProperty("counters")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    public Map<String, Counter> getCounters() {
+    public Map<String, CounterRequirement> getCounters() {
         return counters;
     }
 
     /**
-     * Counters defines the counters that will be consumed by the device.<br><p> <br><p> The maximum number of counters is 32.
+     * counters defines the counters that will be consumed by the device.<br><p> <br><p> The maximum number of counters is 32.
      */
     @JsonProperty("counters")
-    public void setCounters(Map<String, Counter> counters) {
+    public void setCounters(Map<String, CounterRequirement> counters) {
         this.counters = counters;
     }
 

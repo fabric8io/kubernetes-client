@@ -57,7 +57,7 @@ public class Sysctl implements Editable<SysctlBuilder>, KubernetesResource
     }
 
     /**
-     * Name of a property to set
+     * name of a property to set
      */
     @JsonProperty("name")
     public String getName() {
@@ -65,7 +65,7 @@ public class Sysctl implements Editable<SysctlBuilder>, KubernetesResource
     }
 
     /**
-     * Name of a property to set
+     * name of a property to set
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -73,7 +73,7 @@ public class Sysctl implements Editable<SysctlBuilder>, KubernetesResource
     }
 
     /**
-     * Value of a property to set
+     * value of a property to set
      */
     @JsonProperty("value")
     public String getValue() {
@@ -81,7 +81,7 @@ public class Sysctl implements Editable<SysctlBuilder>, KubernetesResource
     }
 
     /**
-     * Value of a property to set
+     * value of a property to set
      */
     @JsonProperty("value")
     public void setValue(String value) {

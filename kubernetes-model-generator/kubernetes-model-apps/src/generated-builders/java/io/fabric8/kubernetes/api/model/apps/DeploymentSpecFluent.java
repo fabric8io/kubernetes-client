@@ -31,6 +31,7 @@ public class DeploymentSpecFluent<A extends io.fabric8.kubernetes.api.model.apps
   private Integer progressDeadlineSeconds;
   private Integer replicas;
   private Integer revisionHistoryLimit;
+  private DeploymentSchedulingConfigurationBuilder scheduling;
   private LabelSelectorBuilder selector;
   private DeploymentStrategyBuilder strategy;
   private PodTemplateSpecBuilder template;
@@ -62,6 +63,10 @@ public class DeploymentSpecFluent<A extends io.fabric8.kubernetes.api.model.apps
     return (A) this;
   }
   
+  public DeploymentSchedulingConfiguration buildScheduling() {
+    return this.scheduling != null ? this.scheduling.build() : null;
+  }
+  
   public LabelSelector buildSelector() {
     return this.selector != null ? this.selector.build() : null;
   }
@@ -82,11 +87,20 @@ public class DeploymentSpecFluent<A extends io.fabric8.kubernetes.api.model.apps
         this.withProgressDeadlineSeconds(instance.getProgressDeadlineSeconds());
         this.withReplicas(instance.getReplicas());
         this.withRevisionHistoryLimit(instance.getRevisionHistoryLimit());
+        this.withScheduling(instance.getScheduling());
         this.withSelector(instance.getSelector());
         this.withStrategy(instance.getStrategy());
         this.withTemplate(instance.getTemplate());
         this.withAdditionalProperties(instance.getAdditionalProperties());
     }
+  }
+  
+  public SchedulingNested<A> editOrNewScheduling() {
+    return this.withNewSchedulingLike(Optional.ofNullable(this.buildScheduling()).orElse(new DeploymentSchedulingConfigurationBuilder().build()));
+  }
+  
+  public SchedulingNested<A> editOrNewSchedulingLike(DeploymentSchedulingConfiguration item) {
+    return this.withNewSchedulingLike(Optional.ofNullable(this.buildScheduling()).orElse(item));
   }
   
   public SelectorNested<A> editOrNewSelector() {
@@ -111,6 +125,10 @@ public class DeploymentSpecFluent<A extends io.fabric8.kubernetes.api.model.apps
   
   public TemplateNested<A> editOrNewTemplateLike(PodTemplateSpec item) {
     return this.withNewTemplateLike(Optional.ofNullable(this.buildTemplate()).orElse(item));
+  }
+  
+  public SchedulingNested<A> editScheduling() {
+    return this.withNewSchedulingLike(Optional.ofNullable(this.buildScheduling()).orElse(null));
   }
   
   public SelectorNested<A> editSelector() {
@@ -149,6 +167,9 @@ public class DeploymentSpecFluent<A extends io.fabric8.kubernetes.api.model.apps
       return false;
     }
     if (!(Objects.equals(revisionHistoryLimit, that.revisionHistoryLimit))) {
+      return false;
+    }
+    if (!(Objects.equals(scheduling, that.scheduling))) {
       return false;
     }
     if (!(Objects.equals(selector, that.selector))) {
@@ -214,6 +235,10 @@ public class DeploymentSpecFluent<A extends io.fabric8.kubernetes.api.model.apps
     return this.revisionHistoryLimit != null;
   }
   
+  public boolean hasScheduling() {
+    return this.scheduling != null;
+  }
+  
   public boolean hasSelector() {
     return this.selector != null;
   }
@@ -227,7 +252,7 @@ public class DeploymentSpecFluent<A extends io.fabric8.kubernetes.api.model.apps
   }
   
   public int hashCode() {
-    return Objects.hash(minReadySeconds, paused, progressDeadlineSeconds, replicas, revisionHistoryLimit, selector, strategy, template, additionalProperties);
+    return Objects.hash(minReadySeconds, paused, progressDeadlineSeconds, replicas, revisionHistoryLimit, scheduling, selector, strategy, template, additionalProperties);
   }
   
   public A removeFromAdditionalProperties(String key) {
@@ -282,6 +307,11 @@ public class DeploymentSpecFluent<A extends io.fabric8.kubernetes.api.model.apps
         sb.append(revisionHistoryLimit);
         sb.append(",");
     }
+    if (!(scheduling == null)) {
+        sb.append("scheduling:");
+        sb.append(scheduling);
+        sb.append(",");
+    }
     if (!(selector == null)) {
         sb.append("selector:");
         sb.append(selector);
@@ -317,6 +347,14 @@ public class DeploymentSpecFluent<A extends io.fabric8.kubernetes.api.model.apps
   public A withMinReadySeconds(Integer minReadySeconds) {
     this.minReadySeconds = minReadySeconds;
     return (A) this;
+  }
+  
+  public SchedulingNested<A> withNewScheduling() {
+    return new SchedulingNested(null);
+  }
+  
+  public SchedulingNested<A> withNewSchedulingLike(DeploymentSchedulingConfiguration item) {
+    return new SchedulingNested(item);
   }
   
   public SelectorNested<A> withNewSelector() {
@@ -367,6 +405,18 @@ public class DeploymentSpecFluent<A extends io.fabric8.kubernetes.api.model.apps
     return (A) this;
   }
   
+  public A withScheduling(DeploymentSchedulingConfiguration scheduling) {
+    this._visitables.remove("scheduling");
+    if (scheduling != null) {
+        this.scheduling = new DeploymentSchedulingConfigurationBuilder(scheduling);
+        this._visitables.get("scheduling").add(this.scheduling);
+    } else {
+        this.scheduling = null;
+        this._visitables.get("scheduling").remove(this.scheduling);
+    }
+    return (A) this;
+  }
+  
   public A withSelector(LabelSelector selector) {
     this._visitables.remove("selector");
     if (selector != null) {
@@ -401,6 +451,23 @@ public class DeploymentSpecFluent<A extends io.fabric8.kubernetes.api.model.apps
         this._visitables.get("template").remove(this.template);
     }
     return (A) this;
+  }
+  public class SchedulingNested<N> extends DeploymentSchedulingConfigurationFluent<SchedulingNested<N>> implements Nested<N>{
+  
+    DeploymentSchedulingConfigurationBuilder builder;
+  
+    SchedulingNested(DeploymentSchedulingConfiguration item) {
+      this.builder = new DeploymentSchedulingConfigurationBuilder(this, item);
+    }
+  
+    public N and() {
+      return (N) DeploymentSpecFluent.this.withScheduling(builder.build());
+    }
+    
+    public N endScheduling() {
+      return and();
+    }
+    
   }
   public class SelectorNested<N> extends LabelSelectorFluent<SelectorNested<N>> implements Nested<N>{
   

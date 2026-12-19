@@ -53,7 +53,7 @@ public class SleepAction implements Editable<SleepActionBuilder>, KubernetesReso
     }
 
     /**
-     * Seconds is the number of seconds to sleep.
+     * seconds is the number of seconds to sleep.
      */
     @JsonProperty("seconds")
     public Long getSeconds() {
@@ -61,7 +61,7 @@ public class SleepAction implements Editable<SleepActionBuilder>, KubernetesReso
     }
 
     /**
-     * Seconds is the number of seconds to sleep.
+     * seconds is the number of seconds to sleep.
      */
     @JsonProperty("seconds")
     public void setSeconds(Long seconds) {

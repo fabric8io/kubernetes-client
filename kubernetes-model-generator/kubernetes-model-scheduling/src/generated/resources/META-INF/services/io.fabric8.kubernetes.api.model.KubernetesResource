@@ -8,6 +8,8 @@ io.fabric8.kubernetes.api.model.scheduling.v1alpha3.PodGroup
 io.fabric8.kubernetes.api.model.scheduling.v1alpha3.PodGroupList
 io.fabric8.kubernetes.api.model.scheduling.v1alpha3.Workload
 io.fabric8.kubernetes.api.model.scheduling.v1alpha3.WorkloadList
+io.fabric8.kubernetes.api.model.scheduling.v1beta1.CompositePodGroup
+io.fabric8.kubernetes.api.model.scheduling.v1beta1.CompositePodGroupList
 io.fabric8.kubernetes.api.model.scheduling.v1beta1.PodGroup
 io.fabric8.kubernetes.api.model.scheduling.v1beta1.PodGroupList
 io.fabric8.kubernetes.api.model.scheduling.v1beta1.PriorityClass

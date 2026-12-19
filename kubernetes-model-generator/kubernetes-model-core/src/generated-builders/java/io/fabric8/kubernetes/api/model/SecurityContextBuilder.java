@@ -25,7 +25,7 @@ public class SecurityContextBuilder extends SecurityContextFluent<SecurityContex
   }
 
   public SecurityContext build() {
-    SecurityContext buildable = new SecurityContext(fluent.getAllowPrivilegeEscalation(), fluent.buildAppArmorProfile(), fluent.buildCapabilities(), fluent.getPrivileged(), fluent.getProcMount(), fluent.getReadOnlyRootFilesystem(), fluent.getRunAsGroup(), fluent.getRunAsNonRoot(), fluent.getRunAsUser(), fluent.buildSeLinuxOptions(), fluent.buildSeccompProfile(), fluent.buildWindowsOptions());
+    SecurityContext buildable = new SecurityContext(fluent.getAllowPrivilegeEscalation(), fluent.buildAppArmorProfile(), fluent.buildCapabilities(), fluent.buildCgroupOptions(), fluent.getPrivileged(), fluent.getProcMount(), fluent.getReadOnlyRootFilesystem(), fluent.getRunAsGroup(), fluent.getRunAsNonRoot(), fluent.getRunAsUser(), fluent.buildSeLinuxOptions(), fluent.buildSeccompProfile(), fluent.buildWindowsOptions());
     buildable.setAdditionalProperties(fluent.getAdditionalProperties());
     return buildable;
   }

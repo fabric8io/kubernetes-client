@@ -25,7 +25,7 @@ public class SeccompProfileBuilder extends SeccompProfileFluent<SeccompProfileBu
   }
 
   public SeccompProfile build() {
-    SeccompProfile buildable = new SeccompProfile(fluent.getLocalhostProfile(), fluent.getType());
+    SeccompProfile buildable = new SeccompProfile(fluent.getLocalhostProfile(), fluent.buildOci(), fluent.getType());
     buildable.setAdditionalProperties(fluent.getAdditionalProperties());
     return buildable;
   }

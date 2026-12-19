@@ -57,7 +57,7 @@ public class PodDNSConfigOption implements Editable<PodDNSConfigOptionBuilder>, 
     }
 
     /**
-     * Name is this DNS resolver option's name. Required.
+     * name is this DNS resolver option's name. Required.
      */
     @JsonProperty("name")
     public String getName() {
@@ -65,7 +65,7 @@ public class PodDNSConfigOption implements Editable<PodDNSConfigOptionBuilder>, 
     }
 
     /**
-     * Name is this DNS resolver option's name. Required.
+     * name is this DNS resolver option's name. Required.
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -73,7 +73,7 @@ public class PodDNSConfigOption implements Editable<PodDNSConfigOptionBuilder>, 
     }
 
     /**
-     * Value is this DNS resolver option's value.
+     * value is this DNS resolver option's value.
      */
     @JsonProperty("value")
     public String getValue() {
@@ -81,7 +81,7 @@ public class PodDNSConfigOption implements Editable<PodDNSConfigOptionBuilder>, 
     }
 
     /**
-     * Value is this DNS resolver option's value.
+     * value is this DNS resolver option's value.
      */
     @JsonProperty("value")
     public void setValue(String value) {

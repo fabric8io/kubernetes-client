@@ -65,7 +65,7 @@ public class WindowsSecurityContextOptions implements Editable<WindowsSecurityCo
     }
 
     /**
-     * GMSACredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.
+     * gmsaCredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.
      */
     @JsonProperty("gmsaCredentialSpec")
     public String getGmsaCredentialSpec() {
@@ -73,7 +73,7 @@ public class WindowsSecurityContextOptions implements Editable<WindowsSecurityCo
     }
 
     /**
-     * GMSACredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.
+     * gmsaCredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.
      */
     @JsonProperty("gmsaCredentialSpec")
     public void setGmsaCredentialSpec(String gmsaCredentialSpec) {
@@ -81,7 +81,7 @@ public class WindowsSecurityContextOptions implements Editable<WindowsSecurityCo
     }
 
     /**
-     * GMSACredentialSpecName is the name of the GMSA credential spec to use.
+     * gmsaCredentialSpecName is the name of the GMSA credential spec to use.
      */
     @JsonProperty("gmsaCredentialSpecName")
     public String getGmsaCredentialSpecName() {
@@ -89,7 +89,7 @@ public class WindowsSecurityContextOptions implements Editable<WindowsSecurityCo
     }
 
     /**
-     * GMSACredentialSpecName is the name of the GMSA credential spec to use.
+     * gmsaCredentialSpecName is the name of the GMSA credential spec to use.
      */
     @JsonProperty("gmsaCredentialSpecName")
     public void setGmsaCredentialSpecName(String gmsaCredentialSpecName) {
@@ -97,7 +97,7 @@ public class WindowsSecurityContextOptions implements Editable<WindowsSecurityCo
     }
 
     /**
-     * HostProcess determines if a container should be run as a 'Host Process' container. All of a Pod's containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.
+     * hostProcess determines if a container should be run as a 'Host Process' container. All of a Pod's containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.
      */
     @JsonProperty("hostProcess")
     public Boolean getHostProcess() {
@@ -105,7 +105,7 @@ public class WindowsSecurityContextOptions implements Editable<WindowsSecurityCo
     }
 
     /**
-     * HostProcess determines if a container should be run as a 'Host Process' container. All of a Pod's containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.
+     * hostProcess determines if a container should be run as a 'Host Process' container. All of a Pod's containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.
      */
     @JsonProperty("hostProcess")
     public void setHostProcess(Boolean hostProcess) {
@@ -113,7 +113,7 @@ public class WindowsSecurityContextOptions implements Editable<WindowsSecurityCo
     }
 
     /**
-     * The UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
+     * runAsUserName is the UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
      */
     @JsonProperty("runAsUserName")
     public String getRunAsUserName() {
@@ -121,7 +121,7 @@ public class WindowsSecurityContextOptions implements Editable<WindowsSecurityCo
     }
 
     /**
-     * The UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
+     * runAsUserName is the UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
      */
     @JsonProperty("runAsUserName")
     public void setRunAsUserName(String runAsUserName) {

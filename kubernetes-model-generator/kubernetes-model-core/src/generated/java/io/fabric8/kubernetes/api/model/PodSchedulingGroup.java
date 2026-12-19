@@ -53,7 +53,7 @@ public class PodSchedulingGroup implements Editable<PodSchedulingGroupBuilder>, 
     }
 
     /**
-     * PodGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
+     * podGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
      */
     @JsonProperty("podGroupName")
     public String getPodGroupName() {
@@ -61,7 +61,7 @@ public class PodSchedulingGroup implements Editable<PodSchedulingGroupBuilder>, 
     }
 
     /**
-     * PodGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
+     * podGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
      */
     @JsonProperty("podGroupName")
     public void setPodGroupName(String podGroupName) {

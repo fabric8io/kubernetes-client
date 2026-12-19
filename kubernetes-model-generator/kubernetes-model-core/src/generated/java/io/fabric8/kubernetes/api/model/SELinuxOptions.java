@@ -65,7 +65,7 @@ public class SELinuxOptions implements Editable<SELinuxOptionsBuilder>, Kubernet
     }
 
     /**
-     * Level is SELinux level label that applies to the container.
+     * level is SELinux level label that applies to the container.
      */
     @JsonProperty("level")
     public String getLevel() {
@@ -73,7 +73,7 @@ public class SELinuxOptions implements Editable<SELinuxOptionsBuilder>, Kubernet
     }
 
     /**
-     * Level is SELinux level label that applies to the container.
+     * level is SELinux level label that applies to the container.
      */
     @JsonProperty("level")
     public void setLevel(String level) {
@@ -81,7 +81,7 @@ public class SELinuxOptions implements Editable<SELinuxOptionsBuilder>, Kubernet
     }
 
     /**
-     * Role is a SELinux role label that applies to the container.
+     * role is a SELinux role label that applies to the container.
      */
     @JsonProperty("role")
     public String getRole() {
@@ -89,7 +89,7 @@ public class SELinuxOptions implements Editable<SELinuxOptionsBuilder>, Kubernet
     }
 
     /**
-     * Role is a SELinux role label that applies to the container.
+     * role is a SELinux role label that applies to the container.
      */
     @JsonProperty("role")
     public void setRole(String role) {
@@ -97,7 +97,7 @@ public class SELinuxOptions implements Editable<SELinuxOptionsBuilder>, Kubernet
     }
 
     /**
-     * Type is a SELinux type label that applies to the container.
+     * type is a SELinux type label that applies to the container.
      */
     @JsonProperty("type")
     public String getType() {
@@ -105,7 +105,7 @@ public class SELinuxOptions implements Editable<SELinuxOptionsBuilder>, Kubernet
     }
 
     /**
-     * Type is a SELinux type label that applies to the container.
+     * type is a SELinux type label that applies to the container.
      */
     @JsonProperty("type")
     public void setType(String type) {
@@ -113,7 +113,7 @@ public class SELinuxOptions implements Editable<SELinuxOptionsBuilder>, Kubernet
     }
 
     /**
-     * User is a SELinux user label that applies to the container.
+     * user is a SELinux user label that applies to the container.
      */
     @JsonProperty("user")
     public String getUser() {
@@ -121,7 +121,7 @@ public class SELinuxOptions implements Editable<SELinuxOptionsBuilder>, Kubernet
     }
 
     /**
-     * User is a SELinux user label that applies to the container.
+     * user is a SELinux user label that applies to the container.
      */
     @JsonProperty("user")
     public void setUser(String user) {

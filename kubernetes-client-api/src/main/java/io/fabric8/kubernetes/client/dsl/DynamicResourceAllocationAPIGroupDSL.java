@@ -21,5 +21,14 @@ import io.fabric8.kubernetes.client.V1Alpha2DynamicResourceAllocationAPIGroupDSL
 public interface DynamicResourceAllocationAPIGroupDSL extends Client {
   V1Alpha2DynamicResourceAllocationAPIGroupDSL v1alpha2();
 
+  /**
+   * Access the DRA resources on clusters that serve {@code resource.k8s.io/v1beta1}.
+   *
+   * @return the DRA v1beta1 API group DSL
+   */
+  default V1beta1DynamicResourceAllocationAPIGroupDSL v1beta1() {
+    return adapt(V1beta1DynamicResourceAllocationAPIGroupDSL.class);
+  }
+
   V1DynamicresourceAllocationAPIGroupDSL v1();
 }

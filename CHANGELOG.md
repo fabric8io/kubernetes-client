@@ -46,11 +46,13 @@
 * Fix #8192: bump volcano.sh/apis from 1.15.2 to 1.16.0
 
 #### New Features
+* Fix #8045: Support for Kubernetes v1.38.0 (The Lotus of the Heart). Adds `scheduling().v1beta1().compositePodGroups()`. The client retains the `resource.k8s.io/v1beta1` models and exposes them via `dynamicResourceAllocation().v1beta1()` for clusters that serve that version.
 * Fix #8111: Allow configuring the minimum watch lifetime per informer with `SharedIndexInformer#minWatchTimeout(Duration)`
 * Fix #8147: (open-virtual-networking) DSL support for `ClusterNetworkConnect`, `ClusterUserDefinedNetwork`, `RouteAdvertisements` and `VTEP` (`k8s.ovn.org/v1`)
 * Fix #8192: (volcano) DSL support for `NamespaceQueue` (`scheduling.volcano.sh/v1beta1`)
 
 #### _**Note**_: Breaking changes
+* Fix #8045: Kubernetes v1.38.0 replaces `PodStatus.volumeHealth` with `volumeStatuses` and `nodeAllocatableResourceClaimStatuses` with `extraNodeAllocatableResources`. Job scheduling uses the shared `scheduling.v1` model types, and `DeviceCounterConsumption.counters` now uses `CounterRequirement` values in `resource.v1` and `resource.v1beta2`.
 * Fix #8240: (gateway-api) Experimental `SessionPersistence` field `cookieConfig` renamed to `cookie`, and `sessionName` replaced by `CookieConfig.name` and the new `header` (`HeaderConfig`)
 * Fix #8147: (open-virtual-networking) `Layer2Config` field `ipamLifecycle` replaced by `ipam` (`IPAMConfig`, the lifecycle moves to `ipam.lifecycle`)
 

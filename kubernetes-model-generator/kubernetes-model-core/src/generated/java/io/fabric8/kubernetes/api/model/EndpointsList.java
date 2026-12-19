@@ -22,7 +22,7 @@ import lombok.experimental.Accessors;
 import tools.jackson.databind.annotation.JsonDeserialize;
 
 /**
- * EndpointsList is a list of endpoints. Deprecated: This API is deprecated in v1.33+.
+ * EndpointsList is a list of endpoints.
  */
 @JsonDeserialize(using = tools.jackson.databind.ValueDeserializer.None.class)
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -121,7 +121,7 @@ public class EndpointsList implements Editable<EndpointsListBuilder>, Kubernetes
     }
 
     /**
-     * EndpointsList is a list of endpoints. Deprecated: This API is deprecated in v1.33+.
+     * EndpointsList is a list of endpoints.
      */
     @JsonProperty("metadata")
     public ListMeta getMetadata() {
@@ -129,7 +129,7 @@ public class EndpointsList implements Editable<EndpointsListBuilder>, Kubernetes
     }
 
     /**
-     * EndpointsList is a list of endpoints. Deprecated: This API is deprecated in v1.33+.
+     * EndpointsList is a list of endpoints.
      */
     @JsonProperty("metadata")
     public void setMetadata(ListMeta metadata) {

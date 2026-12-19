@@ -17,6 +17,7 @@ import java.util.Objects;
 public class NodeRuntimeHandlerFeaturesFluent<A extends io.fabric8.kubernetes.api.model.NodeRuntimeHandlerFeaturesFluent<A>> extends BaseFluent<A>{
 
   private Map<String,Object> additionalProperties;
+  private Boolean cgroupNamespaces;
   private Boolean recursiveReadOnlyMounts;
   private Boolean userNamespaces;
 
@@ -50,6 +51,7 @@ public class NodeRuntimeHandlerFeaturesFluent<A extends io.fabric8.kubernetes.ap
   protected void copyInstance(NodeRuntimeHandlerFeatures instance) {
     instance = instance != null ? instance : new NodeRuntimeHandlerFeatures();
     if (instance != null) {
+        this.withCgroupNamespaces(instance.getCgroupNamespaces());
         this.withRecursiveReadOnlyMounts(instance.getRecursiveReadOnlyMounts());
         this.withUserNamespaces(instance.getUserNamespaces());
         this.withAdditionalProperties(instance.getAdditionalProperties());
@@ -67,6 +69,9 @@ public class NodeRuntimeHandlerFeaturesFluent<A extends io.fabric8.kubernetes.ap
       return false;
     }
     NodeRuntimeHandlerFeaturesFluent that = (NodeRuntimeHandlerFeaturesFluent) o;
+    if (!(Objects.equals(cgroupNamespaces, that.cgroupNamespaces))) {
+      return false;
+    }
     if (!(Objects.equals(recursiveReadOnlyMounts, that.recursiveReadOnlyMounts))) {
       return false;
     }
@@ -83,6 +88,10 @@ public class NodeRuntimeHandlerFeaturesFluent<A extends io.fabric8.kubernetes.ap
     return this.additionalProperties;
   }
   
+  public Boolean getCgroupNamespaces() {
+    return this.cgroupNamespaces;
+  }
+  
   public Boolean getRecursiveReadOnlyMounts() {
     return this.recursiveReadOnlyMounts;
   }
@@ -95,6 +104,10 @@ public class NodeRuntimeHandlerFeaturesFluent<A extends io.fabric8.kubernetes.ap
     return this.additionalProperties != null;
   }
   
+  public boolean hasCgroupNamespaces() {
+    return this.cgroupNamespaces != null;
+  }
+  
   public boolean hasRecursiveReadOnlyMounts() {
     return this.recursiveReadOnlyMounts != null;
   }
@@ -104,7 +117,7 @@ public class NodeRuntimeHandlerFeaturesFluent<A extends io.fabric8.kubernetes.ap
   }
   
   public int hashCode() {
-    return Objects.hash(recursiveReadOnlyMounts, userNamespaces, additionalProperties);
+    return Objects.hash(cgroupNamespaces, recursiveReadOnlyMounts, userNamespaces, additionalProperties);
   }
   
   public A removeFromAdditionalProperties(String key) {
@@ -134,6 +147,11 @@ public class NodeRuntimeHandlerFeaturesFluent<A extends io.fabric8.kubernetes.ap
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("{");
+    if (!(cgroupNamespaces == null)) {
+        sb.append("cgroupNamespaces:");
+        sb.append(cgroupNamespaces);
+        sb.append(",");
+    }
     if (!(recursiveReadOnlyMounts == null)) {
         sb.append("recursiveReadOnlyMounts:");
         sb.append(recursiveReadOnlyMounts);
@@ -158,6 +176,15 @@ public class NodeRuntimeHandlerFeaturesFluent<A extends io.fabric8.kubernetes.ap
     } else {
       this.additionalProperties = new LinkedHashMap(additionalProperties);
     }
+    return (A) this;
+  }
+  
+  public A withCgroupNamespaces() {
+    return withCgroupNamespaces(true);
+  }
+  
+  public A withCgroupNamespaces(Boolean cgroupNamespaces) {
+    this.cgroupNamespaces = cgroupNamespaces;
     return (A) this;
   }
   

@@ -53,7 +53,7 @@ public class PodReadinessGate implements Editable<PodReadinessGateBuilder>, Kube
     }
 
     /**
-     * ConditionType refers to a condition in the pod's condition list with matching type.
+     * conditionType refers to a condition in the pod's condition list with matching type.
      */
     @JsonProperty("conditionType")
     public String getConditionType() {
@@ -61,7 +61,7 @@ public class PodReadinessGate implements Editable<PodReadinessGateBuilder>, Kube
     }
 
     /**
-     * ConditionType refers to a condition in the pod's condition list with matching type.
+     * conditionType refers to a condition in the pod's condition list with matching type.
      */
     @JsonProperty("conditionType")
     public void setConditionType(String conditionType) {

@@ -134,7 +134,7 @@ public class DeploymentCondition implements Editable<DeploymentConditionBuilder>
     }
 
     /**
-     * A human readable message indicating details about the transition.
+     * message is a human readable string indicating details about the transition.
      */
     @JsonProperty("message")
     public String getMessage() {
@@ -142,7 +142,7 @@ public class DeploymentCondition implements Editable<DeploymentConditionBuilder>
     }
 
     /**
-     * A human readable message indicating details about the transition.
+     * message is a human readable string indicating details about the transition.
      */
     @JsonProperty("message")
     public void setMessage(String message) {
@@ -150,7 +150,7 @@ public class DeploymentCondition implements Editable<DeploymentConditionBuilder>
     }
 
     /**
-     * The reason for the condition's last transition.
+     * reason for the condition's last transition.
      */
     @JsonProperty("reason")
     public String getReason() {
@@ -158,7 +158,7 @@ public class DeploymentCondition implements Editable<DeploymentConditionBuilder>
     }
 
     /**
-     * The reason for the condition's last transition.
+     * reason for the condition's last transition.
      */
     @JsonProperty("reason")
     public void setReason(String reason) {
@@ -166,7 +166,7 @@ public class DeploymentCondition implements Editable<DeploymentConditionBuilder>
     }
 
     /**
-     * Status of the condition, one of True, False, Unknown.
+     * status of the condition, one of True, False, Unknown.
      */
     @JsonProperty("status")
     public String getStatus() {
@@ -174,7 +174,7 @@ public class DeploymentCondition implements Editable<DeploymentConditionBuilder>
     }
 
     /**
-     * Status of the condition, one of True, False, Unknown.
+     * status of the condition, one of True, False, Unknown.
      */
     @JsonProperty("status")
     public void setStatus(String status) {
@@ -182,7 +182,7 @@ public class DeploymentCondition implements Editable<DeploymentConditionBuilder>
     }
 
     /**
-     * Type of deployment condition.
+     * type of deployment condition.
      */
     @JsonProperty("type")
     public String getType() {
@@ -190,7 +190,7 @@ public class DeploymentCondition implements Editable<DeploymentConditionBuilder>
     }
 
     /**
-     * Type of deployment condition.
+     * type of deployment condition.
      */
     @JsonProperty("type")
     public void setType(String type) {

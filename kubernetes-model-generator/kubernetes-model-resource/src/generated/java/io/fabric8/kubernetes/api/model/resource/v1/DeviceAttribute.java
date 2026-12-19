@@ -116,7 +116,7 @@ public class DeviceAttribute implements Editable<DeviceAttributeBuilder>, Kubern
     }
 
     /**
-     * BoolValue is a true/false value.
+     * bool is a true/false value.
      */
     @JsonProperty("bool")
     public Boolean getBool() {
@@ -124,7 +124,7 @@ public class DeviceAttribute implements Editable<DeviceAttributeBuilder>, Kubern
     }
 
     /**
-     * BoolValue is a true/false value.
+     * bool is a true/false value.
      */
     @JsonProperty("bool")
     public void setBool(Boolean bool) {
@@ -132,7 +132,7 @@ public class DeviceAttribute implements Editable<DeviceAttributeBuilder>, Kubern
     }
 
     /**
-     * BoolValues is a non-empty list of true/false values.
+     * bools is a non-empty list of true/false values.<br><p> <br><p> This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      */
     @JsonProperty("bools")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -141,7 +141,7 @@ public class DeviceAttribute implements Editable<DeviceAttributeBuilder>, Kubern
     }
 
     /**
-     * BoolValues is a non-empty list of true/false values.
+     * bools is a non-empty list of true/false values.<br><p> <br><p> This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      */
     @JsonProperty("bools")
     public void setBools(List<Boolean> bools) {
@@ -149,7 +149,7 @@ public class DeviceAttribute implements Editable<DeviceAttributeBuilder>, Kubern
     }
 
     /**
-     * IntValue is a number.
+     * int is a number.
      */
     @JsonProperty("int")
     public Long getInt() {
@@ -157,7 +157,7 @@ public class DeviceAttribute implements Editable<DeviceAttributeBuilder>, Kubern
     }
 
     /**
-     * IntValue is a number.
+     * int is a number.
      */
     @JsonProperty("int")
     public void setInt(Long _int) {
@@ -165,7 +165,7 @@ public class DeviceAttribute implements Editable<DeviceAttributeBuilder>, Kubern
     }
 
     /**
-     * IntValues is a non-empty list of numbers.<br><p> <br><p> This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+     * ints is a non-empty list of numbers.<br><p> <br><p> This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      */
     @JsonProperty("ints")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -174,7 +174,7 @@ public class DeviceAttribute implements Editable<DeviceAttributeBuilder>, Kubern
     }
 
     /**
-     * IntValues is a non-empty list of numbers.<br><p> <br><p> This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+     * ints is a non-empty list of numbers.<br><p> <br><p> This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      */
     @JsonProperty("ints")
     public void setInts(List<Long> ints) {
@@ -182,7 +182,7 @@ public class DeviceAttribute implements Editable<DeviceAttributeBuilder>, Kubern
     }
 
     /**
-     * StringValue is a string. Must not be longer than 64 characters.
+     * string is a string. Must not be longer than 64 characters.
      */
     @JsonProperty("string")
     public String getString() {
@@ -190,7 +190,7 @@ public class DeviceAttribute implements Editable<DeviceAttributeBuilder>, Kubern
     }
 
     /**
-     * StringValue is a string. Must not be longer than 64 characters.
+     * string is a string. Must not be longer than 64 characters.
      */
     @JsonProperty("string")
     public void setString(String string) {
@@ -198,7 +198,7 @@ public class DeviceAttribute implements Editable<DeviceAttributeBuilder>, Kubern
     }
 
     /**
-     * StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.<br><p> <br><p> This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+     * strings is a non-empty list of strings. Each string must not be longer than 64 characters.<br><p> <br><p> This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      */
     @JsonProperty("strings")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -207,7 +207,7 @@ public class DeviceAttribute implements Editable<DeviceAttributeBuilder>, Kubern
     }
 
     /**
-     * StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.<br><p> <br><p> This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+     * strings is a non-empty list of strings. Each string must not be longer than 64 characters.<br><p> <br><p> This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      */
     @JsonProperty("strings")
     public void setStrings(List<String> strings) {
@@ -215,7 +215,7 @@ public class DeviceAttribute implements Editable<DeviceAttributeBuilder>, Kubern
     }
 
     /**
-     * VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+     * version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
      */
     @JsonProperty("version")
     public String getVersion() {
@@ -223,7 +223,7 @@ public class DeviceAttribute implements Editable<DeviceAttributeBuilder>, Kubern
     }
 
     /**
-     * VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+     * version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
      */
     @JsonProperty("version")
     public void setVersion(String version) {
@@ -231,7 +231,7 @@ public class DeviceAttribute implements Editable<DeviceAttributeBuilder>, Kubern
     }
 
     /**
-     * VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.<br><p> <br><p> This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+     * versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.<br><p> <br><p> This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      */
     @JsonProperty("versions")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -240,7 +240,7 @@ public class DeviceAttribute implements Editable<DeviceAttributeBuilder>, Kubern
     }
 
     /**
-     * VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.<br><p> <br><p> This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+     * versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.<br><p> <br><p> This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      */
     @JsonProperty("versions")
     public void setVersions(List<String> versions) {

@@ -115,7 +115,7 @@ public class DeviceSubRequest implements Editable<DeviceSubRequestBuilder>, Kube
     }
 
     /**
-     * AllocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:<br><p> <br><p> - ExactCount: This request is for a specific number of devices.<br><p>   This is the default. The exact number is provided in the<br><p>   count field.<br><p> <br><p> - All: This subrequest is for all of the matching devices in a pool.<br><p>   Allocation will fail if some devices are already allocated,<br><p>   unless adminAccess is requested.<br><p> <br><p> If AllocationMode is not specified, the default mode is ExactCount. If the mode is ExactCount and count is not specified, the default count is one. Any other subrequests must specify this field.<br><p> <br><p> More modes may get added in the future. Clients must refuse to handle requests with unknown modes.
+     * allocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:<br><p> <br><p> - ExactCount: This request is for a specific number of devices.<br><p>   This is the default. The exact number is provided in the<br><p>   count field.<br><p> <br><p> - All: This subrequest is for all of the matching devices in a pool.<br><p>   Allocation will fail if some devices are already allocated,<br><p>   unless adminAccess is requested.<br><p> <br><p> If AllocationMode is not specified, the default mode is ExactCount. If the mode is ExactCount and count is not specified, the default count is one. Any other subrequests must specify this field.<br><p> <br><p> More modes may get added in the future. Clients must refuse to handle requests with unknown modes.
      */
     @JsonProperty("allocationMode")
     public String getAllocationMode() {
@@ -123,7 +123,7 @@ public class DeviceSubRequest implements Editable<DeviceSubRequestBuilder>, Kube
     }
 
     /**
-     * AllocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:<br><p> <br><p> - ExactCount: This request is for a specific number of devices.<br><p>   This is the default. The exact number is provided in the<br><p>   count field.<br><p> <br><p> - All: This subrequest is for all of the matching devices in a pool.<br><p>   Allocation will fail if some devices are already allocated,<br><p>   unless adminAccess is requested.<br><p> <br><p> If AllocationMode is not specified, the default mode is ExactCount. If the mode is ExactCount and count is not specified, the default count is one. Any other subrequests must specify this field.<br><p> <br><p> More modes may get added in the future. Clients must refuse to handle requests with unknown modes.
+     * allocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:<br><p> <br><p> - ExactCount: This request is for a specific number of devices.<br><p>   This is the default. The exact number is provided in the<br><p>   count field.<br><p> <br><p> - All: This subrequest is for all of the matching devices in a pool.<br><p>   Allocation will fail if some devices are already allocated,<br><p>   unless adminAccess is requested.<br><p> <br><p> If AllocationMode is not specified, the default mode is ExactCount. If the mode is ExactCount and count is not specified, the default count is one. Any other subrequests must specify this field.<br><p> <br><p> More modes may get added in the future. Clients must refuse to handle requests with unknown modes.
      */
     @JsonProperty("allocationMode")
     public void setAllocationMode(String allocationMode) {
@@ -147,7 +147,7 @@ public class DeviceSubRequest implements Editable<DeviceSubRequestBuilder>, Kube
     }
 
     /**
-     * Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+     * count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
      */
     @JsonProperty("count")
     public Long getCount() {
@@ -155,7 +155,7 @@ public class DeviceSubRequest implements Editable<DeviceSubRequestBuilder>, Kube
     }
 
     /**
-     * Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+     * count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
      */
     @JsonProperty("count")
     public void setCount(Long count) {
@@ -163,7 +163,7 @@ public class DeviceSubRequest implements Editable<DeviceSubRequestBuilder>, Kube
     }
 
     /**
-     * DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.<br><p> <br><p> Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.<br><p> <br><p> Every derived attribute defined in this list must be referenced by at least one MatchAttribute or DistinctAttribute constraint in the `.devices.constraints` list.<br><p> <br><p> The maximum number of derived attributes is 32.<br><p> <br><p> This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
+     * derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.<br><p> <br><p> Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.<br><p> <br><p> Every derived attribute defined in this list must be referenced by at least one MatchAttribute or DistinctAttribute constraint in the `.devices.constraints` list.<br><p> <br><p> The maximum number of derived attributes is 32.<br><p> <br><p> This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
      */
     @JsonProperty("derivedAttributes")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -172,7 +172,7 @@ public class DeviceSubRequest implements Editable<DeviceSubRequestBuilder>, Kube
     }
 
     /**
-     * DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.<br><p> <br><p> Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.<br><p> <br><p> Every derived attribute defined in this list must be referenced by at least one MatchAttribute or DistinctAttribute constraint in the `.devices.constraints` list.<br><p> <br><p> The maximum number of derived attributes is 32.<br><p> <br><p> This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
+     * derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.<br><p> <br><p> Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.<br><p> <br><p> Every derived attribute defined in this list must be referenced by at least one MatchAttribute or DistinctAttribute constraint in the `.devices.constraints` list.<br><p> <br><p> The maximum number of derived attributes is 32.<br><p> <br><p> This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
      */
     @JsonProperty("derivedAttributes")
     public void setDerivedAttributes(List<DeviceDerivedAttribute> derivedAttributes) {
@@ -180,7 +180,7 @@ public class DeviceSubRequest implements Editable<DeviceSubRequestBuilder>, Kube
     }
 
     /**
-     * DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.<br><p> <br><p> A class is required. Which classes are available depends on the cluster.<br><p> <br><p> Administrators may use this to restrict which devices may get requested by only installing classes with selectors for permitted devices. If users are free to request anything without restrictions, then administrators can create an empty DeviceClass for users to reference.
+     * deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.<br><p> <br><p> A class is required. Which classes are available depends on the cluster.<br><p> <br><p> Administrators may use this to restrict which devices may get requested by only installing classes with selectors for permitted devices. If users are free to request anything without restrictions, then administrators can create an empty DeviceClass for users to reference.
      */
     @JsonProperty("deviceClassName")
     public String getDeviceClassName() {
@@ -188,7 +188,7 @@ public class DeviceSubRequest implements Editable<DeviceSubRequestBuilder>, Kube
     }
 
     /**
-     * DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.<br><p> <br><p> A class is required. Which classes are available depends on the cluster.<br><p> <br><p> Administrators may use this to restrict which devices may get requested by only installing classes with selectors for permitted devices. If users are free to request anything without restrictions, then administrators can create an empty DeviceClass for users to reference.
+     * deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.<br><p> <br><p> A class is required. Which classes are available depends on the cluster.<br><p> <br><p> Administrators may use this to restrict which devices may get requested by only installing classes with selectors for permitted devices. If users are free to request anything without restrictions, then administrators can create an empty DeviceClass for users to reference.
      */
     @JsonProperty("deviceClassName")
     public void setDeviceClassName(String deviceClassName) {
@@ -196,7 +196,7 @@ public class DeviceSubRequest implements Editable<DeviceSubRequestBuilder>, Kube
     }
 
     /**
-     * Name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format &lt;main request&gt;/&lt;subrequest&gt;.<br><p> <br><p> Must be a DNS label.
+     * name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format &lt;main request&gt;/&lt;subrequest&gt;.<br><p> <br><p> Must be a DNS label.
      */
     @JsonProperty("name")
     public String getName() {
@@ -204,7 +204,7 @@ public class DeviceSubRequest implements Editable<DeviceSubRequestBuilder>, Kube
     }
 
     /**
-     * Name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format &lt;main request&gt;/&lt;subrequest&gt;.<br><p> <br><p> Must be a DNS label.
+     * name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format &lt;main request&gt;/&lt;subrequest&gt;.<br><p> <br><p> Must be a DNS label.
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -212,7 +212,7 @@ public class DeviceSubRequest implements Editable<DeviceSubRequestBuilder>, Kube
     }
 
     /**
-     * Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
+     * selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
      */
     @JsonProperty("selectors")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -221,7 +221,7 @@ public class DeviceSubRequest implements Editable<DeviceSubRequestBuilder>, Kube
     }
 
     /**
-     * Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
+     * selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
      */
     @JsonProperty("selectors")
     public void setSelectors(List<DeviceSelector> selectors) {
@@ -229,7 +229,7 @@ public class DeviceSubRequest implements Editable<DeviceSubRequestBuilder>, Kube
     }
 
     /**
-     * If specified, the request's tolerations.<br><p> <br><p> Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.<br><p> <br><p> In addition, should any of the allocated devices get tainted with NoExecute after allocation and that effect is not tolerated, then all pods consuming the ResourceClaim get deleted to evict them. The scheduler will not let new pods reserve the claim while it has these tainted devices. Once all pods are evicted, the claim will get deallocated.<br><p> <br><p> The maximum number of tolerations is 16.<br><p> <br><p> This is a beta field and requires enabling the DRADeviceTaints feature gate.
+     * tolerations if specified, the request's tolerations.<br><p> <br><p> Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.<br><p> <br><p> In addition, should any of the allocated devices get tainted with NoExecute after allocation and that effect is not tolerated, then all pods consuming the ResourceClaim get deleted to evict them. The scheduler will not let new pods reserve the claim while it has these tainted devices. Once all pods are evicted, the claim will get deallocated.<br><p> <br><p> The maximum number of tolerations is 16.<br><p> <br><p> This is a beta field and requires enabling the DRADeviceTaints feature gate.
      */
     @JsonProperty("tolerations")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -238,7 +238,7 @@ public class DeviceSubRequest implements Editable<DeviceSubRequestBuilder>, Kube
     }
 
     /**
-     * If specified, the request's tolerations.<br><p> <br><p> Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.<br><p> <br><p> In addition, should any of the allocated devices get tainted with NoExecute after allocation and that effect is not tolerated, then all pods consuming the ResourceClaim get deleted to evict them. The scheduler will not let new pods reserve the claim while it has these tainted devices. Once all pods are evicted, the claim will get deallocated.<br><p> <br><p> The maximum number of tolerations is 16.<br><p> <br><p> This is a beta field and requires enabling the DRADeviceTaints feature gate.
+     * tolerations if specified, the request's tolerations.<br><p> <br><p> Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.<br><p> <br><p> In addition, should any of the allocated devices get tainted with NoExecute after allocation and that effect is not tolerated, then all pods consuming the ResourceClaim get deleted to evict them. The scheduler will not let new pods reserve the claim while it has these tainted devices. Once all pods are evicted, the claim will get deallocated.<br><p> <br><p> The maximum number of tolerations is 16.<br><p> <br><p> This is a beta field and requires enabling the DRADeviceTaints feature gate.
      */
     @JsonProperty("tolerations")
     public void setTolerations(List<DeviceToleration> tolerations) {

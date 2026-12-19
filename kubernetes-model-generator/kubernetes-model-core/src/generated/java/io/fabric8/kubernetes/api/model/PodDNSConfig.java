@@ -66,7 +66,7 @@ public class PodDNSConfig implements Editable<PodDNSConfigBuilder>, KubernetesRe
     }
 
     /**
-     * A list of DNS name server IP addresses. This will be appended to the base nameservers generated from DNSPolicy. Duplicated nameservers will be removed.
+     * nameservers is a list of DNS name server IP addresses. This will be appended to the base nameservers generated from DNSPolicy. Duplicated nameservers will be removed.
      */
     @JsonProperty("nameservers")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -75,7 +75,7 @@ public class PodDNSConfig implements Editable<PodDNSConfigBuilder>, KubernetesRe
     }
 
     /**
-     * A list of DNS name server IP addresses. This will be appended to the base nameservers generated from DNSPolicy. Duplicated nameservers will be removed.
+     * nameservers is a list of DNS name server IP addresses. This will be appended to the base nameservers generated from DNSPolicy. Duplicated nameservers will be removed.
      */
     @JsonProperty("nameservers")
     public void setNameservers(List<String> nameservers) {
@@ -83,7 +83,7 @@ public class PodDNSConfig implements Editable<PodDNSConfigBuilder>, KubernetesRe
     }
 
     /**
-     * A list of DNS resolver options. This will be merged with the base options generated from DNSPolicy. Duplicated entries will be removed. Resolution options given in Options will override those that appear in the base DNSPolicy.
+     * options is a list of DNS resolver options. This will be merged with the base options generated from DNSPolicy. Duplicated entries will be removed. Resolution options given in Options will override those that appear in the base DNSPolicy.
      */
     @JsonProperty("options")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -92,7 +92,7 @@ public class PodDNSConfig implements Editable<PodDNSConfigBuilder>, KubernetesRe
     }
 
     /**
-     * A list of DNS resolver options. This will be merged with the base options generated from DNSPolicy. Duplicated entries will be removed. Resolution options given in Options will override those that appear in the base DNSPolicy.
+     * options is a list of DNS resolver options. This will be merged with the base options generated from DNSPolicy. Duplicated entries will be removed. Resolution options given in Options will override those that appear in the base DNSPolicy.
      */
     @JsonProperty("options")
     public void setOptions(List<PodDNSConfigOption> options) {
@@ -100,7 +100,7 @@ public class PodDNSConfig implements Editable<PodDNSConfigBuilder>, KubernetesRe
     }
 
     /**
-     * A list of DNS search domains for host-name lookup. This will be appended to the base search paths generated from DNSPolicy. Duplicated search paths will be removed.
+     * searches is a list of DNS search domains for host-name lookup. This will be appended to the base search paths generated from DNSPolicy. Duplicated search paths will be removed.
      */
     @JsonProperty("searches")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -109,7 +109,7 @@ public class PodDNSConfig implements Editable<PodDNSConfigBuilder>, KubernetesRe
     }
 
     /**
-     * A list of DNS search domains for host-name lookup. This will be appended to the base search paths generated from DNSPolicy. Duplicated search paths will be removed.
+     * searches is a list of DNS search domains for host-name lookup. This will be appended to the base search paths generated from DNSPolicy. Duplicated search paths will be removed.
      */
     @JsonProperty("searches")
     public void setSearches(List<String> searches) {

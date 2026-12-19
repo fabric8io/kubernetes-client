@@ -29,6 +29,7 @@ import tools.jackson.databind.annotation.JsonDeserialize;
     "command",
     "env",
     "envFrom",
+    "hostCgroupNamespace",
     "image",
     "imagePullPolicy",
     "lifecycle",
@@ -74,6 +75,8 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     @JsonProperty("envFrom")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private List<EnvFromSource> envFrom = new ArrayList<>();
+    @JsonProperty("hostCgroupNamespace")
+    private Boolean hostCgroupNamespace;
     @JsonProperty("image")
     private String image;
     @JsonProperty("imagePullPolicy")
@@ -130,12 +133,13 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     public Container() {
     }
 
-    public Container(List<String> args, List<String> command, List<EnvVar> env, List<EnvFromSource> envFrom, String image, String imagePullPolicy, Lifecycle lifecycle, Probe livenessProbe, String name, List<ContainerPort> ports, Probe readinessProbe, List<ContainerResizePolicy> resizePolicy, ResourceRequirements resources, String restartPolicy, List<ContainerRestartRule> restartPolicyRules, SecurityContext securityContext, Probe startupProbe, Boolean stdin, Boolean stdinOnce, String terminationMessagePath, String terminationMessagePolicy, Boolean tty, List<VolumeDevice> volumeDevices, List<VolumeMount> volumeMounts, String workingDir) {
+    public Container(List<String> args, List<String> command, List<EnvVar> env, List<EnvFromSource> envFrom, Boolean hostCgroupNamespace, String image, String imagePullPolicy, Lifecycle lifecycle, Probe livenessProbe, String name, List<ContainerPort> ports, Probe readinessProbe, List<ContainerResizePolicy> resizePolicy, ResourceRequirements resources, String restartPolicy, List<ContainerRestartRule> restartPolicyRules, SecurityContext securityContext, Probe startupProbe, Boolean stdin, Boolean stdinOnce, String terminationMessagePath, String terminationMessagePolicy, Boolean tty, List<VolumeDevice> volumeDevices, List<VolumeMount> volumeMounts, String workingDir) {
         super();
         this.args = args;
         this.command = command;
         this.env = env;
         this.envFrom = envFrom;
+        this.hostCgroupNamespace = hostCgroupNamespace;
         this.image = image;
         this.imagePullPolicy = imagePullPolicy;
         this.lifecycle = lifecycle;
@@ -160,7 +164,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Arguments to the entrypoint. The container image's CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container's environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+     * args are the arguments to the entrypoint. The container image's CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container's environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
      */
     @JsonProperty("args")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -169,7 +173,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Arguments to the entrypoint. The container image's CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container's environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+     * args are the arguments to the entrypoint. The container image's CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container's environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
      */
     @JsonProperty("args")
     public void setArgs(List<String> args) {
@@ -177,7 +181,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Entrypoint array. Not executed within a shell. The container image's ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container's environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+     * command is the entrypoint array. Not executed within a shell. The container image's ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container's environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
      */
     @JsonProperty("command")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -186,7 +190,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Entrypoint array. Not executed within a shell. The container image's ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container's environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+     * command is the entrypoint array. Not executed within a shell. The container image's ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container's environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
      */
     @JsonProperty("command")
     public void setCommand(List<String> command) {
@@ -194,7 +198,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * List of environment variables to set in the container. Cannot be updated.
+     * env is the list of environment variables to set in the container. Cannot be updated.
      */
     @JsonProperty("env")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -203,7 +207,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * List of environment variables to set in the container. Cannot be updated.
+     * env is the list of environment variables to set in the container. Cannot be updated.
      */
     @JsonProperty("env")
     public void setEnv(List<EnvVar> env) {
@@ -211,7 +215,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * List of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except '='. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
+     * envFrom is the list of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except '='. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
      */
     @JsonProperty("envFrom")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -220,7 +224,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * List of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except '='. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
+     * envFrom is the list of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except '='. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
      */
     @JsonProperty("envFrom")
     public void setEnvFrom(List<EnvFromSource> envFrom) {
@@ -228,7 +232,23 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Container image name. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets.
+     * hostCgroupNamespace specifies whether the container uses the host's cgroup namespace. If true, the container shares the cgroup namespace with the host, so cgroups other than the container's own cgroup are visible to the container. If false, a new cgroup namespace rooted at the container's own cgroup is created for the container. If unset, the container runtime selects the behavior. Must not be set to true when the pod uses user namespaces (spec.hostUsers is false). Must not be set to true with securityContext.cgroupOptions.mountMode set to ReadWrite, unless securityContext.privileged is true. Must not be set when spec.os.name is windows. The runtime handler must support cgroup namespaces, otherwise the container will fail to start. Cannot be updated.
+     */
+    @JsonProperty("hostCgroupNamespace")
+    public Boolean getHostCgroupNamespace() {
+        return hostCgroupNamespace;
+    }
+
+    /**
+     * hostCgroupNamespace specifies whether the container uses the host's cgroup namespace. If true, the container shares the cgroup namespace with the host, so cgroups other than the container's own cgroup are visible to the container. If false, a new cgroup namespace rooted at the container's own cgroup is created for the container. If unset, the container runtime selects the behavior. Must not be set to true when the pod uses user namespaces (spec.hostUsers is false). Must not be set to true with securityContext.cgroupOptions.mountMode set to ReadWrite, unless securityContext.privileged is true. Must not be set when spec.os.name is windows. The runtime handler must support cgroup namespaces, otherwise the container will fail to start. Cannot be updated.
+     */
+    @JsonProperty("hostCgroupNamespace")
+    public void setHostCgroupNamespace(Boolean hostCgroupNamespace) {
+        this.hostCgroupNamespace = hostCgroupNamespace;
+    }
+
+    /**
+     * image is the container image name. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets.
      */
     @JsonProperty("image")
     public String getImage() {
@@ -236,7 +256,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Container image name. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets.
+     * image is the container image name. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets.
      */
     @JsonProperty("image")
     public void setImage(String image) {
@@ -244,7 +264,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
+     * imagePullPolicy is the image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
      */
     @JsonProperty("imagePullPolicy")
     public String getImagePullPolicy() {
@@ -252,7 +272,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
+     * imagePullPolicy is the image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
      */
     @JsonProperty("imagePullPolicy")
     public void setImagePullPolicy(String imagePullPolicy) {
@@ -292,7 +312,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Name of the container specified as a DNS_LABEL. Each container in a pod must have a unique name (DNS_LABEL). Cannot be updated.
+     * name of the container specified as a DNS_LABEL. Each container in a pod must have a unique name (DNS_LABEL). Cannot be updated.
      */
     @JsonProperty("name")
     public String getName() {
@@ -300,7 +320,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Name of the container specified as a DNS_LABEL. Each container in a pod must have a unique name (DNS_LABEL). Cannot be updated.
+     * name of the container specified as a DNS_LABEL. Each container in a pod must have a unique name (DNS_LABEL). Cannot be updated.
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -308,7 +328,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * List of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default "0.0.0.0" address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.
+     * ports is the list of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default "0.0.0.0" address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.
      */
     @JsonProperty("ports")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -317,7 +337,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * List of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default "0.0.0.0" address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.
+     * ports is the list of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default "0.0.0.0" address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.
      */
     @JsonProperty("ports")
     public void setPorts(List<ContainerPort> ports) {
@@ -341,7 +361,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Resources resize policy for the container. This field cannot be set on ephemeral containers.
+     * resizePolicy is the resize policy for the container. This field cannot be set on ephemeral containers.
      */
     @JsonProperty("resizePolicy")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -350,7 +370,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Resources resize policy for the container. This field cannot be set on ephemeral containers.
+     * resizePolicy is the resize policy for the container. This field cannot be set on ephemeral containers.
      */
     @JsonProperty("resizePolicy")
     public void setResizePolicy(List<ContainerResizePolicy> resizePolicy) {
@@ -374,7 +394,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * RestartPolicy defines the restart behavior of individual containers in a pod. This overrides the pod-level restart policy. When this field is not specified, the restart behavior is defined by the Pod's restart policy and the container type. Additionally, setting the RestartPolicy as "Always" for the init container will have the following effect: this init container will be continually restarted on exit until all regular containers have terminated. Once all regular containers have completed, all init containers with restartPolicy "Always" will be shut down. This lifecycle differs from normal init containers and is often referred to as a "sidecar" container. Although this init container still starts in the init container sequence, it does not wait for the container to complete before proceeding to the next init container. Instead, the next init container starts immediately after this init container is started, or after any startupProbe has successfully completed.
+     * restartPolicy defines the restart behavior of individual containers in a pod. This overrides the pod-level restart policy. When this field is not specified, the restart behavior is defined by the Pod's restart policy and the container type. Additionally, setting the RestartPolicy as "Always" for the init container will have the following effect: this init container will be continually restarted on exit until all regular containers have terminated. Once all regular containers have completed, all init containers with restartPolicy "Always" will be shut down. This lifecycle differs from normal init containers and is often referred to as a "sidecar" container. Although this init container still starts in the init container sequence, it does not wait for the container to complete before proceeding to the next init container. Instead, the next init container starts immediately after this init container is started, or after any startupProbe has successfully completed.
      */
     @JsonProperty("restartPolicy")
     public String getRestartPolicy() {
@@ -382,7 +402,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * RestartPolicy defines the restart behavior of individual containers in a pod. This overrides the pod-level restart policy. When this field is not specified, the restart behavior is defined by the Pod's restart policy and the container type. Additionally, setting the RestartPolicy as "Always" for the init container will have the following effect: this init container will be continually restarted on exit until all regular containers have terminated. Once all regular containers have completed, all init containers with restartPolicy "Always" will be shut down. This lifecycle differs from normal init containers and is often referred to as a "sidecar" container. Although this init container still starts in the init container sequence, it does not wait for the container to complete before proceeding to the next init container. Instead, the next init container starts immediately after this init container is started, or after any startupProbe has successfully completed.
+     * restartPolicy defines the restart behavior of individual containers in a pod. This overrides the pod-level restart policy. When this field is not specified, the restart behavior is defined by the Pod's restart policy and the container type. Additionally, setting the RestartPolicy as "Always" for the init container will have the following effect: this init container will be continually restarted on exit until all regular containers have terminated. Once all regular containers have completed, all init containers with restartPolicy "Always" will be shut down. This lifecycle differs from normal init containers and is often referred to as a "sidecar" container. Although this init container still starts in the init container sequence, it does not wait for the container to complete before proceeding to the next init container. Instead, the next init container starts immediately after this init container is started, or after any startupProbe has successfully completed.
      */
     @JsonProperty("restartPolicy")
     public void setRestartPolicy(String restartPolicy) {
@@ -390,7 +410,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod's RestartPolicy.
+     * restartPolicyRules represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod's RestartPolicy.
      */
     @JsonProperty("restartPolicyRules")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -399,7 +419,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod's RestartPolicy.
+     * restartPolicyRules represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod's RestartPolicy.
      */
     @JsonProperty("restartPolicyRules")
     public void setRestartPolicyRules(List<ContainerRestartRule> restartPolicyRules) {
@@ -439,7 +459,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
+     * stdin indicates whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
      */
     @JsonProperty("stdin")
     public Boolean getStdin() {
@@ -447,7 +467,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
+     * stdin indicates whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
      */
     @JsonProperty("stdin")
     public void setStdin(Boolean stdin) {
@@ -455,7 +475,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
+     * stdinOnce indicates whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
      */
     @JsonProperty("stdinOnce")
     public Boolean getStdinOnce() {
@@ -463,7 +483,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
+     * stdinOnce indicates whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
      */
     @JsonProperty("stdinOnce")
     public void setStdinOnce(Boolean stdinOnce) {
@@ -471,7 +491,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Optional: Path at which the file to which the container's termination message will be written is mounted into the container's filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
+     * terminationMessagePath is the optional path at which the file to which the container's termination message will be written is mounted into the container's filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
      */
     @JsonProperty("terminationMessagePath")
     public String getTerminationMessagePath() {
@@ -479,7 +499,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Optional: Path at which the file to which the container's termination message will be written is mounted into the container's filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
+     * terminationMessagePath is the optional path at which the file to which the container's termination message will be written is mounted into the container's filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
      */
     @JsonProperty("terminationMessagePath")
     public void setTerminationMessagePath(String terminationMessagePath) {
@@ -487,7 +507,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Indicate how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
+     * terminationMessagePolicy indicates how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
      */
     @JsonProperty("terminationMessagePolicy")
     public String getTerminationMessagePolicy() {
@@ -495,7 +515,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Indicate how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
+     * terminationMessagePolicy indicates how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
      */
     @JsonProperty("terminationMessagePolicy")
     public void setTerminationMessagePolicy(String terminationMessagePolicy) {
@@ -503,7 +523,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Whether this container should allocate a TTY for itself, also requires 'stdin' to be true. Default is false.
+     * tty indicates whether this container should allocate a TTY for itself, also requires 'stdin' to be true. Default is false.
      */
     @JsonProperty("tty")
     public Boolean getTty() {
@@ -511,7 +531,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Whether this container should allocate a TTY for itself, also requires 'stdin' to be true. Default is false.
+     * tty indicates whether this container should allocate a TTY for itself, also requires 'stdin' to be true. Default is false.
      */
     @JsonProperty("tty")
     public void setTty(Boolean tty) {
@@ -536,7 +556,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Pod volumes to mount into the container's filesystem. Cannot be updated.
+     * volumeMounts are the pod volumes to mount into the container's filesystem. Cannot be updated.
      */
     @JsonProperty("volumeMounts")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -545,7 +565,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Pod volumes to mount into the container's filesystem. Cannot be updated.
+     * volumeMounts are the pod volumes to mount into the container's filesystem. Cannot be updated.
      */
     @JsonProperty("volumeMounts")
     public void setVolumeMounts(List<VolumeMount> volumeMounts) {
@@ -553,7 +573,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Container's working directory. If not specified, the container runtime's default will be used, which might be configured in the container image. Cannot be updated.
+     * workingDir is the Container's working directory. If not specified, the container runtime's default will be used, which might be configured in the container image. Cannot be updated.
      */
     @JsonProperty("workingDir")
     public String getWorkingDir() {
@@ -561,7 +581,7 @@ public class Container implements Editable<ContainerBuilder>, KubernetesResource
     }
 
     /**
-     * Container's working directory. If not specified, the container runtime's default will be used, which might be configured in the container image. Cannot be updated.
+     * workingDir is the Container's working directory. If not specified, the container runtime's default will be used, which might be configured in the container image. Cannot be updated.
      */
     @JsonProperty("workingDir")
     public void setWorkingDir(String workingDir) {

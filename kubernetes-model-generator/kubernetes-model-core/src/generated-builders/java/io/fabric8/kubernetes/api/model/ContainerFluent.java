@@ -30,6 +30,7 @@ public class ContainerFluent<A extends io.fabric8.kubernetes.api.model.Container
   private List<String> command = new ArrayList<String>();
   private ArrayList<EnvVarBuilder> env = new ArrayList<EnvVarBuilder>();
   private ArrayList<EnvFromSourceBuilder> envFrom = new ArrayList<EnvFromSourceBuilder>();
+  private Boolean hostCgroupNamespace;
   private String image;
   private String imagePullPolicy;
   private LifecycleBuilder lifecycle;
@@ -682,6 +683,7 @@ public class ContainerFluent<A extends io.fabric8.kubernetes.api.model.Container
         this.withCommand(instance.getCommand());
         this.withEnv(instance.getEnv());
         this.withEnvFrom(instance.getEnvFrom());
+        this.withHostCgroupNamespace(instance.getHostCgroupNamespace());
         this.withImage(instance.getImage());
         this.withImagePullPolicy(instance.getImagePullPolicy());
         this.withLifecycle(instance.getLifecycle());
@@ -1054,6 +1056,9 @@ public class ContainerFluent<A extends io.fabric8.kubernetes.api.model.Container
     if (!(Objects.equals(envFrom, that.envFrom))) {
       return false;
     }
+    if (!(Objects.equals(hostCgroupNamespace, that.hostCgroupNamespace))) {
+      return false;
+    }
     if (!(Objects.equals(image, that.image))) {
       return false;
     }
@@ -1151,6 +1156,10 @@ public class ContainerFluent<A extends io.fabric8.kubernetes.api.model.Container
     return this.command.get(0);
   }
   
+  public Boolean getHostCgroupNamespace() {
+    return this.hostCgroupNamespace;
+  }
+  
   public String getImage() {
     return this.image;
   }
@@ -1235,6 +1244,10 @@ public class ContainerFluent<A extends io.fabric8.kubernetes.api.model.Container
   
   public boolean hasEnvFrom() {
     return this.envFrom != null && !(this.envFrom.isEmpty());
+  }
+  
+  public boolean hasHostCgroupNamespace() {
+    return this.hostCgroupNamespace != null;
   }
   
   public boolean hasImage() {
@@ -1403,7 +1416,7 @@ public class ContainerFluent<A extends io.fabric8.kubernetes.api.model.Container
   }
   
   public int hashCode() {
-    return Objects.hash(args, command, env, envFrom, image, imagePullPolicy, lifecycle, livenessProbe, name, ports, readinessProbe, resizePolicy, resources, restartPolicy, restartPolicyRules, securityContext, startupProbe, stdin, stdinOnce, terminationMessagePath, terminationMessagePolicy, tty, volumeDevices, volumeMounts, workingDir, additionalProperties);
+    return Objects.hash(args, command, env, envFrom, hostCgroupNamespace, image, imagePullPolicy, lifecycle, livenessProbe, name, ports, readinessProbe, resizePolicy, resources, restartPolicy, restartPolicyRules, securityContext, startupProbe, stdin, stdinOnce, terminationMessagePath, terminationMessagePolicy, tty, volumeDevices, volumeMounts, workingDir, additionalProperties);
   }
   
   public A removeAllFromArgs(Collection<String> items) {
@@ -1922,6 +1935,11 @@ public class ContainerFluent<A extends io.fabric8.kubernetes.api.model.Container
         sb.append(envFrom);
         sb.append(",");
     }
+    if (!(hostCgroupNamespace == null)) {
+        sb.append("hostCgroupNamespace:");
+        sb.append(hostCgroupNamespace);
+        sb.append(",");
+    }
     if (!(image == null)) {
         sb.append("image:");
         sb.append(image);
@@ -2147,6 +2165,15 @@ public class ContainerFluent<A extends io.fabric8.kubernetes.api.model.Container
         this.addToEnvFrom(item);
       }
     }
+    return (A) this;
+  }
+  
+  public A withHostCgroupNamespace() {
+    return withHostCgroupNamespace(true);
+  }
+  
+  public A withHostCgroupNamespace(Boolean hostCgroupNamespace) {
+    this.hostCgroupNamespace = hostCgroupNamespace;
     return (A) this;
   }
   

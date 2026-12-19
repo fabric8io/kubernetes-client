@@ -40,6 +40,7 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 @JsonDeserialize(using = tools.jackson.databind.ValueDeserializer.None.class)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
+    "driverRegistrations",
     "drivers"
 })
 @ToString
@@ -67,6 +68,9 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 public class CSINodeSpec implements Editable<CSINodeSpecBuilder>, KubernetesResource
 {
 
+    @JsonProperty("driverRegistrations")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private List<CSINodeDriverRegistration> driverRegistrations = new ArrayList<>();
     @JsonProperty("drivers")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private List<CSINodeDriver> drivers = new ArrayList<>();
@@ -79,13 +83,31 @@ public class CSINodeSpec implements Editable<CSINodeSpecBuilder>, KubernetesReso
     public CSINodeSpec() {
     }
 
-    public CSINodeSpec(List<CSINodeDriver> drivers) {
+    public CSINodeSpec(List<CSINodeDriverRegistration> driverRegistrations, List<CSINodeDriver> drivers) {
         super();
+        this.driverRegistrations = driverRegistrations;
         this.drivers = drivers;
     }
 
     /**
-     * drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+     * driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver's NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry's nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+     */
+    @JsonProperty("driverRegistrations")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    public List<CSINodeDriverRegistration> getDriverRegistrations() {
+        return driverRegistrations;
+    }
+
+    /**
+     * driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver's NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry's nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+     */
+    @JsonProperty("driverRegistrations")
+    public void setDriverRegistrations(List<CSINodeDriverRegistration> driverRegistrations) {
+        this.driverRegistrations = driverRegistrations;
+    }
+
+    /**
+     * drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
      */
     @JsonProperty("drivers")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -94,7 +116,7 @@ public class CSINodeSpec implements Editable<CSINodeSpecBuilder>, KubernetesReso
     }
 
     /**
-     * drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+     * drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
      */
     @JsonProperty("drivers")
     public void setDrivers(List<CSINodeDriver> drivers) {

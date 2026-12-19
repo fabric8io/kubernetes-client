@@ -25,7 +25,7 @@ public class CSINodeSpecBuilder extends CSINodeSpecFluent<CSINodeSpecBuilder> im
   }
 
   public CSINodeSpec build() {
-    CSINodeSpec buildable = new CSINodeSpec(fluent.buildDrivers());
+    CSINodeSpec buildable = new CSINodeSpec(fluent.buildDriverRegistrations(), fluent.buildDrivers());
     buildable.setAdditionalProperties(fluent.getAdditionalProperties());
     return buildable;
   }

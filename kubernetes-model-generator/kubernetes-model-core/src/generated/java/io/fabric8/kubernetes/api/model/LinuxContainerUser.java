@@ -64,7 +64,7 @@ public class LinuxContainerUser implements Editable<LinuxContainerUserBuilder>, 
     }
 
     /**
-     * GID is the primary gid initially attached to the first process in the container
+     * gid is the primary gid initially attached to the first process in the container
      */
     @JsonProperty("gid")
     public Long getGid() {
@@ -72,7 +72,7 @@ public class LinuxContainerUser implements Editable<LinuxContainerUserBuilder>, 
     }
 
     /**
-     * GID is the primary gid initially attached to the first process in the container
+     * gid is the primary gid initially attached to the first process in the container
      */
     @JsonProperty("gid")
     public void setGid(Long gid) {
@@ -80,7 +80,7 @@ public class LinuxContainerUser implements Editable<LinuxContainerUserBuilder>, 
     }
 
     /**
-     * SupplementalGroups are the supplemental groups initially attached to the first process in the container
+     * supplementalGroups are the supplemental groups initially attached to the first process in the container
      */
     @JsonProperty("supplementalGroups")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -89,7 +89,7 @@ public class LinuxContainerUser implements Editable<LinuxContainerUserBuilder>, 
     }
 
     /**
-     * SupplementalGroups are the supplemental groups initially attached to the first process in the container
+     * supplementalGroups are the supplemental groups initially attached to the first process in the container
      */
     @JsonProperty("supplementalGroups")
     public void setSupplementalGroups(List<Long> supplementalGroups) {
@@ -97,7 +97,7 @@ public class LinuxContainerUser implements Editable<LinuxContainerUserBuilder>, 
     }
 
     /**
-     * UID is the primary uid initially attached to the first process in the container
+     * uid is the primary uid initially attached to the first process in the container
      */
     @JsonProperty("uid")
     public Long getUid() {
@@ -105,7 +105,7 @@ public class LinuxContainerUser implements Editable<LinuxContainerUserBuilder>, 
     }
 
     /**
-     * UID is the primary uid initially attached to the first process in the container
+     * uid is the primary uid initially attached to the first process in the container
      */
     @JsonProperty("uid")
     public void setUid(Long uid) {

@@ -145,7 +145,7 @@ public class PodGroupTemplate implements Editable<PodGroupTemplateBuilder>, Kube
     }
 
     /**
-     * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+     * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
      */
     @JsonProperty("preemptionPolicy")
     public String getPreemptionPolicy() {
@@ -153,7 +153,7 @@ public class PodGroupTemplate implements Editable<PodGroupTemplateBuilder>, Kube
     }
 
     /**
-     * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+     * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
      */
     @JsonProperty("preemptionPolicy")
     public void setPreemptionPolicy(String preemptionPolicy) {

@@ -85,7 +85,7 @@ public class CSINodeStatus implements Editable<CSINodeStatusBuilder>, Kubernetes
     }
 
     /**
-     * storageHealth contains backend health reports for CSI drivers registered on the node.
+     * storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
      */
     @JsonProperty("storageHealth")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -94,7 +94,7 @@ public class CSINodeStatus implements Editable<CSINodeStatusBuilder>, Kubernetes
     }
 
     /**
-     * storageHealth contains backend health reports for CSI drivers registered on the node.
+     * storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
      */
     @JsonProperty("storageHealth")
     public void setStorageHealth(List<StorageHealth> storageHealth) {

@@ -57,7 +57,7 @@ public class TCPSocketAction implements Editable<TCPSocketActionBuilder>, Kubern
     }
 
     /**
-     * Optional: Host name to connect to, defaults to the pod IP.
+     * host is the optional host name to connect to, defaults to the pod IP.
      */
     @JsonProperty("host")
     public String getHost() {
@@ -65,7 +65,7 @@ public class TCPSocketAction implements Editable<TCPSocketActionBuilder>, Kubern
     }
 
     /**
-     * Optional: Host name to connect to, defaults to the pod IP.
+     * host is the optional host name to connect to, defaults to the pod IP.
      */
     @JsonProperty("host")
     public void setHost(String host) {

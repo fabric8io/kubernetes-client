@@ -95,7 +95,7 @@ public class ResourcePoolStatusRequestStatus implements Editable<ResourcePoolSta
     }
 
     /**
-     * Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.<br><p> <br><p> Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed
+     * conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.<br><p> <br><p> Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed - "WaitingForPools": True while the controller waits for incomplete pools
      */
     @JsonProperty("conditions")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -104,7 +104,7 @@ public class ResourcePoolStatusRequestStatus implements Editable<ResourcePoolSta
     }
 
     /**
-     * Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.<br><p> <br><p> Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed
+     * conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.<br><p> <br><p> Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed - "WaitingForPools": True while the controller waits for incomplete pools
      */
     @JsonProperty("conditions")
     public void setConditions(List<Condition> conditions) {
@@ -112,7 +112,7 @@ public class ResourcePoolStatusRequestStatus implements Editable<ResourcePoolSta
     }
 
     /**
-     * PoolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
+     * poolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
      */
     @JsonProperty("poolCount")
     public Integer getPoolCount() {
@@ -120,7 +120,7 @@ public class ResourcePoolStatusRequestStatus implements Editable<ResourcePoolSta
     }
 
     /**
-     * PoolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
+     * poolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
      */
     @JsonProperty("poolCount")
     public void setPoolCount(Integer poolCount) {
@@ -128,7 +128,7 @@ public class ResourcePoolStatusRequestStatus implements Editable<ResourcePoolSta
     }
 
     /**
-     * Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) &lt; poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+     * pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) &lt; poolCount`, the list was truncated. When omitted, no pools matched the request filters.
      */
     @JsonProperty("pools")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -137,7 +137,7 @@ public class ResourcePoolStatusRequestStatus implements Editable<ResourcePoolSta
     }
 
     /**
-     * Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) &lt; poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+     * pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) &lt; poolCount`, the list was truncated. When omitted, no pools matched the request filters.
      */
     @JsonProperty("pools")
     public void setPools(List<PoolStatus> pools) {

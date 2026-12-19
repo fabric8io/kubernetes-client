@@ -57,7 +57,7 @@ public class ContainerRestartRule implements Editable<ContainerRestartRuleBuilde
     }
 
     /**
-     * Specifies the action taken on a container exit if the requirements are satisfied. The only possible value is "Restart" to restart the container.
+     * action specifies the action taken on a container exit if the requirements are satisfied. The only possible value is "Restart" to restart the container.
      */
     @JsonProperty("action")
     public String getAction() {
@@ -65,7 +65,7 @@ public class ContainerRestartRule implements Editable<ContainerRestartRuleBuilde
     }
 
     /**
-     * Specifies the action taken on a container exit if the requirements are satisfied. The only possible value is "Restart" to restart the container.
+     * action specifies the action taken on a container exit if the requirements are satisfied. The only possible value is "Restart" to restart the container.
      */
     @JsonProperty("action")
     public void setAction(String action) {

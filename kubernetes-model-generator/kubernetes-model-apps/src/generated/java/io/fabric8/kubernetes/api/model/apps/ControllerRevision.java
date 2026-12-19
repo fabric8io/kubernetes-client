@@ -169,7 +169,7 @@ public class ControllerRevision implements Editable<ControllerRevisionBuilder>, 
     }
 
     /**
-     * Revision indicates the revision of the state represented by Data.
+     * revision indicates the revision of the state represented by Data.
      */
     @JsonProperty("revision")
     public Long getRevision() {
@@ -177,7 +177,7 @@ public class ControllerRevision implements Editable<ControllerRevisionBuilder>, 
     }
 
     /**
-     * Revision indicates the revision of the state represented by Data.
+     * revision indicates the revision of the state represented by Data.
      */
     @JsonProperty("revision")
     public void setRevision(Long revision) {

@@ -22,7 +22,7 @@ import lombok.experimental.Accessors;
 import tools.jackson.databind.annotation.JsonDeserialize;
 
 /**
- * Status of all the conditions for the component as a list of ComponentStatus objects. Deprecated: This API is deprecated in v1.19+
+ * Status of all the conditions for the component as a list of ComponentStatus objects.
  */
 @JsonDeserialize(using = tools.jackson.databind.ValueDeserializer.None.class)
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -121,7 +121,7 @@ public class ComponentStatusList implements Editable<ComponentStatusListBuilder>
     }
 
     /**
-     * Status of all the conditions for the component as a list of ComponentStatus objects. Deprecated: This API is deprecated in v1.19+
+     * Status of all the conditions for the component as a list of ComponentStatus objects.
      */
     @JsonProperty("metadata")
     public ListMeta getMetadata() {
@@ -129,7 +129,7 @@ public class ComponentStatusList implements Editable<ComponentStatusListBuilder>
     }
 
     /**
-     * Status of all the conditions for the component as a list of ComponentStatus objects. Deprecated: This API is deprecated in v1.19+
+     * Status of all the conditions for the component as a list of ComponentStatus objects.
      */
     @JsonProperty("metadata")
     public void setMetadata(ListMeta metadata) {

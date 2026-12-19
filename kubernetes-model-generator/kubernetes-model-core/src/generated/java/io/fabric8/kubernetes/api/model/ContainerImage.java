@@ -60,7 +60,7 @@ public class ContainerImage implements Editable<ContainerImageBuilder>, Kubernet
     }
 
     /**
-     * Names by which this image is known. e.g. ["kubernetes.example/hyperkube:v1.0.7", "cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7"]
+     * names by which this image is known. e.g. ["kubernetes.example/hyperkube:v1.0.7", "cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7"]
      */
     @JsonProperty("names")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -69,7 +69,7 @@ public class ContainerImage implements Editable<ContainerImageBuilder>, Kubernet
     }
 
     /**
-     * Names by which this image is known. e.g. ["kubernetes.example/hyperkube:v1.0.7", "cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7"]
+     * names by which this image is known. e.g. ["kubernetes.example/hyperkube:v1.0.7", "cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7"]
      */
     @JsonProperty("names")
     public void setNames(List<String> names) {
@@ -77,7 +77,7 @@ public class ContainerImage implements Editable<ContainerImageBuilder>, Kubernet
     }
 
     /**
-     * The size of the image in bytes.
+     * sizeBytes is the size of the image in bytes.
      */
     @JsonProperty("sizeBytes")
     public Long getSizeBytes() {
@@ -85,7 +85,7 @@ public class ContainerImage implements Editable<ContainerImageBuilder>, Kubernet
     }
 
     /**
-     * The size of the image in bytes.
+     * sizeBytes is the size of the image in bytes.
      */
     @JsonProperty("sizeBytes")
     public void setSizeBytes(Long sizeBytes) {

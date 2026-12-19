@@ -26,6 +26,7 @@ import tools.jackson.databind.annotation.JsonDeserialize;
     "allowPrivilegeEscalation",
     "appArmorProfile",
     "capabilities",
+    "cgroupOptions",
     "privileged",
     "procMount",
     "readOnlyRootFilesystem",
@@ -53,6 +54,8 @@ public class SecurityContext implements Editable<SecurityContextBuilder>, Kubern
     private AppArmorProfile appArmorProfile;
     @JsonProperty("capabilities")
     private Capabilities capabilities;
+    @JsonProperty("cgroupOptions")
+    private CgroupOptions cgroupOptions;
     @JsonProperty("privileged")
     private Boolean privileged;
     @JsonProperty("procMount")
@@ -80,11 +83,12 @@ public class SecurityContext implements Editable<SecurityContextBuilder>, Kubern
     public SecurityContext() {
     }
 
-    public SecurityContext(Boolean allowPrivilegeEscalation, AppArmorProfile appArmorProfile, Capabilities capabilities, Boolean privileged, String procMount, Boolean readOnlyRootFilesystem, Long runAsGroup, Boolean runAsNonRoot, Long runAsUser, SELinuxOptions seLinuxOptions, SeccompProfile seccompProfile, WindowsSecurityContextOptions windowsOptions) {
+    public SecurityContext(Boolean allowPrivilegeEscalation, AppArmorProfile appArmorProfile, Capabilities capabilities, CgroupOptions cgroupOptions, Boolean privileged, String procMount, Boolean readOnlyRootFilesystem, Long runAsGroup, Boolean runAsNonRoot, Long runAsUser, SELinuxOptions seLinuxOptions, SeccompProfile seccompProfile, WindowsSecurityContextOptions windowsOptions) {
         super();
         this.allowPrivilegeEscalation = allowPrivilegeEscalation;
         this.appArmorProfile = appArmorProfile;
         this.capabilities = capabilities;
+        this.cgroupOptions = cgroupOptions;
         this.privileged = privileged;
         this.procMount = procMount;
         this.readOnlyRootFilesystem = readOnlyRootFilesystem;
@@ -97,7 +101,7 @@ public class SecurityContext implements Editable<SecurityContextBuilder>, Kubern
     }
 
     /**
-     * AllowPrivilegeEscalation controls whether a process can gain more privileges than its parent process. This bool directly controls if the no_new_privs flag will be set on the container process. AllowPrivilegeEscalation is true always when the container is: 1) run as Privileged 2) has CAP_SYS_ADMIN Note that this field cannot be set when spec.os.name is windows.
+     * allowPrivilegeEscalation controls whether a process can gain more privileges than its parent process. This bool directly controls if the no_new_privs flag will be set on the container process. AllowPrivilegeEscalation is true always when the container is: 1) run as Privileged 2) has CAP_SYS_ADMIN Note that this field cannot be set when spec.os.name is windows.
      */
     @JsonProperty("allowPrivilegeEscalation")
     public Boolean getAllowPrivilegeEscalation() {
@@ -105,7 +109,7 @@ public class SecurityContext implements Editable<SecurityContextBuilder>, Kubern
     }
 
     /**
-     * AllowPrivilegeEscalation controls whether a process can gain more privileges than its parent process. This bool directly controls if the no_new_privs flag will be set on the container process. AllowPrivilegeEscalation is true always when the container is: 1) run as Privileged 2) has CAP_SYS_ADMIN Note that this field cannot be set when spec.os.name is windows.
+     * allowPrivilegeEscalation controls whether a process can gain more privileges than its parent process. This bool directly controls if the no_new_privs flag will be set on the container process. AllowPrivilegeEscalation is true always when the container is: 1) run as Privileged 2) has CAP_SYS_ADMIN Note that this field cannot be set when spec.os.name is windows.
      */
     @JsonProperty("allowPrivilegeEscalation")
     public void setAllowPrivilegeEscalation(Boolean allowPrivilegeEscalation) {
@@ -145,7 +149,23 @@ public class SecurityContext implements Editable<SecurityContextBuilder>, Kubern
     }
 
     /**
-     * Run container in privileged mode. Processes in privileged containers are essentially equivalent to root on the host. Defaults to false. Note that this field cannot be set when spec.os.name is windows.
+     * SecurityContext holds security configuration that will be applied to a container. Some fields are present in both SecurityContext and PodSecurityContext.  When both are set, the values in SecurityContext take precedence.
+     */
+    @JsonProperty("cgroupOptions")
+    public CgroupOptions getCgroupOptions() {
+        return cgroupOptions;
+    }
+
+    /**
+     * SecurityContext holds security configuration that will be applied to a container. Some fields are present in both SecurityContext and PodSecurityContext.  When both are set, the values in SecurityContext take precedence.
+     */
+    @JsonProperty("cgroupOptions")
+    public void setCgroupOptions(CgroupOptions cgroupOptions) {
+        this.cgroupOptions = cgroupOptions;
+    }
+
+    /**
+     * privileged indicates whether to run container in privileged mode. Processes in privileged containers are essentially equivalent to root on the host. Defaults to false. Note that this field cannot be set when spec.os.name is windows.
      */
     @JsonProperty("privileged")
     public Boolean getPrivileged() {
@@ -153,7 +173,7 @@ public class SecurityContext implements Editable<SecurityContextBuilder>, Kubern
     }
 
     /**
-     * Run container in privileged mode. Processes in privileged containers are essentially equivalent to root on the host. Defaults to false. Note that this field cannot be set when spec.os.name is windows.
+     * privileged indicates whether to run container in privileged mode. Processes in privileged containers are essentially equivalent to root on the host. Defaults to false. Note that this field cannot be set when spec.os.name is windows.
      */
     @JsonProperty("privileged")
     public void setPrivileged(Boolean privileged) {
@@ -177,7 +197,7 @@ public class SecurityContext implements Editable<SecurityContextBuilder>, Kubern
     }
 
     /**
-     * Whether this container has a read-only root filesystem. Default is false. Note that this field cannot be set when spec.os.name is windows.
+     * readOnlyRootFilesystem indicates whether this container has a read-only root filesystem. Default is false. Note that this field cannot be set when spec.os.name is windows.
      */
     @JsonProperty("readOnlyRootFilesystem")
     public Boolean getReadOnlyRootFilesystem() {
@@ -185,7 +205,7 @@ public class SecurityContext implements Editable<SecurityContextBuilder>, Kubern
     }
 
     /**
-     * Whether this container has a read-only root filesystem. Default is false. Note that this field cannot be set when spec.os.name is windows.
+     * readOnlyRootFilesystem indicates whether this container has a read-only root filesystem. Default is false. Note that this field cannot be set when spec.os.name is windows.
      */
     @JsonProperty("readOnlyRootFilesystem")
     public void setReadOnlyRootFilesystem(Boolean readOnlyRootFilesystem) {
@@ -193,7 +213,7 @@ public class SecurityContext implements Editable<SecurityContextBuilder>, Kubern
     }
 
     /**
-     * The GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+     * runAsGroup is the GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
      */
     @JsonProperty("runAsGroup")
     public Long getRunAsGroup() {
@@ -201,7 +221,7 @@ public class SecurityContext implements Editable<SecurityContextBuilder>, Kubern
     }
 
     /**
-     * The GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+     * runAsGroup is the GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
      */
     @JsonProperty("runAsGroup")
     public void setRunAsGroup(Long runAsGroup) {
@@ -209,7 +229,7 @@ public class SecurityContext implements Editable<SecurityContextBuilder>, Kubern
     }
 
     /**
-     * Indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
+     * runAsNonRoot indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
      */
     @JsonProperty("runAsNonRoot")
     public Boolean getRunAsNonRoot() {
@@ -217,7 +237,7 @@ public class SecurityContext implements Editable<SecurityContextBuilder>, Kubern
     }
 
     /**
-     * Indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
+     * runAsNonRoot indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
      */
     @JsonProperty("runAsNonRoot")
     public void setRunAsNonRoot(Boolean runAsNonRoot) {
@@ -225,7 +245,7 @@ public class SecurityContext implements Editable<SecurityContextBuilder>, Kubern
     }
 
     /**
-     * The UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+     * runAsUser is the UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
      */
     @JsonProperty("runAsUser")
     public Long getRunAsUser() {
@@ -233,7 +253,7 @@ public class SecurityContext implements Editable<SecurityContextBuilder>, Kubern
     }
 
     /**
-     * The UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+     * runAsUser is the UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
      */
     @JsonProperty("runAsUser")
     public void setRunAsUser(Long runAsUser) {

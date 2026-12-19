@@ -121,7 +121,7 @@ public class Event implements Editable<EventBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * What action was taken/failed regarding to the Regarding object.
+     * action is what action was taken/failed regarding to the Regarding object.
      */
     @JsonProperty("action")
     public String getAction() {
@@ -129,7 +129,7 @@ public class Event implements Editable<EventBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * What action was taken/failed regarding to the Regarding object.
+     * action is what action was taken/failed regarding to the Regarding object.
      */
     @JsonProperty("action")
     public void setAction(String action) {
@@ -153,7 +153,7 @@ public class Event implements Editable<EventBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * The number of times this event has occurred.
+     * count is the number of times this event has occurred.
      */
     @JsonProperty("count")
     public Integer getCount() {
@@ -161,7 +161,7 @@ public class Event implements Editable<EventBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * The number of times this event has occurred.
+     * count is the number of times this event has occurred.
      */
     @JsonProperty("count")
     public void setCount(Integer count) {
@@ -249,7 +249,7 @@ public class Event implements Editable<EventBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * A human-readable description of the status of this operation.
+     * message is a human-readable description of the status of this operation.
      */
     @JsonProperty("message")
     public String getMessage() {
@@ -257,7 +257,7 @@ public class Event implements Editable<EventBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * A human-readable description of the status of this operation.
+     * message is a human-readable description of the status of this operation.
      */
     @JsonProperty("message")
     public void setMessage(String message) {
@@ -281,7 +281,7 @@ public class Event implements Editable<EventBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * This should be a short, machine understandable string that gives the reason for the transition into the object's current status.
+     * reason is a short, machine understandable string that gives the reason for the transition into the object's current status.
      */
     @JsonProperty("reason")
     public String getReason() {
@@ -289,7 +289,7 @@ public class Event implements Editable<EventBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * This should be a short, machine understandable string that gives the reason for the transition into the object's current status.
+     * reason is a short, machine understandable string that gives the reason for the transition into the object's current status.
      */
     @JsonProperty("reason")
     public void setReason(String reason) {
@@ -313,7 +313,7 @@ public class Event implements Editable<EventBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+     * reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
      */
     @JsonProperty("reportingComponent")
     public String getReportingComponent() {
@@ -321,7 +321,7 @@ public class Event implements Editable<EventBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+     * reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
      */
     @JsonProperty("reportingComponent")
     public void setReportingComponent(String reportingComponent) {
@@ -329,7 +329,7 @@ public class Event implements Editable<EventBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * ID of the controller instance, e.g. `kubelet-xyzf`.
+     * reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
      */
     @JsonProperty("reportingInstance")
     public String getReportingInstance() {
@@ -337,7 +337,7 @@ public class Event implements Editable<EventBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * ID of the controller instance, e.g. `kubelet-xyzf`.
+     * reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
      */
     @JsonProperty("reportingInstance")
     public void setReportingInstance(String reportingInstance) {
@@ -377,7 +377,7 @@ public class Event implements Editable<EventBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * Type of this event (Normal, Warning), new types could be added in the future
+     * type is the type of this event (Normal, Warning), new types could be added in the future
      */
     @JsonProperty("type")
     public String getType() {
@@ -385,7 +385,7 @@ public class Event implements Editable<EventBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * Type of this event (Normal, Warning), new types could be added in the future
+     * type is the type of this event (Normal, Warning), new types could be added in the future
      */
     @JsonProperty("type")
     public void setType(String type) {

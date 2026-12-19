@@ -56,7 +56,7 @@ public class TopologySelectorTerm implements Editable<TopologySelectorTermBuilde
     }
 
     /**
-     * A list of topology selector requirements by labels.
+     * matchLabelExpressions is a list of topology selector requirements by labels. Usage: Fields of type []TopologySelectorTerm must be listType=atomic. A list of topology selector requirements by labels.
      */
     @JsonProperty("matchLabelExpressions")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -65,7 +65,7 @@ public class TopologySelectorTerm implements Editable<TopologySelectorTermBuilde
     }
 
     /**
-     * A list of topology selector requirements by labels.
+     * matchLabelExpressions is a list of topology selector requirements by labels. Usage: Fields of type []TopologySelectorTerm must be listType=atomic. A list of topology selector requirements by labels.
      */
     @JsonProperty("matchLabelExpressions")
     public void setMatchLabelExpressions(List<TopologySelectorLabelRequirement> matchLabelExpressions) {

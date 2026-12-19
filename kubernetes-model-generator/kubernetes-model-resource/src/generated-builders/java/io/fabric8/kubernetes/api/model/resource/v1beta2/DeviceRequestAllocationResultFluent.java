@@ -30,6 +30,7 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
   private List<String> bindingConditions = new ArrayList<String>();
   private List<String> bindingFailureConditions = new ArrayList<String>();
   private Map<String,Quantity> consumedCapacity;
+  private ArrayList<CounterSetConsumptionBuilder> consumedCounters = new ArrayList<CounterSetConsumptionBuilder>();
   private String device;
   private String driver;
   private String pool;
@@ -65,6 +66,18 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
     return (A) this;
   }
   
+  public A addAllToConsumedCounters(Collection<CounterSetConsumption> items) {
+    if (this.consumedCounters == null) {
+      this.consumedCounters = new ArrayList();
+    }
+    for (CounterSetConsumption item : items) {
+        CounterSetConsumptionBuilder builder = new CounterSetConsumptionBuilder(item);
+        _visitables.get("consumedCounters").add(builder);
+        this.consumedCounters.add(builder);
+    }
+    return (A) this;
+  }
+  
   public A addAllToSkipNodeOperations(Collection<String> items) {
     if (this.skipNodeOperations == null) {
       this.skipNodeOperations = new ArrayList();
@@ -85,6 +98,14 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
         this.tolerations.add(builder);
     }
     return (A) this;
+  }
+  
+  public ConsumedCountersNested<A> addNewConsumedCounter() {
+    return new ConsumedCountersNested(-1, null);
+  }
+  
+  public ConsumedCountersNested<A> addNewConsumedCounterLike(CounterSetConsumption item) {
+    return new ConsumedCountersNested(-1, item);
   }
   
   public TolerationsNested<A> addNewToleration() {
@@ -175,6 +196,33 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
     return (A) this;
   }
   
+  public A addToConsumedCounters(CounterSetConsumption... items) {
+    if (this.consumedCounters == null) {
+      this.consumedCounters = new ArrayList();
+    }
+    for (CounterSetConsumption item : items) {
+        CounterSetConsumptionBuilder builder = new CounterSetConsumptionBuilder(item);
+        _visitables.get("consumedCounters").add(builder);
+        this.consumedCounters.add(builder);
+    }
+    return (A) this;
+  }
+  
+  public A addToConsumedCounters(int index,CounterSetConsumption item) {
+    if (this.consumedCounters == null) {
+      this.consumedCounters = new ArrayList();
+    }
+    CounterSetConsumptionBuilder builder = new CounterSetConsumptionBuilder(item);
+    if (index < 0 || index >= consumedCounters.size()) {
+        _visitables.get("consumedCounters").add(builder);
+        consumedCounters.add(builder);
+    } else {
+        _visitables.get("consumedCounters").add(builder);
+        consumedCounters.add(index, builder);
+    }
+    return (A) this;
+  }
+  
   public A addToSkipNodeOperations(String... items) {
     if (this.skipNodeOperations == null) {
       this.skipNodeOperations = new ArrayList();
@@ -220,12 +268,37 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
     return (A) this;
   }
   
+  public CounterSetConsumption buildConsumedCounter(int index) {
+    return this.consumedCounters.get(index).build();
+  }
+  
+  public List<CounterSetConsumption> buildConsumedCounters() {
+    return this.consumedCounters != null ? build(consumedCounters) : null;
+  }
+  
+  public CounterSetConsumption buildFirstConsumedCounter() {
+    return this.consumedCounters.get(0).build();
+  }
+  
   public DeviceToleration buildFirstToleration() {
     return this.tolerations.get(0).build();
   }
   
+  public CounterSetConsumption buildLastConsumedCounter() {
+    return this.consumedCounters.get(consumedCounters.size() - 1).build();
+  }
+  
   public DeviceToleration buildLastToleration() {
     return this.tolerations.get(tolerations.size() - 1).build();
+  }
+  
+  public CounterSetConsumption buildMatchingConsumedCounter(Predicate<CounterSetConsumptionBuilder> predicate) {
+      for (CounterSetConsumptionBuilder item : consumedCounters) {
+        if (predicate.test(item)) {
+          return item.build();
+        }
+      }
+      return null;
   }
   
   public DeviceToleration buildMatchingToleration(Predicate<DeviceTolerationBuilder> predicate) {
@@ -252,6 +325,7 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
         this.withBindingConditions(instance.getBindingConditions());
         this.withBindingFailureConditions(instance.getBindingFailureConditions());
         this.withConsumedCapacity(instance.getConsumedCapacity());
+        this.withConsumedCounters(instance.getConsumedCounters());
         this.withDevice(instance.getDevice());
         this.withDriver(instance.getDriver());
         this.withPool(instance.getPool());
@@ -263,11 +337,33 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
     }
   }
   
+  public ConsumedCountersNested<A> editConsumedCounter(int index) {
+    if (consumedCounters.size() <= index) {
+      throw new RuntimeException(String.format("Can't edit %s. Index exceeds size.", "consumedCounters"));
+    }
+    return this.setNewConsumedCounterLike(index, this.buildConsumedCounter(index));
+  }
+  
+  public ConsumedCountersNested<A> editFirstConsumedCounter() {
+    if (consumedCounters.size() == 0) {
+      throw new RuntimeException(String.format("Can't edit first %s. The list is empty.", "consumedCounters"));
+    }
+    return this.setNewConsumedCounterLike(0, this.buildConsumedCounter(0));
+  }
+  
   public TolerationsNested<A> editFirstToleration() {
     if (tolerations.size() == 0) {
       throw new RuntimeException(String.format("Can't edit first %s. The list is empty.", "tolerations"));
     }
     return this.setNewTolerationLike(0, this.buildToleration(0));
+  }
+  
+  public ConsumedCountersNested<A> editLastConsumedCounter() {
+    int index = consumedCounters.size() - 1;
+    if (index < 0) {
+      throw new RuntimeException(String.format("Can't edit last %s. The list is empty.", "consumedCounters"));
+    }
+    return this.setNewConsumedCounterLike(index, this.buildConsumedCounter(index));
   }
   
   public TolerationsNested<A> editLastToleration() {
@@ -276,6 +372,20 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
       throw new RuntimeException(String.format("Can't edit last %s. The list is empty.", "tolerations"));
     }
     return this.setNewTolerationLike(index, this.buildToleration(index));
+  }
+  
+  public ConsumedCountersNested<A> editMatchingConsumedCounter(Predicate<CounterSetConsumptionBuilder> predicate) {
+    int index = -1;
+    for (int i = 0;i < consumedCounters.size();i++) {
+      if (predicate.test(consumedCounters.get(i))) {
+          index = i;
+          break;
+      }
+    }
+    if (index < 0) {
+      throw new RuntimeException(String.format("Can't edit matching %s. No match found.", "consumedCounters"));
+    }
+    return this.setNewConsumedCounterLike(index, this.buildConsumedCounter(index));
   }
   
   public TolerationsNested<A> editMatchingToleration(Predicate<DeviceTolerationBuilder> predicate) {
@@ -320,6 +430,9 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
       return false;
     }
     if (!(Objects.equals(consumedCapacity, that.consumedCapacity))) {
+      return false;
+    }
+    if (!(Objects.equals(consumedCounters, that.consumedCounters))) {
       return false;
     }
     if (!(Objects.equals(device, that.device))) {
@@ -476,6 +589,10 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
     return this.consumedCapacity != null;
   }
   
+  public boolean hasConsumedCounters() {
+    return this.consumedCounters != null && !(this.consumedCounters.isEmpty());
+  }
+  
   public boolean hasDevice() {
     return this.device != null;
   }
@@ -495,6 +612,15 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
   
   public boolean hasMatchingBindingFailureCondition(Predicate<String> predicate) {
       for (String item : bindingFailureConditions) {
+        if (predicate.test(item)) {
+          return true;
+        }
+      }
+      return false;
+  }
+  
+  public boolean hasMatchingConsumedCounter(Predicate<CounterSetConsumptionBuilder> predicate) {
+      for (CounterSetConsumptionBuilder item : consumedCounters) {
         if (predicate.test(item)) {
           return true;
         }
@@ -541,7 +667,7 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
   }
   
   public int hashCode() {
-    return Objects.hash(adminAccess, bindingConditions, bindingFailureConditions, consumedCapacity, device, driver, pool, request, shareID, skipNodeOperations, tolerations, additionalProperties);
+    return Objects.hash(adminAccess, bindingConditions, bindingFailureConditions, consumedCapacity, consumedCounters, device, driver, pool, request, shareID, skipNodeOperations, tolerations, additionalProperties);
   }
   
   public A removeAllFromBindingConditions(Collection<String> items) {
@@ -560,6 +686,18 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
     }
     for (String item : items) {
       this.bindingFailureConditions.remove(item);
+    }
+    return (A) this;
+  }
+  
+  public A removeAllFromConsumedCounters(Collection<CounterSetConsumption> items) {
+    if (this.consumedCounters == null) {
+      return (A) this;
+    }
+    for (CounterSetConsumption item : items) {
+        CounterSetConsumptionBuilder builder = new CounterSetConsumptionBuilder(item);
+        _visitables.get("consumedCounters").remove(builder);
+        this.consumedCounters.remove(builder);
     }
     return (A) this;
   }
@@ -654,6 +792,18 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
     return (A) this;
   }
   
+  public A removeFromConsumedCounters(CounterSetConsumption... items) {
+    if (this.consumedCounters == null) {
+      return (A) this;
+    }
+    for (CounterSetConsumption item : items) {
+        CounterSetConsumptionBuilder builder = new CounterSetConsumptionBuilder(item);
+        _visitables.get("consumedCounters").remove(builder);
+        this.consumedCounters.remove(builder);
+    }
+    return (A) this;
+  }
+  
   public A removeFromSkipNodeOperations(String... items) {
     if (this.skipNodeOperations == null) {
       return (A) this;
@@ -676,6 +826,22 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
     return (A) this;
   }
   
+  public A removeMatchingFromConsumedCounters(Predicate<CounterSetConsumptionBuilder> predicate) {
+    if (consumedCounters == null) {
+      return (A) this;
+    }
+    Iterator<CounterSetConsumptionBuilder> each = consumedCounters.iterator();
+    List visitables = _visitables.get("consumedCounters");
+    while (each.hasNext()) {
+        CounterSetConsumptionBuilder builder = each.next();
+        if (predicate.test(builder)) {
+            visitables.remove(builder);
+            each.remove();
+        }
+    }
+    return (A) this;
+  }
+  
   public A removeMatchingFromTolerations(Predicate<DeviceTolerationBuilder> predicate) {
     if (tolerations == null) {
       return (A) this;
@@ -690,6 +856,10 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
         }
     }
     return (A) this;
+  }
+  
+  public ConsumedCountersNested<A> setNewConsumedCounterLike(int index,CounterSetConsumption item) {
+    return new ConsumedCountersNested(index, item);
   }
   
   public TolerationsNested<A> setNewTolerationLike(int index,DeviceToleration item) {
@@ -709,6 +879,21 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
       this.bindingFailureConditions = new ArrayList();
     }
     this.bindingFailureConditions.set(index, item);
+    return (A) this;
+  }
+  
+  public A setToConsumedCounters(int index,CounterSetConsumption item) {
+    if (this.consumedCounters == null) {
+      this.consumedCounters = new ArrayList();
+    }
+    CounterSetConsumptionBuilder builder = new CounterSetConsumptionBuilder(item);
+    if (index < 0 || index >= consumedCounters.size()) {
+        _visitables.get("consumedCounters").add(builder);
+        consumedCounters.add(builder);
+    } else {
+        _visitables.get("consumedCounters").add(builder);
+        consumedCounters.set(index, builder);
+    }
     return (A) this;
   }
   
@@ -756,6 +941,11 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
     if (!(consumedCapacity == null) && !(consumedCapacity.isEmpty())) {
         sb.append("consumedCapacity:");
         sb.append(consumedCapacity);
+        sb.append(",");
+    }
+    if (!(consumedCounters == null) && !(consumedCounters.isEmpty())) {
+        sb.append("consumedCounters:");
+        sb.append(consumedCounters);
         sb.append(",");
     }
     if (!(device == null)) {
@@ -878,6 +1068,34 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
     return (A) this;
   }
   
+  public A withConsumedCounters(List<CounterSetConsumption> consumedCounters) {
+    if (this.consumedCounters != null) {
+      this._visitables.get("consumedCounters").clear();
+    }
+    if (consumedCounters != null) {
+        this.consumedCounters = new ArrayList();
+        for (CounterSetConsumption item : consumedCounters) {
+          this.addToConsumedCounters(item);
+        }
+    } else {
+      this.consumedCounters = null;
+    }
+    return (A) this;
+  }
+  
+  public A withConsumedCounters(CounterSetConsumption... consumedCounters) {
+    if (this.consumedCounters != null) {
+        this.consumedCounters.clear();
+        _visitables.remove("consumedCounters");
+    }
+    if (consumedCounters != null) {
+      for (CounterSetConsumption item : consumedCounters) {
+        this.addToConsumedCounters(item);
+      }
+    }
+    return (A) this;
+  }
+  
   public A withDevice(String device) {
     this.device = device;
     return (A) this;
@@ -954,6 +1172,25 @@ public class DeviceRequestAllocationResultFluent<A extends io.fabric8.kubernetes
       }
     }
     return (A) this;
+  }
+  public class ConsumedCountersNested<N> extends CounterSetConsumptionFluent<ConsumedCountersNested<N>> implements Nested<N>{
+  
+    CounterSetConsumptionBuilder builder;
+    int index;
+  
+    ConsumedCountersNested(int index,CounterSetConsumption item) {
+      this.index = index;
+      this.builder = new CounterSetConsumptionBuilder(this, item);
+    }
+  
+    public N and() {
+      return (N) DeviceRequestAllocationResultFluent.this.setToConsumedCounters(index, builder.build());
+    }
+    
+    public N endConsumedCounter() {
+      return and();
+    }
+    
   }
   public class TolerationsNested<N> extends DeviceTolerationFluent<TolerationsNested<N>> implements Nested<N>{
   
