@@ -120,6 +120,20 @@
               <failIfNoSpecifiedTests>false</failIfNoSpecifiedTests>
             </configuration>
           </execution>
+          <execution>
+            <!-- The JDK reads this property once per JVM; by default it drops Basic credentials from a CONNECT -->
+            <id>proxy-tunneling-basic-test</id>
+            <goals>
+              <goal>test</goal>
+            </goals>
+            <configuration>
+              <groups>proxy-tunneling-basic</groups>
+              <argLine>@{argLine} -Djdk.http.auth.tunneling.disabledSchemes=</argLine>
+              <forkCount>1</forkCount>
+              <reuseForks>false</reuseForks>
+              <failIfNoSpecifiedTests>false</failIfNoSpecifiedTests>
+            </configuration>
+          </execution>
         </executions>
       </plugin>
       <plugin>
