@@ -21,25 +21,103 @@ import io.fabric8.mockwebserver.Context;
 import io.fabric8.mockwebserver.crud.AttributeSet;
 import io.fabric8.mockwebserver.http.RecordedRequest;
 import io.fabric8.mockwebserver.http.WebSocket;
+import io.fabric8.mockwebserver.vertx.VertxMockWebSocket;
+import io.vertx.core.Future;
+import io.vertx.core.Promise;
+import io.vertx.core.Vertx;
+import io.vertx.core.VertxOptions;
+import io.vertx.core.http.ServerWebSocket;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 class WatchEventsListenerTest {
 
-  // Regression for #7857: when the client closes the watch while events are still
-  // queued on the listener's executor, the server must deliver those events before
-  // it processes the close. Previously onClosing called WebSocket.close synchronously
-  // on the Vert.x event loop, racing past any sends still sitting in the executor.
+  @ParameterizedTest(name = "failure = {0}")
+  @ValueSource(booleans = { false, true })
+  @DisplayName("Terminal cleanup returns while a write needs the event loop and skips late events")
+  void terminalCleanupLeavesEventLoopFree(boolean failure) throws Exception {
+    final Set<WatchEventsListener> registry = new CopyOnWriteArraySet<>();
+    final ScheduledExecutorService senderExecutor = Executors.newSingleThreadScheduledExecutor();
+    final WatchEventsListener listener = new WatchEventsListener(
+        new Context(), new AttributeSet(), registry,
+        LoggerFactory.getLogger(WatchEventsListenerTest.class), l -> {
+        }, senderExecutor);
+    registry.add(listener);
+    // A dispatcher may already be iterating over a snapshot when the watch is removed.
+    final Iterator<WatchEventsListener> inProgressDispatch = registry.iterator();
+    final List<String> sends = Collections.synchronizedList(new ArrayList<>());
+    final CountDownLatch firstSendStarted = new CountDownLatch(1);
+    final Promise<Void> firstWrite = Promise.promise();
+    final ServerWebSocket serverSocket = mock(ServerWebSocket.class);
+    when(serverSocket.writeTextMessage(anyString())).thenAnswer(invocation -> {
+      sends.add(invocation.getArgument(0));
+      if (sends.size() == 1) {
+        firstSendStarted.countDown();
+        return firstWrite.future();
+      }
+      return Future.succeededFuture();
+    });
+    final WebSocket ws = new VertxMockWebSocket(null, serverSocket);
+    final Vertx vertx = Vertx.vertx(new VertxOptions().setEventLoopPoolSize(1));
+    try {
+      final io.vertx.core.Context eventLoop = vertx.getOrCreateContext();
+      final CompletableFuture<Void> cleanup = new CompletableFuture<>();
+      eventLoop.exceptionHandler(cleanup::completeExceptionally);
+      listener.onOpen(ws, null);
+      listener.sendWebSocketResponse("{\"metadata\":{\"name\":\"first\"}}", Watcher.Action.ADDED);
+      assertThat(firstSendStarted.await(10, TimeUnit.SECONDS)).isTrue();
+      listener.sendWebSocketResponse("{\"metadata\":{\"name\":\"queued\"}}", Watcher.Action.MODIFIED);
+
+      eventLoop.runOnContext(ignored -> {
+        if (failure) {
+          listener.onFailure(ws, new IllegalStateException("transport failed"), null);
+        } else {
+          listener.onClosed(ws, 1000, "client closed");
+        }
+        cleanup.complete(null);
+      });
+      cleanup.get(5, TimeUnit.SECONDS);
+      assertThat(registry).isEmpty();
+      if (failure) {
+        verify(serverSocket).close((short) 1000, "transport failed");
+      }
+
+      // A dispatcher holding the old snapshot can still try to submit an event.
+      inProgressDispatch.next().sendWebSocketResponse("{\"metadata\":{\"name\":\"late\"}}", Watcher.Action.MODIFIED);
+      eventLoop.runOnContext(ignored -> firstWrite.tryComplete());
+      assertThat(senderExecutor.awaitTermination(10, TimeUnit.SECONDS)).as("watch sender drained its queue").isTrue();
+      assertThat(sends).satisfiesExactly(
+          text -> assertThat(text).contains("\"first\""),
+          text -> assertThat(text).contains("\"queued\""));
+    } finally {
+      firstWrite.tryComplete();
+      senderExecutor.shutdownNow();
+      vertx.close().toCompletionStage().toCompletableFuture().get(10, TimeUnit.SECONDS);
+    }
+  }
+
+  // Regression for #7857: the listener's close request must stay behind queued send attempts.
   @Test
   void onClosingDrainsPendingSendsBeforeClose() throws Exception {
     final Context context = new Context(Serialization.jsonMapper());
@@ -86,12 +164,8 @@ class WatchEventsListenerTest {
 
       @Override
       public boolean close(int code, String reason) {
-        // onClosed also invokes close after the executor drains; only record the
-        // first invocation so the test can assert on relative ordering.
-        if (closeInvoked.getCount() > 0) {
-          operations.add("close");
-          closeInvoked.countDown();
-        }
+        operations.add("close");
+        closeInvoked.countDown();
         return true;
       }
     };
@@ -108,16 +182,13 @@ class WatchEventsListenerTest {
       // Second event — queued behind the blocked first send.
       listener.sendWebSocketResponse("{\"metadata\":{\"name\":\"second\"}}", Watcher.Action.ADDED);
 
-      // Client closes the watch. Before the fix this called ws.close() synchronously,
-      // recording "close" while "send:second" was still queued.
+      // Vert.x calls the frame handler and then the end handler for the close frame.
       listener.onClosing(ws, 1000, "client close");
+      listener.onClosed(ws, 1000, "client close");
+      assertThat(operations).containsExactly("send:first");
 
       releaseFirstSend.countDown();
 
-      // Wait for the close task to run on the executor. In production Vert.x only
-      // fires onClosed after its endHandler observes the close handshake, which
-      // can only happen after our scheduled close task has actually called
-      // ws.close(); the test reproduces that ordering with this latch.
       assertThat(closeInvoked.await(10, TimeUnit.SECONDS))
           .as("close must eventually be invoked on the executor")
           .isTrue();

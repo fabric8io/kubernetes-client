@@ -70,11 +70,11 @@ public class ServerWebSocketHandler implements Handler<ServerWebSocket> {
       serverWebSocket.fetch(1);
     });
     // use end, not close, because close is processed immediately vs. end is in frame order
-    serverWebSocket.endHandler(v -> wsListener.onClosed(
-        mockWebSocket,
-        serverWebSocket.closeStatusCode() == null ? WEBSOCKET_CLOSE_CODE_SERVER_ERROR
-            : serverWebSocket.closeStatusCode(),
-        serverWebSocket.closeReason()));
+    serverWebSocket.endHandler(v -> {
+      final Short code = serverWebSocket.closeStatusCode();
+      wsListener.onClosed(mockWebSocket, code == null ? WEBSOCKET_CLOSE_CODE_SERVER_ERROR : code,
+          serverWebSocket.closeReason());
+    });
     serverWebSocket.exceptionHandler(err -> wsListener.onFailure(mockWebSocket, err, response));
   }
 }
