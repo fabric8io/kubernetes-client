@@ -17,6 +17,7 @@
 * Fix #8239: (crd-generator) `org.w3c.dom.Node` properties keep the schema that accepts any value on Jackson 3.3, which describes them as strings
 * Fix #8255: (crd-generator) printer columns without an explicit priority no longer get `priority: 0`, the Kubernetes default the API server drops, so a server-side apply of the generated CRD by another field manager no longer conflicts on `.spec.versions`
 * Fix #8264: (httpclient-vertx) WebSockets with per-message or per-frame compression enabled through `VertxHttpClientFactory.additionalConfig` connect again with Vert.x 4.5.35 or later, instead of never completing with `maxAllocation : -2147483137 (expected: >= 0)` logged
+* Fix #8284: (bom-generator-plugin) Both Kubernetes client BOMs now exclude modules that set `maven.deploy.skip` to `true`
 
 #### Improvements
 * Fix #8180: (kubernetes-client-api) Optimized `Utils.convertSystemPropertyNameToEnvVar`.
