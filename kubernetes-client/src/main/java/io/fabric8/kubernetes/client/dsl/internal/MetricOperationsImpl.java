@@ -15,6 +15,8 @@
  */
 package io.fabric8.kubernetes.client.dsl.internal;
 
+import io.fabric8.kubernetes.api.model.APIGroup;
+import io.fabric8.kubernetes.api.model.GroupVersionForDiscovery;
 import io.fabric8.kubernetes.client.KubernetesClientException;
 import io.fabric8.kubernetes.client.dsl.MetricOperation;
 import io.fabric8.kubernetes.client.utils.URLUtils;
@@ -23,10 +25,13 @@ import io.fabric8.kubernetes.client.utils.Utils;
 
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public abstract class MetricOperationsImpl<T, L> extends OperationSupport implements MetricOperation<T, L> {
   public static final String METRIC_ENDPOINT_URL = "apis/metrics.k8s.io/v1beta1/";
+  static final String METRIC_API_GROUP = "metrics.k8s.io";
+  static final String METRIC_V1_ENDPOINT_URL = "apis/metrics.k8s.io/v1/";
   private final Class<L> apiTypeListClass;
   private final Class<T> apiTypeClass;
 
@@ -85,7 +90,7 @@ public abstract class MetricOperationsImpl<T, L> extends OperationSupport implem
   }
 
   protected String getMetricEndpointUrlWithPlural(String plural) {
-    String result = URLUtils.join(config.getMasterUrl(), METRIC_ENDPOINT_URL);
+    String result = URLUtils.join(config.getMasterUrl(), getMetricEndpointVersionUrl());
     if (isResourceNamespaced() && namespace != null) {
       result += "namespaces/" + namespace + "/";
     }
@@ -97,6 +102,24 @@ public abstract class MetricOperationsImpl<T, L> extends OperationSupport implem
       result = getUrlWithLabels(result, context.getLabels());
     }
     return result;
+  }
+
+  /**
+   * The stable metrics.k8s.io/v1 API (Kubernetes 1.37+) is used when API discovery advertises it,
+   * v1beta1 otherwise. Both versions share the same schema, so the v1beta1 model types are kept.
+   * <p>
+   * A missing metrics.k8s.io group falls back to v1beta1; any other discovery failure (authorization,
+   * transport) is surfaced to the caller.
+   */
+  private String getMetricEndpointVersionUrl() {
+    APIGroup apiGroup = context.getClient().getApiGroup(METRIC_API_GROUP);
+    if (apiGroup != null) {
+      List<GroupVersionForDiscovery> versions = apiGroup.getVersions();
+      if (versions != null && versions.stream().anyMatch(v -> "v1".equals(v.getVersion()))) {
+        return METRIC_V1_ENDPOINT_URL;
+      }
+    }
+    return METRIC_ENDPOINT_URL;
   }
 
   private String getMetricEndpointUrl() {
