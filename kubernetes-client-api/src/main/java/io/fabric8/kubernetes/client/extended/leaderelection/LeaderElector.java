@@ -55,17 +55,38 @@ public class LeaderElector {
   private final KubernetesClient kubernetesClient;
   private final LeaderElectionConfig leaderElectionConfig;
   private final AtomicReference<LeaderElectionRecord> observedRecord = new AtomicReference<>();
-  private final Executor executor;
+  private final LongSupplier nanoTime;
+  private final Scheduler scheduler;
   private boolean started;
   private boolean stopped;
-  // System.nanoTime() at the start of the most recent tryAcquireOrRenew attempt, which is the
+  // nanoTime at the start of the most recent tryAcquireOrRenew attempt, which is the
   // time that attempt stamps into the record as renewTime and therefore anchors the renewal window
   private volatile long attemptStartNanos;
 
+  /**
+   * Runs {@code pass} repeatedly, waiting the supplied number of milliseconds before each next pass, until a
+   * pass completes the future it's given or that future is cancelled.
+   */
+  @FunctionalInterface
+  interface Scheduler {
+    CompletableFuture<Void> loop(Consumer<CompletableFuture<?>> pass, LongSupplier nextDelayMillis);
+  }
+
   public LeaderElector(KubernetesClient kubernetesClient, LeaderElectionConfig leaderElectionConfig, Executor executor) {
+    this(kubernetesClient, leaderElectionConfig, System::nanoTime,
+        (pass, nextDelayMillis) -> loop(pass, nextDelayMillis, executor));
+  }
+
+  /**
+   * @param nanoTime the monotonic clock that times the renew deadline, {@link System#nanoTime()} by default
+   * @param scheduler runs the acquire and renew loops, {@link #loop(Consumer, LongSupplier, Executor)} by default
+   */
+  LeaderElector(KubernetesClient kubernetesClient, LeaderElectionConfig leaderElectionConfig, LongSupplier nanoTime,
+      Scheduler scheduler) {
     this.kubernetesClient = kubernetesClient;
     this.leaderElectionConfig = leaderElectionConfig;
-    this.executor = executor;
+    this.nanoTime = nanoTime;
+    this.scheduler = scheduler;
   }
 
   /**
@@ -138,7 +159,7 @@ public class LeaderElector {
     }
     if (leaderElectionConfig.isReleaseOnCancel()) {
       try {
-        final long releaseDeadline = System.nanoTime() + leaderElectionConfig.getRenewDeadline().toNanos();
+        final long releaseDeadline = nanoTime.getAsLong() + leaderElectionConfig.getRenewDeadline().toNanos();
         if (release(kubernetesClient, releaseDeadline)) {
           return;
         }
@@ -199,7 +220,7 @@ public class LeaderElector {
     if (logger.isDebugEnabled()) {
       logger.debug("Attempting to acquire leader lease '{}'...", lockDescription);
     }
-    return loop(completion -> {
+    return scheduler.loop(completion -> {
       try {
         if (tryAcquireOrRenew()) {
           completion.complete(null);
@@ -216,7 +237,7 @@ public class LeaderElector {
           logger.warn("Exception occurred while acquiring lock '{} retrying...'", lockDescription, exception);
         }
       }
-    }, () -> jitter(leaderElectionConfig.getRetryPeriod(), JITTER_FACTOR).toMillis(), executor);
+    }, () -> jitter(leaderElectionConfig.getRetryPeriod(), JITTER_FACTOR).toMillis());
   }
 
   private CompletableFuture<Void> renewWithTimeout() {
@@ -227,7 +248,7 @@ public class LeaderElector {
     // stamped - rather than when this method runs, so that a slow acquisition cannot push the
     // deadline into the leaseDuration - renewDeadline margin.
     AtomicLong renewBy = new AtomicLong(attemptStartNanos + renewDeadlineNanos);
-    return loop(completion -> {
+    return scheduler.loop(completion -> {
       final long deadline = renewBy.get();
       if (isDeadlineReached(deadline)) {
         logger.debug("Renew deadline reached after {} seconds while renewing lock {}",
@@ -257,7 +278,7 @@ public class LeaderElector {
         }
       }
     }, () -> Math.max(0, Math.min(leaderElectionConfig.getRetryPeriod().toMillis(),
-        TimeUnit.NANOSECONDS.toMillis(renewBy.get() - System.nanoTime()))), executor);
+        TimeUnit.NANOSECONDS.toMillis(renewBy.get() - nanoTime.getAsLong()))));
   }
 
   synchronized boolean tryAcquireOrRenew() {
@@ -273,7 +294,7 @@ public class LeaderElector {
       return false;
     }
     final Lock lock = leaderElectionConfig.getLock();
-    attemptStartNanos = System.nanoTime();
+    attemptStartNanos = nanoTime.getAsLong();
     final ZonedDateTime now = now();
     final KubernetesClient getClient = clientForDeadline(client, deadlineNanos);
     if (getClient == null) {
@@ -330,7 +351,7 @@ public class LeaderElector {
     // StandardHttpClient may wait for up to twice the configured request timeout. Leave
     // this margin so each individual lock request (including a later update) fits in the
     // time remaining before renewDeadline.
-    final long requestTimeoutMillis = TimeUnit.NANOSECONDS.toMillis(deadlineNanos - System.nanoTime()) / 2;
+    final long requestTimeoutMillis = TimeUnit.NANOSECONDS.toMillis(deadlineNanos - nanoTime.getAsLong()) / 2;
     if (requestTimeoutMillis < 1) {
       return null;
     }
@@ -367,9 +388,9 @@ public class LeaderElector {
     return client.getConfiguration().getRequestConfig();
   }
 
-  private static boolean isDeadlineReached(long deadlineNanos) {
+  private boolean isDeadlineReached(long deadlineNanos) {
     // compare the difference
-    return deadlineNanos != Long.MAX_VALUE && System.nanoTime() - deadlineNanos >= 0;
+    return deadlineNanos != Long.MAX_VALUE && nanoTime.getAsLong() - deadlineNanos >= 0;
   }
 
   private void updateObserved(LeaderElectionRecord leaderElectionRecord) {
