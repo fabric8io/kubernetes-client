@@ -28,6 +28,7 @@ import io.fabric8.openshift.api.model.BuildConfigListBuilder;
 import io.fabric8.openshift.api.model.BuildListBuilder;
 import io.fabric8.openshift.client.OpenShiftClient;
 import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
@@ -206,7 +207,8 @@ class BuildConfigTest {
   }
 
   @Test
-  void testBinaryBuildFromFileWithDefaults() throws IOException {
+  @DisplayName("Binary build uploads with default options omit the Expect header")
+  void testBinaryBuildFromFileWithDefaults() throws IOException, InterruptedException {
     File warFile = new File("target/test.war");
     warFile.createNewFile();
 
@@ -223,6 +225,7 @@ class BuildConfigTest {
         .fromFile(warFile);
     assertNotNull(build);
     assertEquals("bc2", build.getMetadata().getName());
+    assertNull(server.getLastRequest().getHeader("Expect"), "Binary build upload sent an Expect header");
   }
 
 }
