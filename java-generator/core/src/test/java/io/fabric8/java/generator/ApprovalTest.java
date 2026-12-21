@@ -19,8 +19,6 @@ import io.fabric8.java.generator.nodes.GeneratorResult;
 import io.fabric8.kubernetes.api.model.apiextensions.v1.CustomResourceDefinition;
 import io.fabric8.kubernetes.client.utils.Serialization;
 import org.approvaltests.Approvals;
-import org.approvaltests.namer.NamedEnvironment;
-import org.approvaltests.namer.NamerFactory;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -57,30 +55,28 @@ class ApprovalTest {
   @MethodSource("getCRDGenerationInputData")
   void generate_withValidCrd_shouldGeneratePojos(String parameter, String crdYaml, String customResourceName,
       String approvalLabel, Config config) {
-    try (NamedEnvironment en = NamerFactory.withParameters(parameter)) {
-      // Arrange
-      CRGeneratorRunner runner = new CRGeneratorRunner(config);
-      CustomResourceDefinition crd = getCRD(crdYaml);
+    // Arrange
+    CRGeneratorRunner runner = new CRGeneratorRunner(config);
+    CustomResourceDefinition crd = getCRD(crdYaml);
 
-      // Act
-      List<WritableCRCompilationUnit> writables = runner.generate(crd, groupToPackage("test.org"));
+    // Act
+    List<WritableCRCompilationUnit> writables = runner.generate(crd, groupToPackage("test.org"));
 
-      // Assert
-      assertThat(writables).hasSize(1);
+    // Assert
+    assertThat(writables).hasSize(1);
 
-      WritableCRCompilationUnit writable = writables.get(0);
+    WritableCRCompilationUnit writable = writables.get(0);
 
-      List<String> underTest = new ArrayList<>();
-      List<GeneratorResult.ClassResult> crl = writable.getClassResults();
-      underTest.add(getJavaClass(crl, customResourceName));
-      underTest.add(getJavaClass(crl, customResourceName + "Spec"));
-      // not all the tested CRDs have a status definition, e.g. see calico-ippool-crd.yml
-      final String statusCrlName = customResourceName + "Status";
-      if (crl.stream().anyMatch(c -> c.getName().equals(statusCrlName))) {
-        underTest.add(getJavaClass(crl, statusCrlName));
-      }
-      Approvals.verifyAll(approvalLabel, underTest);
+    List<String> underTest = new ArrayList<>();
+    List<GeneratorResult.ClassResult> crl = writable.getClassResults();
+    underTest.add(getJavaClass(crl, customResourceName));
+    underTest.add(getJavaClass(crl, customResourceName + "Spec"));
+    // not all the tested CRDs have a status definition, e.g. see calico-ippool-crd.yml
+    final String statusCrlName = customResourceName + "Status";
+    if (crl.stream().anyMatch(c -> c.getName().equals(statusCrlName))) {
+      underTest.add(getJavaClass(crl, statusCrlName));
     }
+    Approvals.verifyAll(approvalLabel, underTest, Approvals.NAMES.withParameters(parameter));
   }
 
   private CustomResourceDefinition getCRD(String name) {
