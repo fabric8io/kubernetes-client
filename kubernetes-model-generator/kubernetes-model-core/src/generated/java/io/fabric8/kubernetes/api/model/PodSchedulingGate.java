@@ -53,7 +53,7 @@ public class PodSchedulingGate implements Editable<PodSchedulingGateBuilder>, Ku
     }
 
     /**
-     * Name of the scheduling gate. Each scheduling gate must have a unique name field.
+     * name of the scheduling gate. Each scheduling gate must have a unique name field.
      */
     @JsonProperty("name")
     public String getName() {
@@ -61,7 +61,7 @@ public class PodSchedulingGate implements Editable<PodSchedulingGateBuilder>, Ku
     }
 
     /**
-     * Name of the scheduling gate. Each scheduling gate must have a unique name field.
+     * name of the scheduling gate. Each scheduling gate must have a unique name field.
      */
     @JsonProperty("name")
     public void setName(String name) {

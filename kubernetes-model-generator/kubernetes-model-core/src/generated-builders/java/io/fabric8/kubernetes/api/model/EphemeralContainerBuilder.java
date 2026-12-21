@@ -25,7 +25,7 @@ public class EphemeralContainerBuilder extends EphemeralContainerFluent<Ephemera
   }
 
   public EphemeralContainer build() {
-    EphemeralContainer buildable = new EphemeralContainer(fluent.getArgs(), fluent.getCommand(), fluent.buildEnv(), fluent.buildEnvFrom(), fluent.getImage(), fluent.getImagePullPolicy(), fluent.buildLifecycle(), fluent.buildLivenessProbe(), fluent.getName(), fluent.buildPorts(), fluent.buildReadinessProbe(), fluent.buildResizePolicy(), fluent.buildResources(), fluent.getRestartPolicy(), fluent.buildRestartPolicyRules(), fluent.buildSecurityContext(), fluent.buildStartupProbe(), fluent.getStdin(), fluent.getStdinOnce(), fluent.getTargetContainerName(), fluent.getTerminationMessagePath(), fluent.getTerminationMessagePolicy(), fluent.getTty(), fluent.buildVolumeDevices(), fluent.buildVolumeMounts(), fluent.getWorkingDir());
+    EphemeralContainer buildable = new EphemeralContainer(fluent.getArgs(), fluent.getCommand(), fluent.buildEnv(), fluent.buildEnvFrom(), fluent.getHostCgroupNamespace(), fluent.getImage(), fluent.getImagePullPolicy(), fluent.buildLifecycle(), fluent.buildLivenessProbe(), fluent.getName(), fluent.buildPorts(), fluent.buildReadinessProbe(), fluent.buildResizePolicy(), fluent.buildResources(), fluent.getRestartPolicy(), fluent.buildRestartPolicyRules(), fluent.buildSecurityContext(), fluent.buildStartupProbe(), fluent.getStdin(), fluent.getStdinOnce(), fluent.getTargetContainerName(), fluent.getTerminationMessagePath(), fluent.getTerminationMessagePolicy(), fluent.getTty(), fluent.buildVolumeDevices(), fluent.buildVolumeMounts(), fluent.getWorkingDir());
     buildable.setAdditionalProperties(fluent.getAdditionalProperties());
     return buildable;
   }

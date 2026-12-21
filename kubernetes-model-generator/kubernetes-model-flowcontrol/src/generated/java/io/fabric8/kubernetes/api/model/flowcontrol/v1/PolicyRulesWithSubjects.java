@@ -95,7 +95,7 @@ public class PolicyRulesWithSubjects implements Editable<PolicyRulesWithSubjects
     }
 
     /**
-     * `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+     * nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
      */
     @JsonProperty("nonResourceRules")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -104,7 +104,7 @@ public class PolicyRulesWithSubjects implements Editable<PolicyRulesWithSubjects
     }
 
     /**
-     * `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+     * nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
      */
     @JsonProperty("nonResourceRules")
     public void setNonResourceRules(List<NonResourcePolicyRule> nonResourceRules) {
@@ -112,7 +112,7 @@ public class PolicyRulesWithSubjects implements Editable<PolicyRulesWithSubjects
     }
 
     /**
-     * `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+     * resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
      */
     @JsonProperty("resourceRules")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -121,7 +121,7 @@ public class PolicyRulesWithSubjects implements Editable<PolicyRulesWithSubjects
     }
 
     /**
-     * `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+     * resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
      */
     @JsonProperty("resourceRules")
     public void setResourceRules(List<ResourcePolicyRule> resourceRules) {

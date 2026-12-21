@@ -68,7 +68,7 @@ public class LoadBalancerIngress implements Editable<LoadBalancerIngressBuilder>
     }
 
     /**
-     * Hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)
+     * hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)
      */
     @JsonProperty("hostname")
     public String getHostname() {
@@ -76,7 +76,7 @@ public class LoadBalancerIngress implements Editable<LoadBalancerIngressBuilder>
     }
 
     /**
-     * Hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)
+     * hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)
      */
     @JsonProperty("hostname")
     public void setHostname(String hostname) {
@@ -84,7 +84,7 @@ public class LoadBalancerIngress implements Editable<LoadBalancerIngressBuilder>
     }
 
     /**
-     * IP is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)
+     * ip is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)
      */
     @JsonProperty("ip")
     public String getIp() {
@@ -92,7 +92,7 @@ public class LoadBalancerIngress implements Editable<LoadBalancerIngressBuilder>
     }
 
     /**
-     * IP is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)
+     * ip is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)
      */
     @JsonProperty("ip")
     public void setIp(String ip) {
@@ -100,7 +100,7 @@ public class LoadBalancerIngress implements Editable<LoadBalancerIngressBuilder>
     }
 
     /**
-     * IPMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to "VIP" indicates that traffic is delivered to the node with the destination set to the load-balancer's IP and port. Setting this to "Proxy" indicates that traffic is delivered to the node or pod with the destination set to the node's IP and node port or the pod's IP and port. Service implementations may use this information to adjust traffic routing.
+     * ipMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to "VIP" indicates that traffic is delivered to the node with the destination set to the load-balancer's IP and port. Setting this to "Proxy" indicates that traffic is delivered to the node or pod with the destination set to the node's IP and node port or the pod's IP and port. Service implementations may use this information to adjust traffic routing.
      */
     @JsonProperty("ipMode")
     public String getIpMode() {
@@ -108,7 +108,7 @@ public class LoadBalancerIngress implements Editable<LoadBalancerIngressBuilder>
     }
 
     /**
-     * IPMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to "VIP" indicates that traffic is delivered to the node with the destination set to the load-balancer's IP and port. Setting this to "Proxy" indicates that traffic is delivered to the node or pod with the destination set to the node's IP and node port or the pod's IP and port. Service implementations may use this information to adjust traffic routing.
+     * ipMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to "VIP" indicates that traffic is delivered to the node with the destination set to the load-balancer's IP and port. Setting this to "Proxy" indicates that traffic is delivered to the node or pod with the destination set to the node's IP and node port or the pod's IP and port. Service implementations may use this information to adjust traffic routing.
      */
     @JsonProperty("ipMode")
     public void setIpMode(String ipMode) {
@@ -116,7 +116,7 @@ public class LoadBalancerIngress implements Editable<LoadBalancerIngressBuilder>
     }
 
     /**
-     * Ports is a list of records of service ports If used, every port defined in the service should have an entry in it
+     * ports is a list of records of service ports If used, every port defined in the service should have an entry in it
      */
     @JsonProperty("ports")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -125,7 +125,7 @@ public class LoadBalancerIngress implements Editable<LoadBalancerIngressBuilder>
     }
 
     /**
-     * Ports is a list of records of service ports If used, every port defined in the service should have an entry in it
+     * ports is a list of records of service ports If used, every port defined in the service should have an entry in it
      */
     @JsonProperty("ports")
     public void setPorts(List<PortStatus> ports) {

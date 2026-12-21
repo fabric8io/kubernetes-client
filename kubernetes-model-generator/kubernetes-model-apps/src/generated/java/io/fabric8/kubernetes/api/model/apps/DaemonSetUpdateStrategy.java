@@ -102,7 +102,7 @@ public class DaemonSetUpdateStrategy implements Editable<DaemonSetUpdateStrategy
     }
 
     /**
-     * Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+     * type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
      */
     @JsonProperty("type")
     public String getType() {
@@ -110,7 +110,7 @@ public class DaemonSetUpdateStrategy implements Editable<DaemonSetUpdateStrategy
     }
 
     /**
-     * Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+     * type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
      */
     @JsonProperty("type")
     public void setType(String type) {

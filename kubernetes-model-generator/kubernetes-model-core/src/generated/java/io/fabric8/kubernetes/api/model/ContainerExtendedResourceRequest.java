@@ -61,7 +61,7 @@ public class ContainerExtendedResourceRequest implements Editable<ContainerExten
     }
 
     /**
-     * The name of the container requesting resources.
+     * containerName is the name of the container requesting resources.
      */
     @JsonProperty("containerName")
     public String getContainerName() {
@@ -69,7 +69,7 @@ public class ContainerExtendedResourceRequest implements Editable<ContainerExten
     }
 
     /**
-     * The name of the container requesting resources.
+     * containerName is the name of the container requesting resources.
      */
     @JsonProperty("containerName")
     public void setContainerName(String containerName) {
@@ -77,7 +77,7 @@ public class ContainerExtendedResourceRequest implements Editable<ContainerExten
     }
 
     /**
-     * The name of the request in the special ResourceClaim which corresponds to the extended resource.
+     * requestName is the name of the request in the special ResourceClaim which corresponds to the extended resource.
      */
     @JsonProperty("requestName")
     public String getRequestName() {
@@ -85,7 +85,7 @@ public class ContainerExtendedResourceRequest implements Editable<ContainerExten
     }
 
     /**
-     * The name of the request in the special ResourceClaim which corresponds to the extended resource.
+     * requestName is the name of the request in the special ResourceClaim which corresponds to the extended resource.
      */
     @JsonProperty("requestName")
     public void setRequestName(String requestName) {
@@ -93,7 +93,7 @@ public class ContainerExtendedResourceRequest implements Editable<ContainerExten
     }
 
     /**
-     * The name of the extended resource in that container which gets backed by DRA.
+     * resourceName is the name of the extended resource in that container which gets backed by DRA.
      */
     @JsonProperty("resourceName")
     public String getResourceName() {
@@ -101,7 +101,7 @@ public class ContainerExtendedResourceRequest implements Editable<ContainerExten
     }
 
     /**
-     * The name of the extended resource in that container which gets backed by DRA.
+     * resourceName is the name of the extended resource in that container which gets backed by DRA.
      */
     @JsonProperty("resourceName")
     public void setResourceName(String resourceName) {

@@ -98,7 +98,7 @@ public class DeviceToleration implements Editable<DeviceTolerationBuilder>, Kube
     }
 
     /**
-     * Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
+     * effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
      */
     @JsonProperty("effect")
     public String getEffect() {
@@ -106,7 +106,7 @@ public class DeviceToleration implements Editable<DeviceTolerationBuilder>, Kube
     }
 
     /**
-     * Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
+     * effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
      */
     @JsonProperty("effect")
     public void setEffect(String effect) {
@@ -114,7 +114,7 @@ public class DeviceToleration implements Editable<DeviceTolerationBuilder>, Kube
     }
 
     /**
-     * Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
+     * key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
      */
     @JsonProperty("key")
     public String getKey() {
@@ -122,7 +122,7 @@ public class DeviceToleration implements Editable<DeviceTolerationBuilder>, Kube
     }
 
     /**
-     * Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
+     * key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
      */
     @JsonProperty("key")
     public void setKey(String key) {
@@ -130,7 +130,7 @@ public class DeviceToleration implements Editable<DeviceTolerationBuilder>, Kube
     }
 
     /**
-     * Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
+     * operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
      */
     @JsonProperty("operator")
     public String getOperator() {
@@ -138,7 +138,7 @@ public class DeviceToleration implements Editable<DeviceTolerationBuilder>, Kube
     }
 
     /**
-     * Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
+     * operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
      */
     @JsonProperty("operator")
     public void setOperator(String operator) {
@@ -146,7 +146,7 @@ public class DeviceToleration implements Editable<DeviceTolerationBuilder>, Kube
     }
 
     /**
-     * TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as &lt;time when taint was adedd&gt; + &lt;toleration seconds&gt;.
+     * tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as &lt;time when taint was adedd&gt; + &lt;toleration seconds&gt;.
      */
     @JsonProperty("tolerationSeconds")
     public Long getTolerationSeconds() {
@@ -154,7 +154,7 @@ public class DeviceToleration implements Editable<DeviceTolerationBuilder>, Kube
     }
 
     /**
-     * TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as &lt;time when taint was adedd&gt; + &lt;toleration seconds&gt;.
+     * tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as &lt;time when taint was adedd&gt; + &lt;toleration seconds&gt;.
      */
     @JsonProperty("tolerationSeconds")
     public void setTolerationSeconds(Long tolerationSeconds) {
@@ -162,7 +162,7 @@ public class DeviceToleration implements Editable<DeviceTolerationBuilder>, Kube
     }
 
     /**
-     * Value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
+     * value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
      */
     @JsonProperty("value")
     public String getValue() {
@@ -170,7 +170,7 @@ public class DeviceToleration implements Editable<DeviceTolerationBuilder>, Kube
     }
 
     /**
-     * Value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
+     * value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
      */
     @JsonProperty("value")
     public void setValue(String value) {

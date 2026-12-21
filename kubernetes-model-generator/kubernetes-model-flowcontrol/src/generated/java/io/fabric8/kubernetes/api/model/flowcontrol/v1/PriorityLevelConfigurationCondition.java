@@ -114,7 +114,7 @@ public class PriorityLevelConfigurationCondition implements Editable<PriorityLev
     }
 
     /**
-     * `message` is a human-readable message indicating details about last transition.
+     * message is a human-readable message indicating details about last transition.
      */
     @JsonProperty("message")
     public String getMessage() {
@@ -122,7 +122,7 @@ public class PriorityLevelConfigurationCondition implements Editable<PriorityLev
     }
 
     /**
-     * `message` is a human-readable message indicating details about last transition.
+     * message is a human-readable message indicating details about last transition.
      */
     @JsonProperty("message")
     public void setMessage(String message) {
@@ -130,7 +130,7 @@ public class PriorityLevelConfigurationCondition implements Editable<PriorityLev
     }
 
     /**
-     * `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+     * reason is a unique, one-word, CamelCase reason for the condition's last transition.
      */
     @JsonProperty("reason")
     public String getReason() {
@@ -138,7 +138,7 @@ public class PriorityLevelConfigurationCondition implements Editable<PriorityLev
     }
 
     /**
-     * `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+     * reason is a unique, one-word, CamelCase reason for the condition's last transition.
      */
     @JsonProperty("reason")
     public void setReason(String reason) {
@@ -146,7 +146,7 @@ public class PriorityLevelConfigurationCondition implements Editable<PriorityLev
     }
 
     /**
-     * `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+     * status is the status of the condition. Should be specified and set to one of True, False, Unknown.
      */
     @JsonProperty("status")
     public String getStatus() {
@@ -154,7 +154,7 @@ public class PriorityLevelConfigurationCondition implements Editable<PriorityLev
     }
 
     /**
-     * `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+     * status is the status of the condition. Should be specified and set to one of True, False, Unknown.
      */
     @JsonProperty("status")
     public void setStatus(String status) {
@@ -162,7 +162,7 @@ public class PriorityLevelConfigurationCondition implements Editable<PriorityLev
     }
 
     /**
-     * `type` is the type of the condition. Required.
+     * type is the type of the condition. Required.
      */
     @JsonProperty("type")
     public String getType() {
@@ -170,7 +170,7 @@ public class PriorityLevelConfigurationCondition implements Editable<PriorityLev
     }
 
     /**
-     * `type` is the type of the condition. Required.
+     * type is the type of the condition. Required.
      */
     @JsonProperty("type")
     public void setType(String type) {

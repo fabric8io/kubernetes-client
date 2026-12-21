@@ -73,7 +73,7 @@ public class NodeRuntimeHandler implements Editable<NodeRuntimeHandlerBuilder>, 
     }
 
     /**
-     * Runtime handler name. Empty for the default runtime handler.
+     * name is the runtime handler name. Empty for the default runtime handler.
      */
     @JsonProperty("name")
     public String getName() {
@@ -81,7 +81,7 @@ public class NodeRuntimeHandler implements Editable<NodeRuntimeHandlerBuilder>, 
     }
 
     /**
-     * Runtime handler name. Empty for the default runtime handler.
+     * name is the runtime handler name. Empty for the default runtime handler.
      */
     @JsonProperty("name")
     public void setName(String name) {

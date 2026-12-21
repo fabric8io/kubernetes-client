@@ -77,7 +77,7 @@ public class ObjectReference implements Editable<ObjectReferenceBuilder>, Kubern
     }
 
     /**
-     * API version of the referent.
+     * apiVersion is API version of the referent.
      */
     @JsonProperty("apiVersion")
     public String getApiVersion() {
@@ -85,7 +85,7 @@ public class ObjectReference implements Editable<ObjectReferenceBuilder>, Kubern
     }
 
     /**
-     * API version of the referent.
+     * apiVersion is API version of the referent.
      */
     @JsonProperty("apiVersion")
     public void setApiVersion(String apiVersion) {
@@ -93,7 +93,7 @@ public class ObjectReference implements Editable<ObjectReferenceBuilder>, Kubern
     }
 
     /**
-     * If referring to a piece of an object instead of an entire object, this string should contain a valid JSON/Go field access statement, such as desiredState.manifest.containers[2]. For example, if the object reference is to a container within a pod, this would take on a value like: "spec.containers{name}" (where "name" refers to the name of the container that triggered the event) or if no container name is specified "spec.containers[2]" (container with index 2 in this pod). This syntax is chosen only to have some well-defined way of referencing a part of an object.
+     * fieldPath if referring to a piece of an object instead of an entire object, this string should contain a valid JSON/Go field access statement, such as desiredState.manifest.containers[2]. For example, if the object reference is to a container within a pod, this would take on a value like: "spec.containers{name}" (where "name" refers to the name of the container that triggered the event) or if no container name is specified "spec.containers[2]" (container with index 2 in this pod). This syntax is chosen only to have some well-defined way of referencing a part of an object.
      */
     @JsonProperty("fieldPath")
     public String getFieldPath() {
@@ -101,7 +101,7 @@ public class ObjectReference implements Editable<ObjectReferenceBuilder>, Kubern
     }
 
     /**
-     * If referring to a piece of an object instead of an entire object, this string should contain a valid JSON/Go field access statement, such as desiredState.manifest.containers[2]. For example, if the object reference is to a container within a pod, this would take on a value like: "spec.containers{name}" (where "name" refers to the name of the container that triggered the event) or if no container name is specified "spec.containers[2]" (container with index 2 in this pod). This syntax is chosen only to have some well-defined way of referencing a part of an object.
+     * fieldPath if referring to a piece of an object instead of an entire object, this string should contain a valid JSON/Go field access statement, such as desiredState.manifest.containers[2]. For example, if the object reference is to a container within a pod, this would take on a value like: "spec.containers{name}" (where "name" refers to the name of the container that triggered the event) or if no container name is specified "spec.containers[2]" (container with index 2 in this pod). This syntax is chosen only to have some well-defined way of referencing a part of an object.
      */
     @JsonProperty("fieldPath")
     public void setFieldPath(String fieldPath) {
@@ -109,7 +109,7 @@ public class ObjectReference implements Editable<ObjectReferenceBuilder>, Kubern
     }
 
     /**
-     * Kind of the referent. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+     * kind of the referent. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
      */
     @JsonProperty("kind")
     public String getKind() {
@@ -117,7 +117,7 @@ public class ObjectReference implements Editable<ObjectReferenceBuilder>, Kubern
     }
 
     /**
-     * Kind of the referent. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+     * kind of the referent. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
      */
     @JsonProperty("kind")
     public void setKind(String kind) {
@@ -125,7 +125,7 @@ public class ObjectReference implements Editable<ObjectReferenceBuilder>, Kubern
     }
 
     /**
-     * Name of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+     * name of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
      */
     @JsonProperty("name")
     public String getName() {
@@ -133,7 +133,7 @@ public class ObjectReference implements Editable<ObjectReferenceBuilder>, Kubern
     }
 
     /**
-     * Name of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+     * name of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -141,7 +141,7 @@ public class ObjectReference implements Editable<ObjectReferenceBuilder>, Kubern
     }
 
     /**
-     * Namespace of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+     * namespace of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
      */
     @JsonProperty("namespace")
     public String getNamespace() {
@@ -149,7 +149,7 @@ public class ObjectReference implements Editable<ObjectReferenceBuilder>, Kubern
     }
 
     /**
-     * Namespace of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+     * namespace of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
      */
     @JsonProperty("namespace")
     public void setNamespace(String namespace) {
@@ -157,7 +157,7 @@ public class ObjectReference implements Editable<ObjectReferenceBuilder>, Kubern
     }
 
     /**
-     * Specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency
+     * resourceVersion is the specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency
      */
     @JsonProperty("resourceVersion")
     public String getResourceVersion() {
@@ -165,7 +165,7 @@ public class ObjectReference implements Editable<ObjectReferenceBuilder>, Kubern
     }
 
     /**
-     * Specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency
+     * resourceVersion is the specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency
      */
     @JsonProperty("resourceVersion")
     public void setResourceVersion(String resourceVersion) {
@@ -173,7 +173,7 @@ public class ObjectReference implements Editable<ObjectReferenceBuilder>, Kubern
     }
 
     /**
-     * UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids
+     * uid of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids
      */
     @JsonProperty("uid")
     public String getUid() {
@@ -181,7 +181,7 @@ public class ObjectReference implements Editable<ObjectReferenceBuilder>, Kubern
     }
 
     /**
-     * UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids
+     * uid of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids
      */
     @JsonProperty("uid")
     public void setUid(String uid) {

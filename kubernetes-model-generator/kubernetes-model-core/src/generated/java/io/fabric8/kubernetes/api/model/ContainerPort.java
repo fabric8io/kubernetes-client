@@ -69,7 +69,7 @@ public class ContainerPort implements Editable<ContainerPortBuilder>, Kubernetes
     }
 
     /**
-     * Number of port to expose on the pod's IP address. This must be a valid port number, 0 &lt; x &lt; 65536.
+     * containerPort is the number of port to expose on the pod's IP address. This must be a valid port number, 0 &lt; x &lt; 65536.
      */
     @JsonProperty("containerPort")
     public Integer getContainerPort() {
@@ -77,7 +77,7 @@ public class ContainerPort implements Editable<ContainerPortBuilder>, Kubernetes
     }
 
     /**
-     * Number of port to expose on the pod's IP address. This must be a valid port number, 0 &lt; x &lt; 65536.
+     * containerPort is the number of port to expose on the pod's IP address. This must be a valid port number, 0 &lt; x &lt; 65536.
      */
     @JsonProperty("containerPort")
     public void setContainerPort(Integer containerPort) {
@@ -85,7 +85,7 @@ public class ContainerPort implements Editable<ContainerPortBuilder>, Kubernetes
     }
 
     /**
-     * What host IP to bind the external port to.
+     * hostIP is the host IP to bind the external port to.
      */
     @JsonProperty("hostIP")
     public String getHostIP() {
@@ -93,7 +93,7 @@ public class ContainerPort implements Editable<ContainerPortBuilder>, Kubernetes
     }
 
     /**
-     * What host IP to bind the external port to.
+     * hostIP is the host IP to bind the external port to.
      */
     @JsonProperty("hostIP")
     public void setHostIP(String hostIP) {
@@ -101,7 +101,7 @@ public class ContainerPort implements Editable<ContainerPortBuilder>, Kubernetes
     }
 
     /**
-     * Number of port to expose on the host. If specified, this must be a valid port number, 0 &lt; x &lt; 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.
+     * hostPort is the number of port to expose on the host. If specified, this must be a valid port number, 0 &lt; x &lt; 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.
      */
     @JsonProperty("hostPort")
     public Integer getHostPort() {
@@ -109,7 +109,7 @@ public class ContainerPort implements Editable<ContainerPortBuilder>, Kubernetes
     }
 
     /**
-     * Number of port to expose on the host. If specified, this must be a valid port number, 0 &lt; x &lt; 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.
+     * hostPort is the number of port to expose on the host. If specified, this must be a valid port number, 0 &lt; x &lt; 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.
      */
     @JsonProperty("hostPort")
     public void setHostPort(Integer hostPort) {
@@ -117,7 +117,7 @@ public class ContainerPort implements Editable<ContainerPortBuilder>, Kubernetes
     }
 
     /**
-     * If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.
+     * name is the name of the port. If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.
      */
     @JsonProperty("name")
     public String getName() {
@@ -125,7 +125,7 @@ public class ContainerPort implements Editable<ContainerPortBuilder>, Kubernetes
     }
 
     /**
-     * If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.
+     * name is the name of the port. If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -133,7 +133,7 @@ public class ContainerPort implements Editable<ContainerPortBuilder>, Kubernetes
     }
 
     /**
-     * Protocol for port. Must be UDP, TCP, or SCTP. Defaults to "TCP".
+     * protocol is the protocol for port. Must be UDP, TCP, or SCTP. Defaults to "TCP".
      */
     @JsonProperty("protocol")
     public String getProtocol() {
@@ -141,7 +141,7 @@ public class ContainerPort implements Editable<ContainerPortBuilder>, Kubernetes
     }
 
     /**
-     * Protocol for port. Must be UDP, TCP, or SCTP. Defaults to "TCP".
+     * protocol is the protocol for port. Must be UDP, TCP, or SCTP. Defaults to "TCP".
      */
     @JsonProperty("protocol")
     public void setProtocol(String protocol) {

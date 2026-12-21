@@ -47,6 +47,7 @@ import tools.jackson.databind.annotation.JsonDeserialize;
     "nodeSelector",
     "os",
     "overhead",
+    "podNetwork",
     "preemptionPolicy",
     "priority",
     "priorityClassName",
@@ -132,6 +133,8 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     @JsonProperty("overhead")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private Map<String, Quantity> overhead = new LinkedHashMap<>();
+    @JsonProperty("podNetwork")
+    private String podNetwork;
     @JsonProperty("preemptionPolicy")
     private String preemptionPolicy;
     @JsonProperty("priority")
@@ -189,7 +192,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     public PodSpec() {
     }
 
-    public PodSpec(Long activeDeadlineSeconds, Affinity affinity, Boolean automountServiceAccountToken, List<Container> containers, PodDNSConfig dnsConfig, String dnsPolicy, Boolean enableServiceLinks, List<EphemeralContainer> ephemeralContainers, List<EvictionResponder> evictionResponders, List<HostAlias> hostAliases, Boolean hostIPC, Boolean hostNetwork, Boolean hostPID, Boolean hostUsers, String hostname, String hostnameOverride, List<LocalObjectReference> imagePullSecrets, List<Container> initContainers, String nodeName, Map<String, String> nodeSelector, PodOS os, Map<String, Quantity> overhead, String preemptionPolicy, Integer priority, String priorityClassName, List<PodReadinessGate> readinessGates, List<PodResourceClaim> resourceClaims, ResourceRequirements resources, String restartPolicy, String runtimeClassName, String schedulerName, List<PodSchedulingGate> schedulingGates, PodSchedulingGroup schedulingGroup, PodSecurityContext securityContext, String serviceAccount, String serviceAccountName, Boolean setHostnameAsFQDN, Boolean shareProcessNamespace, String subdomain, Long terminationGracePeriodSeconds, List<Toleration> tolerations, List<TopologySpreadConstraint> topologySpreadConstraints, List<Volume> volumes) {
+    public PodSpec(Long activeDeadlineSeconds, Affinity affinity, Boolean automountServiceAccountToken, List<Container> containers, PodDNSConfig dnsConfig, String dnsPolicy, Boolean enableServiceLinks, List<EphemeralContainer> ephemeralContainers, List<EvictionResponder> evictionResponders, List<HostAlias> hostAliases, Boolean hostIPC, Boolean hostNetwork, Boolean hostPID, Boolean hostUsers, String hostname, String hostnameOverride, List<LocalObjectReference> imagePullSecrets, List<Container> initContainers, String nodeName, Map<String, String> nodeSelector, PodOS os, Map<String, Quantity> overhead, String podNetwork, String preemptionPolicy, Integer priority, String priorityClassName, List<PodReadinessGate> readinessGates, List<PodResourceClaim> resourceClaims, ResourceRequirements resources, String restartPolicy, String runtimeClassName, String schedulerName, List<PodSchedulingGate> schedulingGates, PodSchedulingGroup schedulingGroup, PodSecurityContext securityContext, String serviceAccount, String serviceAccountName, Boolean setHostnameAsFQDN, Boolean shareProcessNamespace, String subdomain, Long terminationGracePeriodSeconds, List<Toleration> tolerations, List<TopologySpreadConstraint> topologySpreadConstraints, List<Volume> volumes) {
         super();
         this.activeDeadlineSeconds = activeDeadlineSeconds;
         this.affinity = affinity;
@@ -213,6 +216,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
         this.nodeSelector = nodeSelector;
         this.os = os;
         this.overhead = overhead;
+        this.podNetwork = podNetwork;
         this.preemptionPolicy = preemptionPolicy;
         this.priority = priority;
         this.priorityClassName = priorityClassName;
@@ -237,7 +241,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Optional duration in seconds the pod may be active on the node relative to StartTime before the system will actively try to mark it failed and kill associated containers. Value must be a positive integer.
+     * activeDeadlineSeconds is the optional duration in seconds the pod may be active on the node relative to StartTime before the system will actively try to mark it failed and kill associated containers. Value must be a positive integer.
      */
     @JsonProperty("activeDeadlineSeconds")
     public Long getActiveDeadlineSeconds() {
@@ -245,7 +249,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Optional duration in seconds the pod may be active on the node relative to StartTime before the system will actively try to mark it failed and kill associated containers. Value must be a positive integer.
+     * activeDeadlineSeconds is the optional duration in seconds the pod may be active on the node relative to StartTime before the system will actively try to mark it failed and kill associated containers. Value must be a positive integer.
      */
     @JsonProperty("activeDeadlineSeconds")
     public void setActiveDeadlineSeconds(Long activeDeadlineSeconds) {
@@ -269,7 +273,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * AutomountServiceAccountToken indicates whether a service account token should be automatically mounted.
+     * automountServiceAccountToken indicates whether a service account token should be automatically mounted.
      */
     @JsonProperty("automountServiceAccountToken")
     public Boolean getAutomountServiceAccountToken() {
@@ -277,7 +281,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * AutomountServiceAccountToken indicates whether a service account token should be automatically mounted.
+     * automountServiceAccountToken indicates whether a service account token should be automatically mounted.
      */
     @JsonProperty("automountServiceAccountToken")
     public void setAutomountServiceAccountToken(Boolean automountServiceAccountToken) {
@@ -285,7 +289,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * List of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated.
+     * containers is the list of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated.
      */
     @JsonProperty("containers")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -294,7 +298,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * List of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated.
+     * containers is the list of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated.
      */
     @JsonProperty("containers")
     public void setContainers(List<Container> containers) {
@@ -318,7 +322,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Set DNS policy for the pod. Defaults to "ClusterFirst". Valid values are 'ClusterFirstWithHostNet', 'ClusterFirst', 'Default' or 'None'. DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy. To have DNS options set along with hostNetwork, you have to specify DNS policy explicitly to 'ClusterFirstWithHostNet'.
+     * dnsPolicy sets the DNS policy for the pod. Defaults to "ClusterFirst". Valid values are 'ClusterFirstWithHostNet', 'ClusterFirst', 'Default' or 'None'. DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy. To have DNS options set along with hostNetwork, you have to specify DNS policy explicitly to 'ClusterFirstWithHostNet'.
      */
     @JsonProperty("dnsPolicy")
     public String getDnsPolicy() {
@@ -326,7 +330,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Set DNS policy for the pod. Defaults to "ClusterFirst". Valid values are 'ClusterFirstWithHostNet', 'ClusterFirst', 'Default' or 'None'. DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy. To have DNS options set along with hostNetwork, you have to specify DNS policy explicitly to 'ClusterFirstWithHostNet'.
+     * dnsPolicy sets the DNS policy for the pod. Defaults to "ClusterFirst". Valid values are 'ClusterFirstWithHostNet', 'ClusterFirst', 'Default' or 'None'. DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy. To have DNS options set along with hostNetwork, you have to specify DNS policy explicitly to 'ClusterFirstWithHostNet'.
      */
     @JsonProperty("dnsPolicy")
     public void setDnsPolicy(String dnsPolicy) {
@@ -334,7 +338,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * EnableServiceLinks indicates whether information about services should be injected into pod's environment variables, matching the syntax of Docker links. Optional: Defaults to true.
+     * enableServiceLinks indicates whether information about services should be injected into pod's environment variables, matching the syntax of Docker links. Optional: Defaults to true.
      */
     @JsonProperty("enableServiceLinks")
     public Boolean getEnableServiceLinks() {
@@ -342,7 +346,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * EnableServiceLinks indicates whether information about services should be injected into pod's environment variables, matching the syntax of Docker links. Optional: Defaults to true.
+     * enableServiceLinks indicates whether information about services should be injected into pod's environment variables, matching the syntax of Docker links. Optional: Defaults to true.
      */
     @JsonProperty("enableServiceLinks")
     public void setEnableServiceLinks(Boolean enableServiceLinks) {
@@ -350,7 +354,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * List of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod's ephemeralcontainers subresource.
+     * ephemeralContainers is the list of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod's ephemeralcontainers subresource.
      */
     @JsonProperty("ephemeralContainers")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -359,7 +363,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * List of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod's ephemeralcontainers subresource.
+     * ephemeralContainers is the list of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod's ephemeralcontainers subresource.
      */
     @JsonProperty("ephemeralContainers")
     public void setEphemeralContainers(List<EphemeralContainer> ephemeralContainers) {
@@ -384,7 +388,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * HostAliases is an optional list of hosts and IPs that will be injected into the pod's hosts file if specified.
+     * hostAliases is an optional list of hosts and IPs that will be injected into the pod's hosts file if specified.
      */
     @JsonProperty("hostAliases")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -393,7 +397,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * HostAliases is an optional list of hosts and IPs that will be injected into the pod's hosts file if specified.
+     * hostAliases is an optional list of hosts and IPs that will be injected into the pod's hosts file if specified.
      */
     @JsonProperty("hostAliases")
     public void setHostAliases(List<HostAlias> hostAliases) {
@@ -401,7 +405,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Use the host's ipc namespace. Optional: Default to false.
+     * hostIPC uses the host's ipc namespace. Optional: Default to false.
      */
     @JsonProperty("hostIPC")
     public Boolean getHostIPC() {
@@ -409,7 +413,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Use the host's ipc namespace. Optional: Default to false.
+     * hostIPC uses the host's ipc namespace. Optional: Default to false.
      */
     @JsonProperty("hostIPC")
     public void setHostIPC(Boolean hostIPC) {
@@ -417,7 +421,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Host networking requested for this pod. Use the host's network namespace. When using HostNetwork you should specify ports so the scheduler is aware. When `hostNetwork` is true, specified `hostPort` fields in port definitions must match `containerPort`, and unspecified `hostPort` fields in port definitions are defaulted to match `containerPort`. Default to false.
+     * hostNetwork indicates that the pod should use the host's network namespace. When using hostNetwork you should specify ports so the scheduler is aware. When `hostNetwork` is true, specified `hostPort` fields in port definitions must match `containerPort`, and unspecified `hostPort` fields in port definitions are defaulted to match `containerPort`. Default to false. When true, podNetwork may not be set: the pod has no network namespace of its own.
      */
     @JsonProperty("hostNetwork")
     public Boolean getHostNetwork() {
@@ -425,7 +429,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Host networking requested for this pod. Use the host's network namespace. When using HostNetwork you should specify ports so the scheduler is aware. When `hostNetwork` is true, specified `hostPort` fields in port definitions must match `containerPort`, and unspecified `hostPort` fields in port definitions are defaulted to match `containerPort`. Default to false.
+     * hostNetwork indicates that the pod should use the host's network namespace. When using hostNetwork you should specify ports so the scheduler is aware. When `hostNetwork` is true, specified `hostPort` fields in port definitions must match `containerPort`, and unspecified `hostPort` fields in port definitions are defaulted to match `containerPort`. Default to false. When true, podNetwork may not be set: the pod has no network namespace of its own.
      */
     @JsonProperty("hostNetwork")
     public void setHostNetwork(Boolean hostNetwork) {
@@ -433,7 +437,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Use the host's pid namespace. Optional: Default to false.
+     * hostPID uses the host's pid namespace. Optional: Default to false.
      */
     @JsonProperty("hostPID")
     public Boolean getHostPID() {
@@ -441,7 +445,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Use the host's pid namespace. Optional: Default to false.
+     * hostPID uses the host's pid namespace. Optional: Default to false.
      */
     @JsonProperty("hostPID")
     public void setHostPID(Boolean hostPID) {
@@ -449,7 +453,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Use the host's user namespace. Optional: Default to true. If set to true or not present, the pod will be run in the host user namespace, useful for when the pod needs a feature only available to the host user namespace, such as loading a kernel module with CAP_SYS_MODULE. When set to false, a new userns is created for the pod. Setting false is useful for mitigating container breakout vulnerabilities even allowing users to run their containers as root without actually having root privileges on the host.
+     * hostUsers specifies whether to use the host's user namespace. Optional: Default to true. If set to true or not present, the pod will be run in the host user namespace, useful for when the pod needs a feature only available to the host user namespace, such as loading a kernel module with CAP_SYS_MODULE. When set to false, a new userns is created for the pod. Setting false is useful for mitigating container breakout vulnerabilities even allowing users to run their containers as root without actually having root privileges on the host.
      */
     @JsonProperty("hostUsers")
     public Boolean getHostUsers() {
@@ -457,7 +461,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Use the host's user namespace. Optional: Default to true. If set to true or not present, the pod will be run in the host user namespace, useful for when the pod needs a feature only available to the host user namespace, such as loading a kernel module with CAP_SYS_MODULE. When set to false, a new userns is created for the pod. Setting false is useful for mitigating container breakout vulnerabilities even allowing users to run their containers as root without actually having root privileges on the host.
+     * hostUsers specifies whether to use the host's user namespace. Optional: Default to true. If set to true or not present, the pod will be run in the host user namespace, useful for when the pod needs a feature only available to the host user namespace, such as loading a kernel module with CAP_SYS_MODULE. When set to false, a new userns is created for the pod. Setting false is useful for mitigating container breakout vulnerabilities even allowing users to run their containers as root without actually having root privileges on the host.
      */
     @JsonProperty("hostUsers")
     public void setHostUsers(Boolean hostUsers) {
@@ -465,7 +469,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Specifies the hostname of the Pod If not specified, the pod's hostname will be set to a system-defined value.
+     * hostname specifies the hostname of the Pod If not specified, the pod's hostname will be set to a system-defined value.
      */
     @JsonProperty("hostname")
     public String getHostname() {
@@ -473,7 +477,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Specifies the hostname of the Pod If not specified, the pod's hostname will be set to a system-defined value.
+     * hostname specifies the hostname of the Pod If not specified, the pod's hostname will be set to a system-defined value.
      */
     @JsonProperty("hostname")
     public void setHostname(String hostname) {
@@ -481,7 +485,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * HostnameOverride specifies an explicit override for the pod's hostname as perceived by the pod. This field only specifies the pod's hostname and does not affect its DNS records. When this field is set to a non-empty string: - It takes precedence over the values set in `hostname` and `subdomain`. - The Pod's hostname will be set to this value. - `setHostnameAsFQDN` must be nil or set to false. - `hostNetwork` must be set to false.<br><p> <br><p> This field must be a valid DNS subdomain as defined in RFC 1123 and contain at most 64 characters.
+     * hostnameOverride specifies an explicit override for the pod's hostname as perceived by the pod. This field only specifies the pod's hostname and does not affect its DNS records. When this field is set to a non-empty string: - It takes precedence over the values set in `hostname` and `subdomain`. - The Pod's hostname will be set to this value. - `setHostnameAsFQDN` must be nil or set to false. - `hostNetwork` must be set to false.<br><p> <br><p> This field must be a valid DNS subdomain as defined in RFC 1123 and contain at most 64 characters.
      */
     @JsonProperty("hostnameOverride")
     public String getHostnameOverride() {
@@ -489,7 +493,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * HostnameOverride specifies an explicit override for the pod's hostname as perceived by the pod. This field only specifies the pod's hostname and does not affect its DNS records. When this field is set to a non-empty string: - It takes precedence over the values set in `hostname` and `subdomain`. - The Pod's hostname will be set to this value. - `setHostnameAsFQDN` must be nil or set to false. - `hostNetwork` must be set to false.<br><p> <br><p> This field must be a valid DNS subdomain as defined in RFC 1123 and contain at most 64 characters.
+     * hostnameOverride specifies an explicit override for the pod's hostname as perceived by the pod. This field only specifies the pod's hostname and does not affect its DNS records. When this field is set to a non-empty string: - It takes precedence over the values set in `hostname` and `subdomain`. - The Pod's hostname will be set to this value. - `setHostnameAsFQDN` must be nil or set to false. - `hostNetwork` must be set to false.<br><p> <br><p> This field must be a valid DNS subdomain as defined in RFC 1123 and contain at most 64 characters.
      */
     @JsonProperty("hostnameOverride")
     public void setHostnameOverride(String hostnameOverride) {
@@ -497,7 +501,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * ImagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
+     * imagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
      */
     @JsonProperty("imagePullSecrets")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -506,7 +510,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * ImagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
+     * imagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
      */
     @JsonProperty("imagePullSecrets")
     public void setImagePullSecrets(List<LocalObjectReference> imagePullSecrets) {
@@ -514,7 +518,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * List of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
+     * initContainers is the list of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
      */
     @JsonProperty("initContainers")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -523,7 +527,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * List of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
+     * initContainers is the list of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
      */
     @JsonProperty("initContainers")
     public void setInitContainers(List<Container> initContainers) {
@@ -531,7 +535,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * NodeName indicates in which node this pod is scheduled. If empty, this pod is a candidate for scheduling by the scheduler defined in schedulerName. Once this field is set, the kubelet for this node becomes responsible for the lifecycle of this pod. This field should not be used to express a desire for the pod to be scheduled on a specific node. https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodename
+     * nodeName indicates in which node this pod is scheduled. If empty, this pod is a candidate for scheduling by the scheduler defined in schedulerName. Once this field is set, the kubelet for this node becomes responsible for the lifecycle of this pod. This field should not be used to express a desire for the pod to be scheduled on a specific node. https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodename
      */
     @JsonProperty("nodeName")
     public String getNodeName() {
@@ -539,7 +543,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * NodeName indicates in which node this pod is scheduled. If empty, this pod is a candidate for scheduling by the scheduler defined in schedulerName. Once this field is set, the kubelet for this node becomes responsible for the lifecycle of this pod. This field should not be used to express a desire for the pod to be scheduled on a specific node. https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodename
+     * nodeName indicates in which node this pod is scheduled. If empty, this pod is a candidate for scheduling by the scheduler defined in schedulerName. Once this field is set, the kubelet for this node becomes responsible for the lifecycle of this pod. This field should not be used to express a desire for the pod to be scheduled on a specific node. https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodename
      */
     @JsonProperty("nodeName")
     public void setNodeName(String nodeName) {
@@ -547,7 +551,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * NodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node's labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
+     * nodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node's labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
      */
     @JsonProperty("nodeSelector")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -556,7 +560,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * NodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node's labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
+     * nodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node's labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
      */
     @JsonProperty("nodeSelector")
     public void setNodeSelector(Map<String, String> nodeSelector) {
@@ -580,7 +584,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Overhead represents the resource overhead associated with running a pod for a given RuntimeClass. This field will be autopopulated at admission time by the RuntimeClass admission controller. If the RuntimeClass admission controller is enabled, overhead must not be set in Pod create requests. The RuntimeClass admission controller will reject Pod create requests which have the overhead already set. If RuntimeClass is configured and selected in the PodSpec, Overhead will be set to the value defined in the corresponding RuntimeClass, otherwise it will remain unset and treated as zero. More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md
+     * overhead represents the resource overhead associated with running a pod for a given RuntimeClass. This field will be autopopulated at admission time by the RuntimeClass admission controller. If the RuntimeClass admission controller is enabled, overhead must not be set in Pod create requests. The RuntimeClass admission controller will reject Pod create requests which have the overhead already set. If RuntimeClass is configured and selected in the PodSpec, Overhead will be set to the value defined in the corresponding RuntimeClass, otherwise it will remain unset and treated as zero. More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md
      */
     @JsonProperty("overhead")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -589,7 +593,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Overhead represents the resource overhead associated with running a pod for a given RuntimeClass. This field will be autopopulated at admission time by the RuntimeClass admission controller. If the RuntimeClass admission controller is enabled, overhead must not be set in Pod create requests. The RuntimeClass admission controller will reject Pod create requests which have the overhead already set. If RuntimeClass is configured and selected in the PodSpec, Overhead will be set to the value defined in the corresponding RuntimeClass, otherwise it will remain unset and treated as zero. More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md
+     * overhead represents the resource overhead associated with running a pod for a given RuntimeClass. This field will be autopopulated at admission time by the RuntimeClass admission controller. If the RuntimeClass admission controller is enabled, overhead must not be set in Pod create requests. The RuntimeClass admission controller will reject Pod create requests which have the overhead already set. If RuntimeClass is configured and selected in the PodSpec, Overhead will be set to the value defined in the corresponding RuntimeClass, otherwise it will remain unset and treated as zero. More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md
      */
     @JsonProperty("overhead")
     public void setOverhead(Map<String, Quantity> overhead) {
@@ -597,7 +601,23 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * PreemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. Defaults to PreemptLowerPriority if unset.
+     * podNetwork selects whether a non-hostNetwork pod is attached to the pod network. "Default" attaches the pod to the pod network. "Isolated" gives the pod an isolated network namespace with only the loopback interface configured, not attached to the pod network. This field must be unset if hostNetwork is true. For non-hostNetwork pods, this behaves as if it was set to "Default" if it is not set. If a pod is "Isolated", hostPort and network-based probes and lifecycle handlers are not allowed. This field is immutable on Pods.
+     */
+    @JsonProperty("podNetwork")
+    public String getPodNetwork() {
+        return podNetwork;
+    }
+
+    /**
+     * podNetwork selects whether a non-hostNetwork pod is attached to the pod network. "Default" attaches the pod to the pod network. "Isolated" gives the pod an isolated network namespace with only the loopback interface configured, not attached to the pod network. This field must be unset if hostNetwork is true. For non-hostNetwork pods, this behaves as if it was set to "Default" if it is not set. If a pod is "Isolated", hostPort and network-based probes and lifecycle handlers are not allowed. This field is immutable on Pods.
+     */
+    @JsonProperty("podNetwork")
+    public void setPodNetwork(String podNetwork) {
+        this.podNetwork = podNetwork;
+    }
+
+    /**
+     * preemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. Defaults to PreemptLowerPriority if unset.
      */
     @JsonProperty("preemptionPolicy")
     public String getPreemptionPolicy() {
@@ -605,7 +625,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * PreemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. Defaults to PreemptLowerPriority if unset.
+     * preemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. Defaults to PreemptLowerPriority if unset.
      */
     @JsonProperty("preemptionPolicy")
     public void setPreemptionPolicy(String preemptionPolicy) {
@@ -613,7 +633,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * The priority value. Various system components use this field to find the priority of the pod. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority.
+     * priority specifies the priority value. Various system components use this field to find the priority of the pod. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority.
      */
     @JsonProperty("priority")
     public Integer getPriority() {
@@ -621,7 +641,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * The priority value. Various system components use this field to find the priority of the pod. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority.
+     * priority specifies the priority value. Various system components use this field to find the priority of the pod. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority.
      */
     @JsonProperty("priority")
     public void setPriority(Integer priority) {
@@ -629,7 +649,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * If specified, indicates the pod's priority. "system-node-critical" and "system-cluster-critical" are two special keywords which indicate the highest priorities with the former being the highest priority. Any other name must be defined by creating a PriorityClass object with that name. If not specified, the pod priority will be default or zero if there is no default.
+     * priorityClassName if specified, indicates the pod's priority. "system-node-critical" and "system-cluster-critical" are two special keywords which indicate the highest priorities with the former being the highest priority. Any other name must be defined by creating a PriorityClass object with that name. If not specified, the pod priority will be default or zero if there is no default.
      */
     @JsonProperty("priorityClassName")
     public String getPriorityClassName() {
@@ -637,7 +657,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * If specified, indicates the pod's priority. "system-node-critical" and "system-cluster-critical" are two special keywords which indicate the highest priorities with the former being the highest priority. Any other name must be defined by creating a PriorityClass object with that name. If not specified, the pod priority will be default or zero if there is no default.
+     * priorityClassName if specified, indicates the pod's priority. "system-node-critical" and "system-cluster-critical" are two special keywords which indicate the highest priorities with the former being the highest priority. Any other name must be defined by creating a PriorityClass object with that name. If not specified, the pod priority will be default or zero if there is no default.
      */
     @JsonProperty("priorityClassName")
     public void setPriorityClassName(String priorityClassName) {
@@ -645,7 +665,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * If specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to "True" More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates
+     * readinessGates if specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to "True" More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates
      */
     @JsonProperty("readinessGates")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -654,7 +674,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * If specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to "True" More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates
+     * readinessGates if specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to "True" More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates
      */
     @JsonProperty("readinessGates")
     public void setReadinessGates(List<PodReadinessGate> readinessGates) {
@@ -662,7 +682,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * ResourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name.<br><p> <br><p> This is a stable field but requires that the DynamicResourceAllocation feature gate is enabled.<br><p> <br><p> This field is immutable.
+     * resourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name. This field is immutable.
      */
     @JsonProperty("resourceClaims")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -671,7 +691,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * ResourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name.<br><p> <br><p> This is a stable field but requires that the DynamicResourceAllocation feature gate is enabled.<br><p> <br><p> This field is immutable.
+     * resourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name. This field is immutable.
      */
     @JsonProperty("resourceClaims")
     public void setResourceClaims(List<PodResourceClaim> resourceClaims) {
@@ -695,7 +715,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Restart policy for all containers within the pod. One of Always, OnFailure, Never. In some contexts, only a subset of those values may be permitted. Default to Always. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy
+     * restartPolicy is the restart policy for all containers within the pod. One of Always, OnFailure, Never. In some contexts, only a subset of those values may be permitted. Default to Always. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy
      */
     @JsonProperty("restartPolicy")
     public String getRestartPolicy() {
@@ -703,7 +723,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Restart policy for all containers within the pod. One of Always, OnFailure, Never. In some contexts, only a subset of those values may be permitted. Default to Always. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy
+     * restartPolicy is the restart policy for all containers within the pod. One of Always, OnFailure, Never. In some contexts, only a subset of those values may be permitted. Default to Always. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy
      */
     @JsonProperty("restartPolicy")
     public void setRestartPolicy(String restartPolicy) {
@@ -711,7 +731,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * RuntimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used to run this pod.  If no RuntimeClass resource matches the named class, the pod will not be run. If unset or empty, the "legacy" RuntimeClass will be used, which is an implicit class with an empty definition that uses the default runtime handler. More info: https://git.k8s.io/enhancements/keps/sig-node/585-runtime-class
+     * runtimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used to run this pod.  If no RuntimeClass resource matches the named class, the pod will not be run. If unset or empty, the "legacy" RuntimeClass will be used, which is an implicit class with an empty definition that uses the default runtime handler. More info: https://git.k8s.io/enhancements/keps/sig-node/585-runtime-class
      */
     @JsonProperty("runtimeClassName")
     public String getRuntimeClassName() {
@@ -719,7 +739,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * RuntimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used to run this pod.  If no RuntimeClass resource matches the named class, the pod will not be run. If unset or empty, the "legacy" RuntimeClass will be used, which is an implicit class with an empty definition that uses the default runtime handler. More info: https://git.k8s.io/enhancements/keps/sig-node/585-runtime-class
+     * runtimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used to run this pod.  If no RuntimeClass resource matches the named class, the pod will not be run. If unset or empty, the "legacy" RuntimeClass will be used, which is an implicit class with an empty definition that uses the default runtime handler. More info: https://git.k8s.io/enhancements/keps/sig-node/585-runtime-class
      */
     @JsonProperty("runtimeClassName")
     public void setRuntimeClassName(String runtimeClassName) {
@@ -727,7 +747,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * If specified, the pod will be dispatched by specified scheduler. If not specified, the pod will be dispatched by default scheduler.
+     * schedulerName specifies the scheduler to dispatch the pod. If not specified, the pod will be dispatched by default scheduler.
      */
     @JsonProperty("schedulerName")
     public String getSchedulerName() {
@@ -735,7 +755,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * If specified, the pod will be dispatched by specified scheduler. If not specified, the pod will be dispatched by default scheduler.
+     * schedulerName specifies the scheduler to dispatch the pod. If not specified, the pod will be dispatched by default scheduler.
      */
     @JsonProperty("schedulerName")
     public void setSchedulerName(String schedulerName) {
@@ -743,7 +763,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * SchedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.<br><p> <br><p> SchedulingGates can only be set at pod creation time, and be removed only afterwards.
+     * schedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.<br><p> <br><p> SchedulingGates can only be set at pod creation time, and be removed only afterwards.
      */
     @JsonProperty("schedulingGates")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -752,7 +772,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * SchedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.<br><p> <br><p> SchedulingGates can only be set at pod creation time, and be removed only afterwards.
+     * schedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.<br><p> <br><p> SchedulingGates can only be set at pod creation time, and be removed only afterwards.
      */
     @JsonProperty("schedulingGates")
     public void setSchedulingGates(List<PodSchedulingGate> schedulingGates) {
@@ -792,7 +812,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * DeprecatedServiceAccount is a deprecated alias for ServiceAccountName. Deprecated: Use serviceAccountName instead.
+     * serviceAccount is a deprecated alias for ServiceAccountName.<br><p> <br><p> Deprecated: Use serviceAccountName instead.
      */
     @JsonProperty("serviceAccount")
     public String getServiceAccount() {
@@ -800,7 +820,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * DeprecatedServiceAccount is a deprecated alias for ServiceAccountName. Deprecated: Use serviceAccountName instead.
+     * serviceAccount is a deprecated alias for ServiceAccountName.<br><p> <br><p> Deprecated: Use serviceAccountName instead.
      */
     @JsonProperty("serviceAccount")
     public void setServiceAccount(String serviceAccount) {
@@ -808,7 +828,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * ServiceAccountName is the name of the ServiceAccount to use to run this pod. More info: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+     * serviceAccountName is the name of the ServiceAccount to use to run this pod. More info: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
      */
     @JsonProperty("serviceAccountName")
     public String getServiceAccountName() {
@@ -816,7 +836,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * ServiceAccountName is the name of the ServiceAccount to use to run this pod. More info: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+     * serviceAccountName is the name of the ServiceAccount to use to run this pod. More info: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
      */
     @JsonProperty("serviceAccountName")
     public void setServiceAccountName(String serviceAccountName) {
@@ -824,7 +844,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * If true the pod's hostname will be configured as the pod's FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.
+     * setHostnameAsFQDN if true the pod's hostname will be configured as the pod's FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.
      */
     @JsonProperty("setHostnameAsFQDN")
     public Boolean getSetHostnameAsFQDN() {
@@ -832,7 +852,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * If true the pod's hostname will be configured as the pod's FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.
+     * setHostnameAsFQDN if true the pod's hostname will be configured as the pod's FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.
      */
     @JsonProperty("setHostnameAsFQDN")
     public void setSetHostnameAsFQDN(Boolean setHostnameAsFQDN) {
@@ -840,7 +860,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Share a single process namespace between all of the containers in a pod. When this is set containers will be able to view and signal processes from other containers in the same pod, and the first process in each container will not be assigned PID 1. HostPID and ShareProcessNamespace cannot both be set. Optional: Default to false.
+     * shareProcessNamespace indicates whether to share a single process namespace between all of the containers in a pod. When this is set containers will be able to view and signal processes from other containers in the same pod, and the first process in each container will not be assigned PID 1. HostPID and ShareProcessNamespace cannot both be set. Optional: Default to false.
      */
     @JsonProperty("shareProcessNamespace")
     public Boolean getShareProcessNamespace() {
@@ -848,7 +868,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Share a single process namespace between all of the containers in a pod. When this is set containers will be able to view and signal processes from other containers in the same pod, and the first process in each container will not be assigned PID 1. HostPID and ShareProcessNamespace cannot both be set. Optional: Default to false.
+     * shareProcessNamespace indicates whether to share a single process namespace between all of the containers in a pod. When this is set containers will be able to view and signal processes from other containers in the same pod, and the first process in each container will not be assigned PID 1. HostPID and ShareProcessNamespace cannot both be set. Optional: Default to false.
      */
     @JsonProperty("shareProcessNamespace")
     public void setShareProcessNamespace(Boolean shareProcessNamespace) {
@@ -856,7 +876,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * If specified, the fully qualified Pod hostname will be "&lt;hostname&gt;.&lt;subdomain&gt;.&lt;pod namespace&gt;.svc.&lt;cluster domain&gt;". If not specified, the pod will not have a domainname at all.
+     * subdomain specifies the subdomain of the Pod. If specified, the fully qualified Pod hostname will be "&lt;hostname&gt;.&lt;subdomain&gt;.&lt;pod namespace&gt;.svc.&lt;cluster domain&gt;". If not specified, the pod will not have a domainname at all.
      */
     @JsonProperty("subdomain")
     public String getSubdomain() {
@@ -864,7 +884,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * If specified, the fully qualified Pod hostname will be "&lt;hostname&gt;.&lt;subdomain&gt;.&lt;pod namespace&gt;.svc.&lt;cluster domain&gt;". If not specified, the pod will not have a domainname at all.
+     * subdomain specifies the subdomain of the Pod. If specified, the fully qualified Pod hostname will be "&lt;hostname&gt;.&lt;subdomain&gt;.&lt;pod namespace&gt;.svc.&lt;cluster domain&gt;". If not specified, the pod will not have a domainname at all.
      */
     @JsonProperty("subdomain")
     public void setSubdomain(String subdomain) {
@@ -872,7 +892,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). If this value is nil, the default grace period will be used instead. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. Defaults to 30 seconds.
+     * terminationGracePeriodSeconds is the optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). If this value is nil, the default grace period will be used instead. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. Defaults to 30 seconds.
      */
     @JsonProperty("terminationGracePeriodSeconds")
     public Long getTerminationGracePeriodSeconds() {
@@ -880,7 +900,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * Optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). If this value is nil, the default grace period will be used instead. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. Defaults to 30 seconds.
+     * terminationGracePeriodSeconds is the optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). If this value is nil, the default grace period will be used instead. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. Defaults to 30 seconds.
      */
     @JsonProperty("terminationGracePeriodSeconds")
     public void setTerminationGracePeriodSeconds(Long terminationGracePeriodSeconds) {
@@ -888,7 +908,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * If specified, the pod's tolerations.
+     * tolerations specifies the pod's tolerations.
      */
     @JsonProperty("tolerations")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -897,7 +917,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * If specified, the pod's tolerations.
+     * tolerations specifies the pod's tolerations.
      */
     @JsonProperty("tolerations")
     public void setTolerations(List<Toleration> tolerations) {
@@ -905,7 +925,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * TopologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed.
+     * topologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed.
      */
     @JsonProperty("topologySpreadConstraints")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -914,7 +934,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * TopologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed.
+     * topologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed.
      */
     @JsonProperty("topologySpreadConstraints")
     public void setTopologySpreadConstraints(List<TopologySpreadConstraint> topologySpreadConstraints) {
@@ -922,7 +942,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * List of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes
+     * volumes is the list of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes
      */
     @JsonProperty("volumes")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -931,7 +951,7 @@ public class PodSpec implements Editable<PodSpecBuilder>, KubernetesResource
     }
 
     /**
-     * List of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes
+     * volumes is the list of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes
      */
     @JsonProperty("volumes")
     public void setVolumes(List<Volume> volumes) {

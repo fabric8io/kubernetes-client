@@ -25,7 +25,7 @@ public class DeviceTaintSelectorBuilder extends DeviceTaintSelectorFluent<Device
   }
 
   public DeviceTaintSelector build() {
-    DeviceTaintSelector buildable = new DeviceTaintSelector(fluent.getDevice(), fluent.getDriver(), fluent.getPool());
+    DeviceTaintSelector buildable = new DeviceTaintSelector(fluent.getAll(), fluent.getDevice(), fluent.getDriver(), fluent.getPool());
     buildable.setAdditionalProperties(fluent.getAdditionalProperties());
     return buildable;
   }

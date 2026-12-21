@@ -30,11 +30,11 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
   private ArrayList<ContainerStatusBuilder> containerStatuses = new ArrayList<ContainerStatusBuilder>();
   private ArrayList<ContainerStatusBuilder> ephemeralContainerStatuses = new ArrayList<ContainerStatusBuilder>();
   private PodExtendedResourceClaimStatusBuilder extendedResourceClaimStatus;
+  private ArrayList<ExtraNodeAllocatableResourceBuilder> extraNodeAllocatableResources = new ArrayList<ExtraNodeAllocatableResourceBuilder>();
   private String hostIP;
   private ArrayList<HostIPBuilder> hostIPs = new ArrayList<HostIPBuilder>();
   private ArrayList<ContainerStatusBuilder> initContainerStatuses = new ArrayList<ContainerStatusBuilder>();
   private String message;
-  private ArrayList<NodeAllocatableResourceClaimStatusBuilder> nodeAllocatableResourceClaimStatuses = new ArrayList<NodeAllocatableResourceClaimStatusBuilder>();
   private String nominatedNodeName;
   private Long observedGeneration;
   private String phase;
@@ -46,7 +46,7 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
   private ArrayList<PodResourceClaimStatusBuilder> resourceClaimStatuses = new ArrayList<PodResourceClaimStatusBuilder>();
   private ResourceRequirementsBuilder resources;
   private String startTime;
-  private ArrayList<PodVolumeHealthBuilder> volumeHealth = new ArrayList<PodVolumeHealthBuilder>();
+  private ArrayList<PodVolumeStatusBuilder> volumeStatuses = new ArrayList<PodVolumeStatusBuilder>();
 
   public PodStatusFluent() {
   }
@@ -91,6 +91,18 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return (A) this;
   }
   
+  public A addAllToExtraNodeAllocatableResources(Collection<ExtraNodeAllocatableResource> items) {
+    if (this.extraNodeAllocatableResources == null) {
+      this.extraNodeAllocatableResources = new ArrayList();
+    }
+    for (ExtraNodeAllocatableResource item : items) {
+        ExtraNodeAllocatableResourceBuilder builder = new ExtraNodeAllocatableResourceBuilder(item);
+        _visitables.get("extraNodeAllocatableResources").add(builder);
+        this.extraNodeAllocatableResources.add(builder);
+    }
+    return (A) this;
+  }
+  
   public A addAllToHostIPs(Collection<HostIP> items) {
     if (this.hostIPs == null) {
       this.hostIPs = new ArrayList();
@@ -111,18 +123,6 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
         ContainerStatusBuilder builder = new ContainerStatusBuilder(item);
         _visitables.get("initContainerStatuses").add(builder);
         this.initContainerStatuses.add(builder);
-    }
-    return (A) this;
-  }
-  
-  public A addAllToNodeAllocatableResourceClaimStatuses(Collection<NodeAllocatableResourceClaimStatus> items) {
-    if (this.nodeAllocatableResourceClaimStatuses == null) {
-      this.nodeAllocatableResourceClaimStatuses = new ArrayList();
-    }
-    for (NodeAllocatableResourceClaimStatus item : items) {
-        NodeAllocatableResourceClaimStatusBuilder builder = new NodeAllocatableResourceClaimStatusBuilder(item);
-        _visitables.get("nodeAllocatableResourceClaimStatuses").add(builder);
-        this.nodeAllocatableResourceClaimStatuses.add(builder);
     }
     return (A) this;
   }
@@ -151,14 +151,14 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return (A) this;
   }
   
-  public A addAllToVolumeHealth(Collection<PodVolumeHealth> items) {
-    if (this.volumeHealth == null) {
-      this.volumeHealth = new ArrayList();
+  public A addAllToVolumeStatuses(Collection<PodVolumeStatus> items) {
+    if (this.volumeStatuses == null) {
+      this.volumeStatuses = new ArrayList();
     }
-    for (PodVolumeHealth item : items) {
-        PodVolumeHealthBuilder builder = new PodVolumeHealthBuilder(item);
-        _visitables.get("volumeHealth").add(builder);
-        this.volumeHealth.add(builder);
+    for (PodVolumeStatus item : items) {
+        PodVolumeStatusBuilder builder = new PodVolumeStatusBuilder(item);
+        _visitables.get("volumeStatuses").add(builder);
+        this.volumeStatuses.add(builder);
     }
     return (A) this;
   }
@@ -187,6 +187,14 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return new EphemeralContainerStatusesNested(-1, item);
   }
   
+  public ExtraNodeAllocatableResourcesNested<A> addNewExtraNodeAllocatableResource() {
+    return new ExtraNodeAllocatableResourcesNested(-1, null);
+  }
+  
+  public ExtraNodeAllocatableResourcesNested<A> addNewExtraNodeAllocatableResourceLike(ExtraNodeAllocatableResource item) {
+    return new ExtraNodeAllocatableResourcesNested(-1, item);
+  }
+  
   public HostIPsNested<A> addNewHostIP() {
     return new HostIPsNested(-1, null);
   }
@@ -205,14 +213,6 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
   
   public InitContainerStatusesNested<A> addNewInitContainerStatusLike(ContainerStatus item) {
     return new InitContainerStatusesNested(-1, item);
-  }
-  
-  public NodeAllocatableResourceClaimStatusesNested<A> addNewNodeAllocatableResourceClaimStatus() {
-    return new NodeAllocatableResourceClaimStatusesNested(-1, null);
-  }
-  
-  public NodeAllocatableResourceClaimStatusesNested<A> addNewNodeAllocatableResourceClaimStatusLike(NodeAllocatableResourceClaimStatus item) {
-    return new NodeAllocatableResourceClaimStatusesNested(-1, item);
   }
   
   public PodIPsNested<A> addNewPodIP() {
@@ -239,12 +239,12 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return new ResourceClaimStatusesNested(-1, item);
   }
   
-  public VolumeHealthNested<A> addNewVolumeHealth() {
-    return new VolumeHealthNested(-1, null);
+  public VolumeStatusesNested<A> addNewVolumeStatus() {
+    return new VolumeStatusesNested(-1, null);
   }
   
-  public VolumeHealthNested<A> addNewVolumeHealthLike(PodVolumeHealth item) {
-    return new VolumeHealthNested(-1, item);
+  public VolumeStatusesNested<A> addNewVolumeStatusLike(PodVolumeStatus item) {
+    return new VolumeStatusesNested(-1, item);
   }
   
   public A addToAdditionalProperties(Map<String,Object> map) {
@@ -368,6 +368,33 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return (A) this;
   }
   
+  public A addToExtraNodeAllocatableResources(ExtraNodeAllocatableResource... items) {
+    if (this.extraNodeAllocatableResources == null) {
+      this.extraNodeAllocatableResources = new ArrayList();
+    }
+    for (ExtraNodeAllocatableResource item : items) {
+        ExtraNodeAllocatableResourceBuilder builder = new ExtraNodeAllocatableResourceBuilder(item);
+        _visitables.get("extraNodeAllocatableResources").add(builder);
+        this.extraNodeAllocatableResources.add(builder);
+    }
+    return (A) this;
+  }
+  
+  public A addToExtraNodeAllocatableResources(int index,ExtraNodeAllocatableResource item) {
+    if (this.extraNodeAllocatableResources == null) {
+      this.extraNodeAllocatableResources = new ArrayList();
+    }
+    ExtraNodeAllocatableResourceBuilder builder = new ExtraNodeAllocatableResourceBuilder(item);
+    if (index < 0 || index >= extraNodeAllocatableResources.size()) {
+        _visitables.get("extraNodeAllocatableResources").add(builder);
+        extraNodeAllocatableResources.add(builder);
+    } else {
+        _visitables.get("extraNodeAllocatableResources").add(builder);
+        extraNodeAllocatableResources.add(index, builder);
+    }
+    return (A) this;
+  }
+  
   public A addToHostIPs(HostIP... items) {
     if (this.hostIPs == null) {
       this.hostIPs = new ArrayList();
@@ -418,33 +445,6 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     } else {
         _visitables.get("initContainerStatuses").add(builder);
         initContainerStatuses.add(index, builder);
-    }
-    return (A) this;
-  }
-  
-  public A addToNodeAllocatableResourceClaimStatuses(NodeAllocatableResourceClaimStatus... items) {
-    if (this.nodeAllocatableResourceClaimStatuses == null) {
-      this.nodeAllocatableResourceClaimStatuses = new ArrayList();
-    }
-    for (NodeAllocatableResourceClaimStatus item : items) {
-        NodeAllocatableResourceClaimStatusBuilder builder = new NodeAllocatableResourceClaimStatusBuilder(item);
-        _visitables.get("nodeAllocatableResourceClaimStatuses").add(builder);
-        this.nodeAllocatableResourceClaimStatuses.add(builder);
-    }
-    return (A) this;
-  }
-  
-  public A addToNodeAllocatableResourceClaimStatuses(int index,NodeAllocatableResourceClaimStatus item) {
-    if (this.nodeAllocatableResourceClaimStatuses == null) {
-      this.nodeAllocatableResourceClaimStatuses = new ArrayList();
-    }
-    NodeAllocatableResourceClaimStatusBuilder builder = new NodeAllocatableResourceClaimStatusBuilder(item);
-    if (index < 0 || index >= nodeAllocatableResourceClaimStatuses.size()) {
-        _visitables.get("nodeAllocatableResourceClaimStatuses").add(builder);
-        nodeAllocatableResourceClaimStatuses.add(builder);
-    } else {
-        _visitables.get("nodeAllocatableResourceClaimStatuses").add(builder);
-        nodeAllocatableResourceClaimStatuses.add(index, builder);
     }
     return (A) this;
   }
@@ -503,29 +503,29 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return (A) this;
   }
   
-  public A addToVolumeHealth(PodVolumeHealth... items) {
-    if (this.volumeHealth == null) {
-      this.volumeHealth = new ArrayList();
+  public A addToVolumeStatuses(PodVolumeStatus... items) {
+    if (this.volumeStatuses == null) {
+      this.volumeStatuses = new ArrayList();
     }
-    for (PodVolumeHealth item : items) {
-        PodVolumeHealthBuilder builder = new PodVolumeHealthBuilder(item);
-        _visitables.get("volumeHealth").add(builder);
-        this.volumeHealth.add(builder);
+    for (PodVolumeStatus item : items) {
+        PodVolumeStatusBuilder builder = new PodVolumeStatusBuilder(item);
+        _visitables.get("volumeStatuses").add(builder);
+        this.volumeStatuses.add(builder);
     }
     return (A) this;
   }
   
-  public A addToVolumeHealth(int index,PodVolumeHealth item) {
-    if (this.volumeHealth == null) {
-      this.volumeHealth = new ArrayList();
+  public A addToVolumeStatuses(int index,PodVolumeStatus item) {
+    if (this.volumeStatuses == null) {
+      this.volumeStatuses = new ArrayList();
     }
-    PodVolumeHealthBuilder builder = new PodVolumeHealthBuilder(item);
-    if (index < 0 || index >= volumeHealth.size()) {
-        _visitables.get("volumeHealth").add(builder);
-        volumeHealth.add(builder);
+    PodVolumeStatusBuilder builder = new PodVolumeStatusBuilder(item);
+    if (index < 0 || index >= volumeStatuses.size()) {
+        _visitables.get("volumeStatuses").add(builder);
+        volumeStatuses.add(builder);
     } else {
-        _visitables.get("volumeHealth").add(builder);
-        volumeHealth.add(index, builder);
+        _visitables.get("volumeStatuses").add(builder);
+        volumeStatuses.add(index, builder);
     }
     return (A) this;
   }
@@ -558,6 +558,14 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return this.extendedResourceClaimStatus != null ? this.extendedResourceClaimStatus.build() : null;
   }
   
+  public ExtraNodeAllocatableResource buildExtraNodeAllocatableResource(int index) {
+    return this.extraNodeAllocatableResources.get(index).build();
+  }
+  
+  public List<ExtraNodeAllocatableResource> buildExtraNodeAllocatableResources() {
+    return this.extraNodeAllocatableResources != null ? build(extraNodeAllocatableResources) : null;
+  }
+  
   public PodCondition buildFirstCondition() {
     return this.conditions.get(0).build();
   }
@@ -570,16 +578,16 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return this.ephemeralContainerStatuses.get(0).build();
   }
   
+  public ExtraNodeAllocatableResource buildFirstExtraNodeAllocatableResource() {
+    return this.extraNodeAllocatableResources.get(0).build();
+  }
+  
   public HostIP buildFirstHostIP() {
     return this.hostIPs.get(0).build();
   }
   
   public ContainerStatus buildFirstInitContainerStatus() {
     return this.initContainerStatuses.get(0).build();
-  }
-  
-  public NodeAllocatableResourceClaimStatus buildFirstNodeAllocatableResourceClaimStatus() {
-    return this.nodeAllocatableResourceClaimStatuses.get(0).build();
   }
   
   public PodIP buildFirstPodIP() {
@@ -590,8 +598,8 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return this.resourceClaimStatuses.get(0).build();
   }
   
-  public PodVolumeHealth buildFirstVolumeHealth() {
-    return this.volumeHealth.get(0).build();
+  public PodVolumeStatus buildFirstVolumeStatus() {
+    return this.volumeStatuses.get(0).build();
   }
   
   public HostIP buildHostIP(int index) {
@@ -622,16 +630,16 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return this.ephemeralContainerStatuses.get(ephemeralContainerStatuses.size() - 1).build();
   }
   
+  public ExtraNodeAllocatableResource buildLastExtraNodeAllocatableResource() {
+    return this.extraNodeAllocatableResources.get(extraNodeAllocatableResources.size() - 1).build();
+  }
+  
   public HostIP buildLastHostIP() {
     return this.hostIPs.get(hostIPs.size() - 1).build();
   }
   
   public ContainerStatus buildLastInitContainerStatus() {
     return this.initContainerStatuses.get(initContainerStatuses.size() - 1).build();
-  }
-  
-  public NodeAllocatableResourceClaimStatus buildLastNodeAllocatableResourceClaimStatus() {
-    return this.nodeAllocatableResourceClaimStatuses.get(nodeAllocatableResourceClaimStatuses.size() - 1).build();
   }
   
   public PodIP buildLastPodIP() {
@@ -642,8 +650,8 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return this.resourceClaimStatuses.get(resourceClaimStatuses.size() - 1).build();
   }
   
-  public PodVolumeHealth buildLastVolumeHealth() {
-    return this.volumeHealth.get(volumeHealth.size() - 1).build();
+  public PodVolumeStatus buildLastVolumeStatus() {
+    return this.volumeStatuses.get(volumeStatuses.size() - 1).build();
   }
   
   public PodCondition buildMatchingCondition(Predicate<PodConditionBuilder> predicate) {
@@ -673,6 +681,15 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
       return null;
   }
   
+  public ExtraNodeAllocatableResource buildMatchingExtraNodeAllocatableResource(Predicate<ExtraNodeAllocatableResourceBuilder> predicate) {
+      for (ExtraNodeAllocatableResourceBuilder item : extraNodeAllocatableResources) {
+        if (predicate.test(item)) {
+          return item.build();
+        }
+      }
+      return null;
+  }
+  
   public HostIP buildMatchingHostIP(Predicate<HostIPBuilder> predicate) {
       for (HostIPBuilder item : hostIPs) {
         if (predicate.test(item)) {
@@ -684,15 +701,6 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
   
   public ContainerStatus buildMatchingInitContainerStatus(Predicate<ContainerStatusBuilder> predicate) {
       for (ContainerStatusBuilder item : initContainerStatuses) {
-        if (predicate.test(item)) {
-          return item.build();
-        }
-      }
-      return null;
-  }
-  
-  public NodeAllocatableResourceClaimStatus buildMatchingNodeAllocatableResourceClaimStatus(Predicate<NodeAllocatableResourceClaimStatusBuilder> predicate) {
-      for (NodeAllocatableResourceClaimStatusBuilder item : nodeAllocatableResourceClaimStatuses) {
         if (predicate.test(item)) {
           return item.build();
         }
@@ -718,21 +726,13 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
       return null;
   }
   
-  public PodVolumeHealth buildMatchingVolumeHealth(Predicate<PodVolumeHealthBuilder> predicate) {
-      for (PodVolumeHealthBuilder item : volumeHealth) {
+  public PodVolumeStatus buildMatchingVolumeStatus(Predicate<PodVolumeStatusBuilder> predicate) {
+      for (PodVolumeStatusBuilder item : volumeStatuses) {
         if (predicate.test(item)) {
           return item.build();
         }
       }
       return null;
-  }
-  
-  public NodeAllocatableResourceClaimStatus buildNodeAllocatableResourceClaimStatus(int index) {
-    return this.nodeAllocatableResourceClaimStatuses.get(index).build();
-  }
-  
-  public List<NodeAllocatableResourceClaimStatus> buildNodeAllocatableResourceClaimStatuses() {
-    return this.nodeAllocatableResourceClaimStatuses != null ? build(nodeAllocatableResourceClaimStatuses) : null;
   }
   
   public PodIP buildPodIP(int index) {
@@ -755,12 +755,12 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return this.resources != null ? this.resources.build() : null;
   }
   
-  public List<PodVolumeHealth> buildVolumeHealth() {
-    return this.volumeHealth != null ? build(volumeHealth) : null;
+  public PodVolumeStatus buildVolumeStatus(int index) {
+    return this.volumeStatuses.get(index).build();
   }
   
-  public PodVolumeHealth buildVolumeHealth(int index) {
-    return this.volumeHealth.get(index).build();
+  public List<PodVolumeStatus> buildVolumeStatuses() {
+    return this.volumeStatuses != null ? build(volumeStatuses) : null;
   }
   
   protected void copyInstance(PodStatus instance) {
@@ -771,11 +771,11 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
         this.withContainerStatuses(instance.getContainerStatuses());
         this.withEphemeralContainerStatuses(instance.getEphemeralContainerStatuses());
         this.withExtendedResourceClaimStatus(instance.getExtendedResourceClaimStatus());
+        this.withExtraNodeAllocatableResources(instance.getExtraNodeAllocatableResources());
         this.withHostIP(instance.getHostIP());
         this.withHostIPs(instance.getHostIPs());
         this.withInitContainerStatuses(instance.getInitContainerStatuses());
         this.withMessage(instance.getMessage());
-        this.withNodeAllocatableResourceClaimStatuses(instance.getNodeAllocatableResourceClaimStatuses());
         this.withNominatedNodeName(instance.getNominatedNodeName());
         this.withObservedGeneration(instance.getObservedGeneration());
         this.withPhase(instance.getPhase());
@@ -787,7 +787,7 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
         this.withResourceClaimStatuses(instance.getResourceClaimStatuses());
         this.withResources(instance.getResources());
         this.withStartTime(instance.getStartTime());
-        this.withVolumeHealth(instance.getVolumeHealth());
+        this.withVolumeStatuses(instance.getVolumeStatuses());
         this.withAdditionalProperties(instance.getAdditionalProperties());
     }
   }
@@ -817,6 +817,13 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return this.withNewExtendedResourceClaimStatusLike(Optional.ofNullable(this.buildExtendedResourceClaimStatus()).orElse(null));
   }
   
+  public ExtraNodeAllocatableResourcesNested<A> editExtraNodeAllocatableResource(int index) {
+    if (extraNodeAllocatableResources.size() <= index) {
+      throw new RuntimeException(String.format("Can't edit %s. Index exceeds size.", "extraNodeAllocatableResources"));
+    }
+    return this.setNewExtraNodeAllocatableResourceLike(index, this.buildExtraNodeAllocatableResource(index));
+  }
+  
   public ConditionsNested<A> editFirstCondition() {
     if (conditions.size() == 0) {
       throw new RuntimeException(String.format("Can't edit first %s. The list is empty.", "conditions"));
@@ -838,6 +845,13 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return this.setNewEphemeralContainerStatusLike(0, this.buildEphemeralContainerStatus(0));
   }
   
+  public ExtraNodeAllocatableResourcesNested<A> editFirstExtraNodeAllocatableResource() {
+    if (extraNodeAllocatableResources.size() == 0) {
+      throw new RuntimeException(String.format("Can't edit first %s. The list is empty.", "extraNodeAllocatableResources"));
+    }
+    return this.setNewExtraNodeAllocatableResourceLike(0, this.buildExtraNodeAllocatableResource(0));
+  }
+  
   public HostIPsNested<A> editFirstHostIP() {
     if (hostIPs.size() == 0) {
       throw new RuntimeException(String.format("Can't edit first %s. The list is empty.", "hostIPs"));
@@ -850,13 +864,6 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
       throw new RuntimeException(String.format("Can't edit first %s. The list is empty.", "initContainerStatuses"));
     }
     return this.setNewInitContainerStatusLike(0, this.buildInitContainerStatus(0));
-  }
-  
-  public NodeAllocatableResourceClaimStatusesNested<A> editFirstNodeAllocatableResourceClaimStatus() {
-    if (nodeAllocatableResourceClaimStatuses.size() == 0) {
-      throw new RuntimeException(String.format("Can't edit first %s. The list is empty.", "nodeAllocatableResourceClaimStatuses"));
-    }
-    return this.setNewNodeAllocatableResourceClaimStatusLike(0, this.buildNodeAllocatableResourceClaimStatus(0));
   }
   
   public PodIPsNested<A> editFirstPodIP() {
@@ -873,11 +880,11 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return this.setNewResourceClaimStatusLike(0, this.buildResourceClaimStatus(0));
   }
   
-  public VolumeHealthNested<A> editFirstVolumeHealth() {
-    if (volumeHealth.size() == 0) {
-      throw new RuntimeException(String.format("Can't edit first %s. The list is empty.", "volumeHealth"));
+  public VolumeStatusesNested<A> editFirstVolumeStatus() {
+    if (volumeStatuses.size() == 0) {
+      throw new RuntimeException(String.format("Can't edit first %s. The list is empty.", "volumeStatuses"));
     }
-    return this.setNewVolumeHealthLike(0, this.buildVolumeHealth(0));
+    return this.setNewVolumeStatusLike(0, this.buildVolumeStatus(0));
   }
   
   public HostIPsNested<A> editHostIP(int index) {
@@ -918,6 +925,14 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return this.setNewEphemeralContainerStatusLike(index, this.buildEphemeralContainerStatus(index));
   }
   
+  public ExtraNodeAllocatableResourcesNested<A> editLastExtraNodeAllocatableResource() {
+    int index = extraNodeAllocatableResources.size() - 1;
+    if (index < 0) {
+      throw new RuntimeException(String.format("Can't edit last %s. The list is empty.", "extraNodeAllocatableResources"));
+    }
+    return this.setNewExtraNodeAllocatableResourceLike(index, this.buildExtraNodeAllocatableResource(index));
+  }
+  
   public HostIPsNested<A> editLastHostIP() {
     int index = hostIPs.size() - 1;
     if (index < 0) {
@@ -932,14 +947,6 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
       throw new RuntimeException(String.format("Can't edit last %s. The list is empty.", "initContainerStatuses"));
     }
     return this.setNewInitContainerStatusLike(index, this.buildInitContainerStatus(index));
-  }
-  
-  public NodeAllocatableResourceClaimStatusesNested<A> editLastNodeAllocatableResourceClaimStatus() {
-    int index = nodeAllocatableResourceClaimStatuses.size() - 1;
-    if (index < 0) {
-      throw new RuntimeException(String.format("Can't edit last %s. The list is empty.", "nodeAllocatableResourceClaimStatuses"));
-    }
-    return this.setNewNodeAllocatableResourceClaimStatusLike(index, this.buildNodeAllocatableResourceClaimStatus(index));
   }
   
   public PodIPsNested<A> editLastPodIP() {
@@ -958,12 +965,12 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return this.setNewResourceClaimStatusLike(index, this.buildResourceClaimStatus(index));
   }
   
-  public VolumeHealthNested<A> editLastVolumeHealth() {
-    int index = volumeHealth.size() - 1;
+  public VolumeStatusesNested<A> editLastVolumeStatus() {
+    int index = volumeStatuses.size() - 1;
     if (index < 0) {
-      throw new RuntimeException(String.format("Can't edit last %s. The list is empty.", "volumeHealth"));
+      throw new RuntimeException(String.format("Can't edit last %s. The list is empty.", "volumeStatuses"));
     }
-    return this.setNewVolumeHealthLike(index, this.buildVolumeHealth(index));
+    return this.setNewVolumeStatusLike(index, this.buildVolumeStatus(index));
   }
   
   public ConditionsNested<A> editMatchingCondition(Predicate<PodConditionBuilder> predicate) {
@@ -1008,6 +1015,20 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return this.setNewEphemeralContainerStatusLike(index, this.buildEphemeralContainerStatus(index));
   }
   
+  public ExtraNodeAllocatableResourcesNested<A> editMatchingExtraNodeAllocatableResource(Predicate<ExtraNodeAllocatableResourceBuilder> predicate) {
+    int index = -1;
+    for (int i = 0;i < extraNodeAllocatableResources.size();i++) {
+      if (predicate.test(extraNodeAllocatableResources.get(i))) {
+          index = i;
+          break;
+      }
+    }
+    if (index < 0) {
+      throw new RuntimeException(String.format("Can't edit matching %s. No match found.", "extraNodeAllocatableResources"));
+    }
+    return this.setNewExtraNodeAllocatableResourceLike(index, this.buildExtraNodeAllocatableResource(index));
+  }
+  
   public HostIPsNested<A> editMatchingHostIP(Predicate<HostIPBuilder> predicate) {
     int index = -1;
     for (int i = 0;i < hostIPs.size();i++) {
@@ -1034,20 +1055,6 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
       throw new RuntimeException(String.format("Can't edit matching %s. No match found.", "initContainerStatuses"));
     }
     return this.setNewInitContainerStatusLike(index, this.buildInitContainerStatus(index));
-  }
-  
-  public NodeAllocatableResourceClaimStatusesNested<A> editMatchingNodeAllocatableResourceClaimStatus(Predicate<NodeAllocatableResourceClaimStatusBuilder> predicate) {
-    int index = -1;
-    for (int i = 0;i < nodeAllocatableResourceClaimStatuses.size();i++) {
-      if (predicate.test(nodeAllocatableResourceClaimStatuses.get(i))) {
-          index = i;
-          break;
-      }
-    }
-    if (index < 0) {
-      throw new RuntimeException(String.format("Can't edit matching %s. No match found.", "nodeAllocatableResourceClaimStatuses"));
-    }
-    return this.setNewNodeAllocatableResourceClaimStatusLike(index, this.buildNodeAllocatableResourceClaimStatus(index));
   }
   
   public PodIPsNested<A> editMatchingPodIP(Predicate<PodIPBuilder> predicate) {
@@ -1078,25 +1085,18 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return this.setNewResourceClaimStatusLike(index, this.buildResourceClaimStatus(index));
   }
   
-  public VolumeHealthNested<A> editMatchingVolumeHealth(Predicate<PodVolumeHealthBuilder> predicate) {
+  public VolumeStatusesNested<A> editMatchingVolumeStatus(Predicate<PodVolumeStatusBuilder> predicate) {
     int index = -1;
-    for (int i = 0;i < volumeHealth.size();i++) {
-      if (predicate.test(volumeHealth.get(i))) {
+    for (int i = 0;i < volumeStatuses.size();i++) {
+      if (predicate.test(volumeStatuses.get(i))) {
           index = i;
           break;
       }
     }
     if (index < 0) {
-      throw new RuntimeException(String.format("Can't edit matching %s. No match found.", "volumeHealth"));
+      throw new RuntimeException(String.format("Can't edit matching %s. No match found.", "volumeStatuses"));
     }
-    return this.setNewVolumeHealthLike(index, this.buildVolumeHealth(index));
-  }
-  
-  public NodeAllocatableResourceClaimStatusesNested<A> editNodeAllocatableResourceClaimStatus(int index) {
-    if (nodeAllocatableResourceClaimStatuses.size() <= index) {
-      throw new RuntimeException(String.format("Can't edit %s. Index exceeds size.", "nodeAllocatableResourceClaimStatuses"));
-    }
-    return this.setNewNodeAllocatableResourceClaimStatusLike(index, this.buildNodeAllocatableResourceClaimStatus(index));
+    return this.setNewVolumeStatusLike(index, this.buildVolumeStatus(index));
   }
   
   public ExtendedResourceClaimStatusNested<A> editOrNewExtendedResourceClaimStatus() {
@@ -1133,11 +1133,11 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return this.withNewResourcesLike(Optional.ofNullable(this.buildResources()).orElse(null));
   }
   
-  public VolumeHealthNested<A> editVolumeHealth(int index) {
-    if (volumeHealth.size() <= index) {
-      throw new RuntimeException(String.format("Can't edit %s. Index exceeds size.", "volumeHealth"));
+  public VolumeStatusesNested<A> editVolumeStatus(int index) {
+    if (volumeStatuses.size() <= index) {
+      throw new RuntimeException(String.format("Can't edit %s. Index exceeds size.", "volumeStatuses"));
     }
-    return this.setNewVolumeHealthLike(index, this.buildVolumeHealth(index));
+    return this.setNewVolumeStatusLike(index, this.buildVolumeStatus(index));
   }
   
   public boolean equals(Object o) {
@@ -1166,6 +1166,9 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     if (!(Objects.equals(extendedResourceClaimStatus, that.extendedResourceClaimStatus))) {
       return false;
     }
+    if (!(Objects.equals(extraNodeAllocatableResources, that.extraNodeAllocatableResources))) {
+      return false;
+    }
     if (!(Objects.equals(hostIP, that.hostIP))) {
       return false;
     }
@@ -1176,9 +1179,6 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
       return false;
     }
     if (!(Objects.equals(message, that.message))) {
-      return false;
-    }
-    if (!(Objects.equals(nodeAllocatableResourceClaimStatuses, that.nodeAllocatableResourceClaimStatuses))) {
       return false;
     }
     if (!(Objects.equals(nominatedNodeName, that.nominatedNodeName))) {
@@ -1214,7 +1214,7 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     if (!(Objects.equals(startTime, that.startTime))) {
       return false;
     }
-    if (!(Objects.equals(volumeHealth, that.volumeHealth))) {
+    if (!(Objects.equals(volumeStatuses, that.volumeStatuses))) {
       return false;
     }
     if (!(Objects.equals(additionalProperties, that.additionalProperties))) {
@@ -1295,6 +1295,10 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return this.extendedResourceClaimStatus != null;
   }
   
+  public boolean hasExtraNodeAllocatableResources() {
+    return this.extraNodeAllocatableResources != null && !(this.extraNodeAllocatableResources.isEmpty());
+  }
+  
   public boolean hasHostIP() {
     return this.hostIP != null;
   }
@@ -1334,6 +1338,15 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
       return false;
   }
   
+  public boolean hasMatchingExtraNodeAllocatableResource(Predicate<ExtraNodeAllocatableResourceBuilder> predicate) {
+      for (ExtraNodeAllocatableResourceBuilder item : extraNodeAllocatableResources) {
+        if (predicate.test(item)) {
+          return true;
+        }
+      }
+      return false;
+  }
+  
   public boolean hasMatchingHostIP(Predicate<HostIPBuilder> predicate) {
       for (HostIPBuilder item : hostIPs) {
         if (predicate.test(item)) {
@@ -1345,15 +1358,6 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
   
   public boolean hasMatchingInitContainerStatus(Predicate<ContainerStatusBuilder> predicate) {
       for (ContainerStatusBuilder item : initContainerStatuses) {
-        if (predicate.test(item)) {
-          return true;
-        }
-      }
-      return false;
-  }
-  
-  public boolean hasMatchingNodeAllocatableResourceClaimStatus(Predicate<NodeAllocatableResourceClaimStatusBuilder> predicate) {
-      for (NodeAllocatableResourceClaimStatusBuilder item : nodeAllocatableResourceClaimStatuses) {
         if (predicate.test(item)) {
           return true;
         }
@@ -1379,8 +1383,8 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
       return false;
   }
   
-  public boolean hasMatchingVolumeHealth(Predicate<PodVolumeHealthBuilder> predicate) {
-      for (PodVolumeHealthBuilder item : volumeHealth) {
+  public boolean hasMatchingVolumeStatus(Predicate<PodVolumeStatusBuilder> predicate) {
+      for (PodVolumeStatusBuilder item : volumeStatuses) {
         if (predicate.test(item)) {
           return true;
         }
@@ -1390,10 +1394,6 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
   
   public boolean hasMessage() {
     return this.message != null;
-  }
-  
-  public boolean hasNodeAllocatableResourceClaimStatuses() {
-    return this.nodeAllocatableResourceClaimStatuses != null && !(this.nodeAllocatableResourceClaimStatuses.isEmpty());
   }
   
   public boolean hasNominatedNodeName() {
@@ -1440,12 +1440,12 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return this.startTime != null;
   }
   
-  public boolean hasVolumeHealth() {
-    return this.volumeHealth != null && !(this.volumeHealth.isEmpty());
+  public boolean hasVolumeStatuses() {
+    return this.volumeStatuses != null && !(this.volumeStatuses.isEmpty());
   }
   
   public int hashCode() {
-    return Objects.hash(allocatedResources, conditions, containerStatuses, ephemeralContainerStatuses, extendedResourceClaimStatus, hostIP, hostIPs, initContainerStatuses, message, nodeAllocatableResourceClaimStatuses, nominatedNodeName, observedGeneration, phase, podIP, podIPs, qosClass, reason, resize, resourceClaimStatuses, resources, startTime, volumeHealth, additionalProperties);
+    return Objects.hash(allocatedResources, conditions, containerStatuses, ephemeralContainerStatuses, extendedResourceClaimStatus, extraNodeAllocatableResources, hostIP, hostIPs, initContainerStatuses, message, nominatedNodeName, observedGeneration, phase, podIP, podIPs, qosClass, reason, resize, resourceClaimStatuses, resources, startTime, volumeStatuses, additionalProperties);
   }
   
   public A removeAllFromConditions(Collection<PodCondition> items) {
@@ -1484,6 +1484,18 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return (A) this;
   }
   
+  public A removeAllFromExtraNodeAllocatableResources(Collection<ExtraNodeAllocatableResource> items) {
+    if (this.extraNodeAllocatableResources == null) {
+      return (A) this;
+    }
+    for (ExtraNodeAllocatableResource item : items) {
+        ExtraNodeAllocatableResourceBuilder builder = new ExtraNodeAllocatableResourceBuilder(item);
+        _visitables.get("extraNodeAllocatableResources").remove(builder);
+        this.extraNodeAllocatableResources.remove(builder);
+    }
+    return (A) this;
+  }
+  
   public A removeAllFromHostIPs(Collection<HostIP> items) {
     if (this.hostIPs == null) {
       return (A) this;
@@ -1504,18 +1516,6 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
         ContainerStatusBuilder builder = new ContainerStatusBuilder(item);
         _visitables.get("initContainerStatuses").remove(builder);
         this.initContainerStatuses.remove(builder);
-    }
-    return (A) this;
-  }
-  
-  public A removeAllFromNodeAllocatableResourceClaimStatuses(Collection<NodeAllocatableResourceClaimStatus> items) {
-    if (this.nodeAllocatableResourceClaimStatuses == null) {
-      return (A) this;
-    }
-    for (NodeAllocatableResourceClaimStatus item : items) {
-        NodeAllocatableResourceClaimStatusBuilder builder = new NodeAllocatableResourceClaimStatusBuilder(item);
-        _visitables.get("nodeAllocatableResourceClaimStatuses").remove(builder);
-        this.nodeAllocatableResourceClaimStatuses.remove(builder);
     }
     return (A) this;
   }
@@ -1544,14 +1544,14 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return (A) this;
   }
   
-  public A removeAllFromVolumeHealth(Collection<PodVolumeHealth> items) {
-    if (this.volumeHealth == null) {
+  public A removeAllFromVolumeStatuses(Collection<PodVolumeStatus> items) {
+    if (this.volumeStatuses == null) {
       return (A) this;
     }
-    for (PodVolumeHealth item : items) {
-        PodVolumeHealthBuilder builder = new PodVolumeHealthBuilder(item);
-        _visitables.get("volumeHealth").remove(builder);
-        this.volumeHealth.remove(builder);
+    for (PodVolumeStatus item : items) {
+        PodVolumeStatusBuilder builder = new PodVolumeStatusBuilder(item);
+        _visitables.get("volumeStatuses").remove(builder);
+        this.volumeStatuses.remove(builder);
     }
     return (A) this;
   }
@@ -1640,6 +1640,18 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return (A) this;
   }
   
+  public A removeFromExtraNodeAllocatableResources(ExtraNodeAllocatableResource... items) {
+    if (this.extraNodeAllocatableResources == null) {
+      return (A) this;
+    }
+    for (ExtraNodeAllocatableResource item : items) {
+        ExtraNodeAllocatableResourceBuilder builder = new ExtraNodeAllocatableResourceBuilder(item);
+        _visitables.get("extraNodeAllocatableResources").remove(builder);
+        this.extraNodeAllocatableResources.remove(builder);
+    }
+    return (A) this;
+  }
+  
   public A removeFromHostIPs(HostIP... items) {
     if (this.hostIPs == null) {
       return (A) this;
@@ -1660,18 +1672,6 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
         ContainerStatusBuilder builder = new ContainerStatusBuilder(item);
         _visitables.get("initContainerStatuses").remove(builder);
         this.initContainerStatuses.remove(builder);
-    }
-    return (A) this;
-  }
-  
-  public A removeFromNodeAllocatableResourceClaimStatuses(NodeAllocatableResourceClaimStatus... items) {
-    if (this.nodeAllocatableResourceClaimStatuses == null) {
-      return (A) this;
-    }
-    for (NodeAllocatableResourceClaimStatus item : items) {
-        NodeAllocatableResourceClaimStatusBuilder builder = new NodeAllocatableResourceClaimStatusBuilder(item);
-        _visitables.get("nodeAllocatableResourceClaimStatuses").remove(builder);
-        this.nodeAllocatableResourceClaimStatuses.remove(builder);
     }
     return (A) this;
   }
@@ -1700,14 +1700,14 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return (A) this;
   }
   
-  public A removeFromVolumeHealth(PodVolumeHealth... items) {
-    if (this.volumeHealth == null) {
+  public A removeFromVolumeStatuses(PodVolumeStatus... items) {
+    if (this.volumeStatuses == null) {
       return (A) this;
     }
-    for (PodVolumeHealth item : items) {
-        PodVolumeHealthBuilder builder = new PodVolumeHealthBuilder(item);
-        _visitables.get("volumeHealth").remove(builder);
-        this.volumeHealth.remove(builder);
+    for (PodVolumeStatus item : items) {
+        PodVolumeStatusBuilder builder = new PodVolumeStatusBuilder(item);
+        _visitables.get("volumeStatuses").remove(builder);
+        this.volumeStatuses.remove(builder);
     }
     return (A) this;
   }
@@ -1760,6 +1760,22 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return (A) this;
   }
   
+  public A removeMatchingFromExtraNodeAllocatableResources(Predicate<ExtraNodeAllocatableResourceBuilder> predicate) {
+    if (extraNodeAllocatableResources == null) {
+      return (A) this;
+    }
+    Iterator<ExtraNodeAllocatableResourceBuilder> each = extraNodeAllocatableResources.iterator();
+    List visitables = _visitables.get("extraNodeAllocatableResources");
+    while (each.hasNext()) {
+        ExtraNodeAllocatableResourceBuilder builder = each.next();
+        if (predicate.test(builder)) {
+            visitables.remove(builder);
+            each.remove();
+        }
+    }
+    return (A) this;
+  }
+  
   public A removeMatchingFromHostIPs(Predicate<HostIPBuilder> predicate) {
     if (hostIPs == null) {
       return (A) this;
@@ -1784,22 +1800,6 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     List visitables = _visitables.get("initContainerStatuses");
     while (each.hasNext()) {
         ContainerStatusBuilder builder = each.next();
-        if (predicate.test(builder)) {
-            visitables.remove(builder);
-            each.remove();
-        }
-    }
-    return (A) this;
-  }
-  
-  public A removeMatchingFromNodeAllocatableResourceClaimStatuses(Predicate<NodeAllocatableResourceClaimStatusBuilder> predicate) {
-    if (nodeAllocatableResourceClaimStatuses == null) {
-      return (A) this;
-    }
-    Iterator<NodeAllocatableResourceClaimStatusBuilder> each = nodeAllocatableResourceClaimStatuses.iterator();
-    List visitables = _visitables.get("nodeAllocatableResourceClaimStatuses");
-    while (each.hasNext()) {
-        NodeAllocatableResourceClaimStatusBuilder builder = each.next();
         if (predicate.test(builder)) {
             visitables.remove(builder);
             each.remove();
@@ -1840,14 +1840,14 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return (A) this;
   }
   
-  public A removeMatchingFromVolumeHealth(Predicate<PodVolumeHealthBuilder> predicate) {
-    if (volumeHealth == null) {
+  public A removeMatchingFromVolumeStatuses(Predicate<PodVolumeStatusBuilder> predicate) {
+    if (volumeStatuses == null) {
       return (A) this;
     }
-    Iterator<PodVolumeHealthBuilder> each = volumeHealth.iterator();
-    List visitables = _visitables.get("volumeHealth");
+    Iterator<PodVolumeStatusBuilder> each = volumeStatuses.iterator();
+    List visitables = _visitables.get("volumeStatuses");
     while (each.hasNext()) {
-        PodVolumeHealthBuilder builder = each.next();
+        PodVolumeStatusBuilder builder = each.next();
         if (predicate.test(builder)) {
             visitables.remove(builder);
             each.remove();
@@ -1868,16 +1868,16 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return new EphemeralContainerStatusesNested(index, item);
   }
   
+  public ExtraNodeAllocatableResourcesNested<A> setNewExtraNodeAllocatableResourceLike(int index,ExtraNodeAllocatableResource item) {
+    return new ExtraNodeAllocatableResourcesNested(index, item);
+  }
+  
   public HostIPsNested<A> setNewHostIPLike(int index,HostIP item) {
     return new HostIPsNested(index, item);
   }
   
   public InitContainerStatusesNested<A> setNewInitContainerStatusLike(int index,ContainerStatus item) {
     return new InitContainerStatusesNested(index, item);
-  }
-  
-  public NodeAllocatableResourceClaimStatusesNested<A> setNewNodeAllocatableResourceClaimStatusLike(int index,NodeAllocatableResourceClaimStatus item) {
-    return new NodeAllocatableResourceClaimStatusesNested(index, item);
   }
   
   public PodIPsNested<A> setNewPodIPLike(int index,PodIP item) {
@@ -1888,8 +1888,8 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return new ResourceClaimStatusesNested(index, item);
   }
   
-  public VolumeHealthNested<A> setNewVolumeHealthLike(int index,PodVolumeHealth item) {
-    return new VolumeHealthNested(index, item);
+  public VolumeStatusesNested<A> setNewVolumeStatusLike(int index,PodVolumeStatus item) {
+    return new VolumeStatusesNested(index, item);
   }
   
   public A setToConditions(int index,PodCondition item) {
@@ -1937,6 +1937,21 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return (A) this;
   }
   
+  public A setToExtraNodeAllocatableResources(int index,ExtraNodeAllocatableResource item) {
+    if (this.extraNodeAllocatableResources == null) {
+      this.extraNodeAllocatableResources = new ArrayList();
+    }
+    ExtraNodeAllocatableResourceBuilder builder = new ExtraNodeAllocatableResourceBuilder(item);
+    if (index < 0 || index >= extraNodeAllocatableResources.size()) {
+        _visitables.get("extraNodeAllocatableResources").add(builder);
+        extraNodeAllocatableResources.add(builder);
+    } else {
+        _visitables.get("extraNodeAllocatableResources").add(builder);
+        extraNodeAllocatableResources.set(index, builder);
+    }
+    return (A) this;
+  }
+  
   public A setToHostIPs(int index,HostIP item) {
     if (this.hostIPs == null) {
       this.hostIPs = new ArrayList();
@@ -1963,21 +1978,6 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     } else {
         _visitables.get("initContainerStatuses").add(builder);
         initContainerStatuses.set(index, builder);
-    }
-    return (A) this;
-  }
-  
-  public A setToNodeAllocatableResourceClaimStatuses(int index,NodeAllocatableResourceClaimStatus item) {
-    if (this.nodeAllocatableResourceClaimStatuses == null) {
-      this.nodeAllocatableResourceClaimStatuses = new ArrayList();
-    }
-    NodeAllocatableResourceClaimStatusBuilder builder = new NodeAllocatableResourceClaimStatusBuilder(item);
-    if (index < 0 || index >= nodeAllocatableResourceClaimStatuses.size()) {
-        _visitables.get("nodeAllocatableResourceClaimStatuses").add(builder);
-        nodeAllocatableResourceClaimStatuses.add(builder);
-    } else {
-        _visitables.get("nodeAllocatableResourceClaimStatuses").add(builder);
-        nodeAllocatableResourceClaimStatuses.set(index, builder);
     }
     return (A) this;
   }
@@ -2012,17 +2012,17 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return (A) this;
   }
   
-  public A setToVolumeHealth(int index,PodVolumeHealth item) {
-    if (this.volumeHealth == null) {
-      this.volumeHealth = new ArrayList();
+  public A setToVolumeStatuses(int index,PodVolumeStatus item) {
+    if (this.volumeStatuses == null) {
+      this.volumeStatuses = new ArrayList();
     }
-    PodVolumeHealthBuilder builder = new PodVolumeHealthBuilder(item);
-    if (index < 0 || index >= volumeHealth.size()) {
-        _visitables.get("volumeHealth").add(builder);
-        volumeHealth.add(builder);
+    PodVolumeStatusBuilder builder = new PodVolumeStatusBuilder(item);
+    if (index < 0 || index >= volumeStatuses.size()) {
+        _visitables.get("volumeStatuses").add(builder);
+        volumeStatuses.add(builder);
     } else {
-        _visitables.get("volumeHealth").add(builder);
-        volumeHealth.set(index, builder);
+        _visitables.get("volumeStatuses").add(builder);
+        volumeStatuses.set(index, builder);
     }
     return (A) this;
   }
@@ -2055,6 +2055,11 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
         sb.append(extendedResourceClaimStatus);
         sb.append(",");
     }
+    if (!(extraNodeAllocatableResources == null) && !(extraNodeAllocatableResources.isEmpty())) {
+        sb.append("extraNodeAllocatableResources:");
+        sb.append(extraNodeAllocatableResources);
+        sb.append(",");
+    }
     if (!(hostIP == null)) {
         sb.append("hostIP:");
         sb.append(hostIP);
@@ -2073,11 +2078,6 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     if (!(message == null)) {
         sb.append("message:");
         sb.append(message);
-        sb.append(",");
-    }
-    if (!(nodeAllocatableResourceClaimStatuses == null) && !(nodeAllocatableResourceClaimStatuses.isEmpty())) {
-        sb.append("nodeAllocatableResourceClaimStatuses:");
-        sb.append(nodeAllocatableResourceClaimStatuses);
         sb.append(",");
     }
     if (!(nominatedNodeName == null)) {
@@ -2135,9 +2135,9 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
         sb.append(startTime);
         sb.append(",");
     }
-    if (!(volumeHealth == null) && !(volumeHealth.isEmpty())) {
-        sb.append("volumeHealth:");
-        sb.append(volumeHealth);
+    if (!(volumeStatuses == null) && !(volumeStatuses.isEmpty())) {
+        sb.append("volumeStatuses:");
+        sb.append(volumeStatuses);
         sb.append(",");
     }
     if (!(additionalProperties == null) && !(additionalProperties.isEmpty())) {
@@ -2262,6 +2262,34 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return (A) this;
   }
   
+  public A withExtraNodeAllocatableResources(List<ExtraNodeAllocatableResource> extraNodeAllocatableResources) {
+    if (this.extraNodeAllocatableResources != null) {
+      this._visitables.get("extraNodeAllocatableResources").clear();
+    }
+    if (extraNodeAllocatableResources != null) {
+        this.extraNodeAllocatableResources = new ArrayList();
+        for (ExtraNodeAllocatableResource item : extraNodeAllocatableResources) {
+          this.addToExtraNodeAllocatableResources(item);
+        }
+    } else {
+      this.extraNodeAllocatableResources = null;
+    }
+    return (A) this;
+  }
+  
+  public A withExtraNodeAllocatableResources(ExtraNodeAllocatableResource... extraNodeAllocatableResources) {
+    if (this.extraNodeAllocatableResources != null) {
+        this.extraNodeAllocatableResources.clear();
+        _visitables.remove("extraNodeAllocatableResources");
+    }
+    if (extraNodeAllocatableResources != null) {
+      for (ExtraNodeAllocatableResource item : extraNodeAllocatableResources) {
+        this.addToExtraNodeAllocatableResources(item);
+      }
+    }
+    return (A) this;
+  }
+  
   public A withHostIP(String hostIP) {
     this.hostIP = hostIP;
     return (A) this;
@@ -2342,34 +2370,6 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
   
   public ResourcesNested<A> withNewResourcesLike(ResourceRequirements item) {
     return new ResourcesNested(item);
-  }
-  
-  public A withNodeAllocatableResourceClaimStatuses(List<NodeAllocatableResourceClaimStatus> nodeAllocatableResourceClaimStatuses) {
-    if (this.nodeAllocatableResourceClaimStatuses != null) {
-      this._visitables.get("nodeAllocatableResourceClaimStatuses").clear();
-    }
-    if (nodeAllocatableResourceClaimStatuses != null) {
-        this.nodeAllocatableResourceClaimStatuses = new ArrayList();
-        for (NodeAllocatableResourceClaimStatus item : nodeAllocatableResourceClaimStatuses) {
-          this.addToNodeAllocatableResourceClaimStatuses(item);
-        }
-    } else {
-      this.nodeAllocatableResourceClaimStatuses = null;
-    }
-    return (A) this;
-  }
-  
-  public A withNodeAllocatableResourceClaimStatuses(NodeAllocatableResourceClaimStatus... nodeAllocatableResourceClaimStatuses) {
-    if (this.nodeAllocatableResourceClaimStatuses != null) {
-        this.nodeAllocatableResourceClaimStatuses.clear();
-        _visitables.remove("nodeAllocatableResourceClaimStatuses");
-    }
-    if (nodeAllocatableResourceClaimStatuses != null) {
-      for (NodeAllocatableResourceClaimStatus item : nodeAllocatableResourceClaimStatuses) {
-        this.addToNodeAllocatableResourceClaimStatuses(item);
-      }
-    }
-    return (A) this;
   }
   
   public A withNominatedNodeName(String nominatedNodeName) {
@@ -2480,29 +2480,29 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     return (A) this;
   }
   
-  public A withVolumeHealth(List<PodVolumeHealth> volumeHealth) {
-    if (this.volumeHealth != null) {
-      this._visitables.get("volumeHealth").clear();
+  public A withVolumeStatuses(List<PodVolumeStatus> volumeStatuses) {
+    if (this.volumeStatuses != null) {
+      this._visitables.get("volumeStatuses").clear();
     }
-    if (volumeHealth != null) {
-        this.volumeHealth = new ArrayList();
-        for (PodVolumeHealth item : volumeHealth) {
-          this.addToVolumeHealth(item);
+    if (volumeStatuses != null) {
+        this.volumeStatuses = new ArrayList();
+        for (PodVolumeStatus item : volumeStatuses) {
+          this.addToVolumeStatuses(item);
         }
     } else {
-      this.volumeHealth = null;
+      this.volumeStatuses = null;
     }
     return (A) this;
   }
   
-  public A withVolumeHealth(PodVolumeHealth... volumeHealth) {
-    if (this.volumeHealth != null) {
-        this.volumeHealth.clear();
-        _visitables.remove("volumeHealth");
+  public A withVolumeStatuses(PodVolumeStatus... volumeStatuses) {
+    if (this.volumeStatuses != null) {
+        this.volumeStatuses.clear();
+        _visitables.remove("volumeStatuses");
     }
-    if (volumeHealth != null) {
-      for (PodVolumeHealth item : volumeHealth) {
-        this.addToVolumeHealth(item);
+    if (volumeStatuses != null) {
+      for (PodVolumeStatus item : volumeStatuses) {
+        this.addToVolumeStatuses(item);
       }
     }
     return (A) this;
@@ -2581,6 +2581,25 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     }
     
   }
+  public class ExtraNodeAllocatableResourcesNested<N> extends ExtraNodeAllocatableResourceFluent<ExtraNodeAllocatableResourcesNested<N>> implements Nested<N>{
+  
+    ExtraNodeAllocatableResourceBuilder builder;
+    int index;
+  
+    ExtraNodeAllocatableResourcesNested(int index,ExtraNodeAllocatableResource item) {
+      this.index = index;
+      this.builder = new ExtraNodeAllocatableResourceBuilder(this, item);
+    }
+  
+    public N and() {
+      return (N) PodStatusFluent.this.setToExtraNodeAllocatableResources(index, builder.build());
+    }
+    
+    public N endExtraNodeAllocatableResource() {
+      return and();
+    }
+    
+  }
   public class HostIPsNested<N> extends HostIPFluent<HostIPsNested<N>> implements Nested<N>{
   
     HostIPBuilder builder;
@@ -2615,25 +2634,6 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     }
     
     public N endInitContainerStatus() {
-      return and();
-    }
-    
-  }
-  public class NodeAllocatableResourceClaimStatusesNested<N> extends NodeAllocatableResourceClaimStatusFluent<NodeAllocatableResourceClaimStatusesNested<N>> implements Nested<N>{
-  
-    NodeAllocatableResourceClaimStatusBuilder builder;
-    int index;
-  
-    NodeAllocatableResourceClaimStatusesNested(int index,NodeAllocatableResourceClaimStatus item) {
-      this.index = index;
-      this.builder = new NodeAllocatableResourceClaimStatusBuilder(this, item);
-    }
-  
-    public N and() {
-      return (N) PodStatusFluent.this.setToNodeAllocatableResourceClaimStatuses(index, builder.build());
-    }
-    
-    public N endNodeAllocatableResourceClaimStatus() {
       return and();
     }
     
@@ -2693,21 +2693,21 @@ public class PodStatusFluent<A extends io.fabric8.kubernetes.api.model.PodStatus
     }
     
   }
-  public class VolumeHealthNested<N> extends PodVolumeHealthFluent<VolumeHealthNested<N>> implements Nested<N>{
+  public class VolumeStatusesNested<N> extends PodVolumeStatusFluent<VolumeStatusesNested<N>> implements Nested<N>{
   
-    PodVolumeHealthBuilder builder;
+    PodVolumeStatusBuilder builder;
     int index;
   
-    VolumeHealthNested(int index,PodVolumeHealth item) {
+    VolumeStatusesNested(int index,PodVolumeStatus item) {
       this.index = index;
-      this.builder = new PodVolumeHealthBuilder(this, item);
+      this.builder = new PodVolumeStatusBuilder(this, item);
     }
   
     public N and() {
-      return (N) PodStatusFluent.this.setToVolumeHealth(index, builder.build());
+      return (N) PodStatusFluent.this.setToVolumeStatuses(index, builder.build());
     }
     
-    public N endVolumeHealth() {
+    public N endVolumeStatus() {
       return and();
     }
     

@@ -25,7 +25,7 @@ public class DeviceClassSpecBuilder extends DeviceClassSpecFluent<DeviceClassSpe
   }
 
   public DeviceClassSpec build() {
-    DeviceClassSpec buildable = new DeviceClassSpec(fluent.buildConfig(), fluent.getExtendedResourceName(), fluent.buildSelectors());
+    DeviceClassSpec buildable = new DeviceClassSpec(fluent.buildConfig(), fluent.getExtendedResourceName(), fluent.buildExtendedResourceRequest(), fluent.buildSelectors());
     buildable.setAdditionalProperties(fluent.getAdditionalProperties());
     return buildable;
   }

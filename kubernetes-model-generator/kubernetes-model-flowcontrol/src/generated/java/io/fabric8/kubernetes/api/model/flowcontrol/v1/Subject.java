@@ -110,7 +110,7 @@ public class Subject implements Editable<SubjectBuilder>, KubernetesResource
     }
 
     /**
-     * `kind` indicates which one of the other fields is non-empty. Required
+     * kind indicates which one of the other fields is non-empty. Required
      */
     @JsonProperty("kind")
     public String getKind() {
@@ -118,7 +118,7 @@ public class Subject implements Editable<SubjectBuilder>, KubernetesResource
     }
 
     /**
-     * `kind` indicates which one of the other fields is non-empty. Required
+     * kind indicates which one of the other fields is non-empty. Required
      */
     @JsonProperty("kind")
     public void setKind(String kind) {

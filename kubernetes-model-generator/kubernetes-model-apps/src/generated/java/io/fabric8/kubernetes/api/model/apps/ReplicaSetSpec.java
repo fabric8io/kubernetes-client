@@ -94,7 +94,7 @@ public class ReplicaSetSpec implements Editable<ReplicaSetSpecBuilder>, Kubernet
     }
 
     /**
-     * Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+     * minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
      */
     @JsonProperty("minReadySeconds")
     public Integer getMinReadySeconds() {
@@ -102,7 +102,7 @@ public class ReplicaSetSpec implements Editable<ReplicaSetSpecBuilder>, Kubernet
     }
 
     /**
-     * Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+     * minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
      */
     @JsonProperty("minReadySeconds")
     public void setMinReadySeconds(Integer minReadySeconds) {
@@ -110,7 +110,7 @@ public class ReplicaSetSpec implements Editable<ReplicaSetSpecBuilder>, Kubernet
     }
 
     /**
-     * Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+     * replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
      */
     @JsonProperty("replicas")
     public Integer getReplicas() {
@@ -118,7 +118,7 @@ public class ReplicaSetSpec implements Editable<ReplicaSetSpecBuilder>, Kubernet
     }
 
     /**
-     * Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+     * replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
      */
     @JsonProperty("replicas")
     public void setReplicas(Integer replicas) {

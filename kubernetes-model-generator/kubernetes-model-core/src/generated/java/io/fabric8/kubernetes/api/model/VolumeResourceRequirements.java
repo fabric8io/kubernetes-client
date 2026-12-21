@@ -59,7 +59,7 @@ public class VolumeResourceRequirements implements Editable<VolumeResourceRequir
     }
 
     /**
-     * Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+     * limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      */
     @JsonProperty("limits")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -68,7 +68,7 @@ public class VolumeResourceRequirements implements Editable<VolumeResourceRequir
     }
 
     /**
-     * Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+     * limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      */
     @JsonProperty("limits")
     public void setLimits(Map<String, Quantity> limits) {
@@ -76,7 +76,7 @@ public class VolumeResourceRequirements implements Editable<VolumeResourceRequir
     }
 
     /**
-     * Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+     * requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      */
     @JsonProperty("requests")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -85,7 +85,7 @@ public class VolumeResourceRequirements implements Editable<VolumeResourceRequir
     }
 
     /**
-     * Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+     * requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      */
     @JsonProperty("requests")
     public void setRequests(Map<String, Quantity> requests) {

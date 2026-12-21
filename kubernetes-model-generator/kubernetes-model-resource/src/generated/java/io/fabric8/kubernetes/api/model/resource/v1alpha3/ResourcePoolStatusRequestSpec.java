@@ -94,7 +94,7 @@ public class ResourcePoolStatusRequestSpec implements Editable<ResourcePoolStatu
     }
 
     /**
-     * DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.<br><p> <br><p> A slice's own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.<br><p> <br><p> Must include the domain qualifier.
+     * defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.<br><p> <br><p> A slice's own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.<br><p> <br><p> Must include the domain qualifier.
      */
     @JsonProperty("defaultPartitionTypeAttribute")
     public String getDefaultPartitionTypeAttribute() {
@@ -102,7 +102,7 @@ public class ResourcePoolStatusRequestSpec implements Editable<ResourcePoolStatu
     }
 
     /**
-     * DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.<br><p> <br><p> A slice's own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.<br><p> <br><p> Must include the domain qualifier.
+     * defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.<br><p> <br><p> A slice's own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.<br><p> <br><p> Must include the domain qualifier.
      */
     @JsonProperty("defaultPartitionTypeAttribute")
     public void setDefaultPartitionTypeAttribute(String defaultPartitionTypeAttribute) {
@@ -110,7 +110,7 @@ public class ResourcePoolStatusRequestSpec implements Editable<ResourcePoolStatu
     }
 
     /**
-     * Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
+     * driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
      */
     @JsonProperty("driver")
     public String getDriver() {
@@ -118,7 +118,7 @@ public class ResourcePoolStatusRequestSpec implements Editable<ResourcePoolStatu
     }
 
     /**
-     * Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
+     * driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
      */
     @JsonProperty("driver")
     public void setDriver(String driver) {
@@ -126,7 +126,7 @@ public class ResourcePoolStatusRequestSpec implements Editable<ResourcePoolStatu
     }
 
     /**
-     * Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) &lt; status.poolCount).<br><p> <br><p> Default: 100 Minimum: 1 Maximum: 1000
+     * limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) &lt; status.poolCount).<br><p> <br><p> Default: 100 Minimum: 1 Maximum: 1000
      */
     @JsonProperty("limit")
     public Integer getLimit() {
@@ -134,7 +134,7 @@ public class ResourcePoolStatusRequestSpec implements Editable<ResourcePoolStatu
     }
 
     /**
-     * Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) &lt; status.poolCount).<br><p> <br><p> Default: 100 Minimum: 1 Maximum: 1000
+     * limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) &lt; status.poolCount).<br><p> <br><p> Default: 100 Minimum: 1 Maximum: 1000
      */
     @JsonProperty("limit")
     public void setLimit(Integer limit) {
@@ -142,7 +142,7 @@ public class ResourcePoolStatusRequestSpec implements Editable<ResourcePoolStatu
     }
 
     /**
-     * PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
+     * poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
      */
     @JsonProperty("poolName")
     public String getPoolName() {
@@ -150,7 +150,7 @@ public class ResourcePoolStatusRequestSpec implements Editable<ResourcePoolStatu
     }
 
     /**
-     * PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
+     * poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
      */
     @JsonProperty("poolName")
     public void setPoolName(String poolName) {

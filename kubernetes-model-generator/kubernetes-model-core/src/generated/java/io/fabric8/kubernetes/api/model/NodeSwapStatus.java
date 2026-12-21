@@ -53,7 +53,7 @@ public class NodeSwapStatus implements Editable<NodeSwapStatusBuilder>, Kubernet
     }
 
     /**
-     * Total amount of swap memory in bytes.
+     * capacity is the total amount of swap memory in bytes.
      */
     @JsonProperty("capacity")
     public Long getCapacity() {
@@ -61,7 +61,7 @@ public class NodeSwapStatus implements Editable<NodeSwapStatusBuilder>, Kubernet
     }
 
     /**
-     * Total amount of swap memory in bytes.
+     * capacity is the total amount of swap memory in bytes.
      */
     @JsonProperty("capacity")
     public void setCapacity(Long capacity) {

@@ -24,6 +24,7 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
     "localhostProfile",
+    "oci",
     "type"
 })
 @ToString
@@ -39,6 +40,8 @@ public class SeccompProfile implements Editable<SeccompProfileBuilder>, Kubernet
 
     @JsonProperty("localhostProfile")
     private String localhostProfile;
+    @JsonProperty("oci")
+    private SecurityProfileOCI oci;
     @JsonProperty("type")
     private String type;
     @JsonIgnore
@@ -50,9 +53,10 @@ public class SeccompProfile implements Editable<SeccompProfileBuilder>, Kubernet
     public SeccompProfile() {
     }
 
-    public SeccompProfile(String localhostProfile, String type) {
+    public SeccompProfile(String localhostProfile, SecurityProfileOCI oci, String type) {
         super();
         this.localhostProfile = localhostProfile;
+        this.oci = oci;
         this.type = type;
     }
 
@@ -73,7 +77,23 @@ public class SeccompProfile implements Editable<SeccompProfileBuilder>, Kubernet
     }
 
     /**
-     * type indicates which kind of seccomp profile will be applied. Valid options are:<br><p> <br><p> Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied.
+     * SeccompProfile defines a pod/container's seccomp profile settings. Only one profile source may be set.
+     */
+    @JsonProperty("oci")
+    public SecurityProfileOCI getOci() {
+        return oci;
+    }
+
+    /**
+     * SeccompProfile defines a pod/container's seccomp profile settings. Only one profile source may be set.
+     */
+    @JsonProperty("oci")
+    public void setOci(SecurityProfileOCI oci) {
+        this.oci = oci;
+    }
+
+    /**
+     * type indicates which kind of seccomp profile will be applied. Valid options are:<br><p> <br><p> Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied. OCI - a profile pulled from an OCI registry should be used, merged with a base profile (see oci.baseProfile). Privileged containers cannot use it, whether it is set on the container or inherited from the pod. This is an alpha value and requires enabling the SecurityProfileOCI feature gate.
      */
     @JsonProperty("type")
     public String getType() {
@@ -81,7 +101,7 @@ public class SeccompProfile implements Editable<SeccompProfileBuilder>, Kubernet
     }
 
     /**
-     * type indicates which kind of seccomp profile will be applied. Valid options are:<br><p> <br><p> Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied.
+     * type indicates which kind of seccomp profile will be applied. Valid options are:<br><p> <br><p> Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied. OCI - a profile pulled from an OCI registry should be used, merged with a base profile (see oci.baseProfile). Privileged containers cannot use it, whether it is set on the container or inherited from the pod. This is an alpha value and requires enabling the SecurityProfileOCI feature gate.
      */
     @JsonProperty("type")
     public void setType(String type) {

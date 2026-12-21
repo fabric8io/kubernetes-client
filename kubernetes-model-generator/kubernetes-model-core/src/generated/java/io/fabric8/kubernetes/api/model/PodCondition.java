@@ -109,7 +109,7 @@ public class PodCondition implements Editable<PodConditionBuilder>, KubernetesRe
     }
 
     /**
-     * Human-readable message indicating details about last transition.
+     * message is a human-readable message indicating details about last transition.
      */
     @JsonProperty("message")
     public String getMessage() {
@@ -117,7 +117,7 @@ public class PodCondition implements Editable<PodConditionBuilder>, KubernetesRe
     }
 
     /**
-     * Human-readable message indicating details about last transition.
+     * message is a human-readable message indicating details about last transition.
      */
     @JsonProperty("message")
     public void setMessage(String message) {
@@ -125,7 +125,7 @@ public class PodCondition implements Editable<PodConditionBuilder>, KubernetesRe
     }
 
     /**
-     * If set, this represents the .metadata.generation that the pod condition was set based upon.
+     * observedGeneration if set, this represents the .metadata.generation that the pod condition was set based upon.
      */
     @JsonProperty("observedGeneration")
     public Long getObservedGeneration() {
@@ -133,7 +133,7 @@ public class PodCondition implements Editable<PodConditionBuilder>, KubernetesRe
     }
 
     /**
-     * If set, this represents the .metadata.generation that the pod condition was set based upon.
+     * observedGeneration if set, this represents the .metadata.generation that the pod condition was set based upon.
      */
     @JsonProperty("observedGeneration")
     public void setObservedGeneration(Long observedGeneration) {
@@ -141,7 +141,7 @@ public class PodCondition implements Editable<PodConditionBuilder>, KubernetesRe
     }
 
     /**
-     * Unique, one-word, CamelCase reason for the condition's last transition.
+     * reason is the unique, one-word, CamelCase reason for the condition's last transition.
      */
     @JsonProperty("reason")
     public String getReason() {
@@ -149,7 +149,7 @@ public class PodCondition implements Editable<PodConditionBuilder>, KubernetesRe
     }
 
     /**
-     * Unique, one-word, CamelCase reason for the condition's last transition.
+     * reason is the unique, one-word, CamelCase reason for the condition's last transition.
      */
     @JsonProperty("reason")
     public void setReason(String reason) {
@@ -157,7 +157,7 @@ public class PodCondition implements Editable<PodConditionBuilder>, KubernetesRe
     }
 
     /**
-     * Status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+     * status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
      */
     @JsonProperty("status")
     public String getStatus() {
@@ -165,7 +165,7 @@ public class PodCondition implements Editable<PodConditionBuilder>, KubernetesRe
     }
 
     /**
-     * Status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+     * status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
      */
     @JsonProperty("status")
     public void setStatus(String status) {
@@ -173,7 +173,7 @@ public class PodCondition implements Editable<PodConditionBuilder>, KubernetesRe
     }
 
     /**
-     * Type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+     * type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
      */
     @JsonProperty("type")
     public String getType() {
@@ -181,7 +181,7 @@ public class PodCondition implements Editable<PodConditionBuilder>, KubernetesRe
     }
 
     /**
-     * Type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+     * type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
      */
     @JsonProperty("type")
     public void setType(String type) {

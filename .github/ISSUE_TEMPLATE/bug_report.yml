@@ -106,6 +106,8 @@ body:
       label: Kubernetes API Server version
       description: Kubernetes API Server version
       options:
+        - "1.38"
+        - "1.37"
         - "1.36"
         - "1.35"
         - "1.34"

@@ -66,7 +66,7 @@ public class ResourceRequirements implements Editable<ResourceRequirementsBuilde
     }
 
     /**
-     * Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.<br><p> <br><p> This field depends on the DynamicResourceAllocation feature gate.<br><p> <br><p> This field is immutable. It can only be set for containers.
+     * claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.<br><p> <br><p> This field is immutable. It can only be set for containers.
      */
     @JsonProperty("claims")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -75,7 +75,7 @@ public class ResourceRequirements implements Editable<ResourceRequirementsBuilde
     }
 
     /**
-     * Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.<br><p> <br><p> This field depends on the DynamicResourceAllocation feature gate.<br><p> <br><p> This field is immutable. It can only be set for containers.
+     * claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.<br><p> <br><p> This field is immutable. It can only be set for containers.
      */
     @JsonProperty("claims")
     public void setClaims(List<ResourceClaim> claims) {
@@ -83,7 +83,7 @@ public class ResourceRequirements implements Editable<ResourceRequirementsBuilde
     }
 
     /**
-     * Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+     * limits describes the maximum amount of compute resources allowed. For kubelet cgroup enforcement: - cpu and memory: a limit of 0 is treated the same as an unspecified limit. If<br><p>   neither the container nor the pod specifies a limit, the resource is not limited.<br><p> - hugepages: an unspecified limit is treated the same as a limit of 0. More details: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      */
     @JsonProperty("limits")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -92,7 +92,7 @@ public class ResourceRequirements implements Editable<ResourceRequirementsBuilde
     }
 
     /**
-     * Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+     * limits describes the maximum amount of compute resources allowed. For kubelet cgroup enforcement: - cpu and memory: a limit of 0 is treated the same as an unspecified limit. If<br><p>   neither the container nor the pod specifies a limit, the resource is not limited.<br><p> - hugepages: an unspecified limit is treated the same as a limit of 0. More details: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      */
     @JsonProperty("limits")
     public void setLimits(Map<String, Quantity> limits) {
@@ -100,7 +100,7 @@ public class ResourceRequirements implements Editable<ResourceRequirementsBuilde
     }
 
     /**
-     * Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+     * requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      */
     @JsonProperty("requests")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -109,7 +109,7 @@ public class ResourceRequirements implements Editable<ResourceRequirementsBuilde
     }
 
     /**
-     * Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+     * requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      */
     @JsonProperty("requests")
     public void setRequests(Map<String, Quantity> requests) {

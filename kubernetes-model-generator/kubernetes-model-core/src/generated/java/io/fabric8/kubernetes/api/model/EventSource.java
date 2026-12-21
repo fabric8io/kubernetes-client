@@ -57,7 +57,7 @@ public class EventSource implements Editable<EventSourceBuilder>, KubernetesReso
     }
 
     /**
-     * Component from which the event is generated.
+     * component from which the event is generated.
      */
     @JsonProperty("component")
     public String getComponent() {
@@ -65,7 +65,7 @@ public class EventSource implements Editable<EventSourceBuilder>, KubernetesReso
     }
 
     /**
-     * Component from which the event is generated.
+     * component from which the event is generated.
      */
     @JsonProperty("component")
     public void setComponent(String component) {
@@ -73,7 +73,7 @@ public class EventSource implements Editable<EventSourceBuilder>, KubernetesReso
     }
 
     /**
-     * Node name on which the event is generated.
+     * host name on which the event is generated.
      */
     @JsonProperty("host")
     public String getHost() {
@@ -81,7 +81,7 @@ public class EventSource implements Editable<EventSourceBuilder>, KubernetesReso
     }
 
     /**
-     * Node name on which the event is generated.
+     * host name on which the event is generated.
      */
     @JsonProperty("host")
     public void setHost(String host) {

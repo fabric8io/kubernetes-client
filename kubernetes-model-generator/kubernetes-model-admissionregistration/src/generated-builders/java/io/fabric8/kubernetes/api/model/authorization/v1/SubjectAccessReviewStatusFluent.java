@@ -1,6 +1,7 @@
 package io.fabric8.kubernetes.api.model.authorization.v1;
 
 import io.fabric8.kubernetes.api.builder.BaseFluent;
+import io.fabric8.kubernetes.api.builder.Nested;
 import java.lang.Boolean;
 import java.lang.Object;
 import java.lang.String;
@@ -9,6 +10,7 @@ import java.lang.SuppressWarnings;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * Generated
@@ -18,6 +20,7 @@ public class SubjectAccessReviewStatusFluent<A extends io.fabric8.kubernetes.api
 
   private Map<String,Object> additionalProperties;
   private Boolean allowed;
+  private ConditionsAwareDecisionBuilder conditionalDecision;
   private Boolean denied;
   private String evaluationError;
   private String reason;
@@ -49,15 +52,32 @@ public class SubjectAccessReviewStatusFluent<A extends io.fabric8.kubernetes.api
     return (A) this;
   }
   
+  public ConditionsAwareDecision buildConditionalDecision() {
+    return this.conditionalDecision != null ? this.conditionalDecision.build() : null;
+  }
+  
   protected void copyInstance(SubjectAccessReviewStatus instance) {
     instance = instance != null ? instance : new SubjectAccessReviewStatus();
     if (instance != null) {
         this.withAllowed(instance.getAllowed());
+        this.withConditionalDecision(instance.getConditionalDecision());
         this.withDenied(instance.getDenied());
         this.withEvaluationError(instance.getEvaluationError());
         this.withReason(instance.getReason());
         this.withAdditionalProperties(instance.getAdditionalProperties());
     }
+  }
+  
+  public ConditionalDecisionNested<A> editConditionalDecision() {
+    return this.withNewConditionalDecisionLike(Optional.ofNullable(this.buildConditionalDecision()).orElse(null));
+  }
+  
+  public ConditionalDecisionNested<A> editOrNewConditionalDecision() {
+    return this.withNewConditionalDecisionLike(Optional.ofNullable(this.buildConditionalDecision()).orElse(new ConditionsAwareDecisionBuilder().build()));
+  }
+  
+  public ConditionalDecisionNested<A> editOrNewConditionalDecisionLike(ConditionsAwareDecision item) {
+    return this.withNewConditionalDecisionLike(Optional.ofNullable(this.buildConditionalDecision()).orElse(item));
   }
   
   public boolean equals(Object o) {
@@ -72,6 +92,9 @@ public class SubjectAccessReviewStatusFluent<A extends io.fabric8.kubernetes.api
     }
     SubjectAccessReviewStatusFluent that = (SubjectAccessReviewStatusFluent) o;
     if (!(Objects.equals(allowed, that.allowed))) {
+      return false;
+    }
+    if (!(Objects.equals(conditionalDecision, that.conditionalDecision))) {
       return false;
     }
     if (!(Objects.equals(denied, that.denied))) {
@@ -117,6 +140,10 @@ public class SubjectAccessReviewStatusFluent<A extends io.fabric8.kubernetes.api
     return this.allowed != null;
   }
   
+  public boolean hasConditionalDecision() {
+    return this.conditionalDecision != null;
+  }
+  
   public boolean hasDenied() {
     return this.denied != null;
   }
@@ -130,7 +157,7 @@ public class SubjectAccessReviewStatusFluent<A extends io.fabric8.kubernetes.api
   }
   
   public int hashCode() {
-    return Objects.hash(allowed, denied, evaluationError, reason, additionalProperties);
+    return Objects.hash(allowed, conditionalDecision, denied, evaluationError, reason, additionalProperties);
   }
   
   public A removeFromAdditionalProperties(String key) {
@@ -163,6 +190,11 @@ public class SubjectAccessReviewStatusFluent<A extends io.fabric8.kubernetes.api
     if (!(allowed == null)) {
         sb.append("allowed:");
         sb.append(allowed);
+        sb.append(",");
+    }
+    if (!(conditionalDecision == null)) {
+        sb.append("conditionalDecision:");
+        sb.append(conditionalDecision);
         sb.append(",");
     }
     if (!(denied == null)) {
@@ -206,6 +238,18 @@ public class SubjectAccessReviewStatusFluent<A extends io.fabric8.kubernetes.api
     return (A) this;
   }
   
+  public A withConditionalDecision(ConditionsAwareDecision conditionalDecision) {
+    this._visitables.remove("conditionalDecision");
+    if (conditionalDecision != null) {
+        this.conditionalDecision = new ConditionsAwareDecisionBuilder(conditionalDecision);
+        this._visitables.get("conditionalDecision").add(this.conditionalDecision);
+    } else {
+        this.conditionalDecision = null;
+        this._visitables.get("conditionalDecision").remove(this.conditionalDecision);
+    }
+    return (A) this;
+  }
+  
   public A withDenied() {
     return withDenied(true);
   }
@@ -220,9 +264,33 @@ public class SubjectAccessReviewStatusFluent<A extends io.fabric8.kubernetes.api
     return (A) this;
   }
   
+  public ConditionalDecisionNested<A> withNewConditionalDecision() {
+    return new ConditionalDecisionNested(null);
+  }
+  
+  public ConditionalDecisionNested<A> withNewConditionalDecisionLike(ConditionsAwareDecision item) {
+    return new ConditionalDecisionNested(item);
+  }
+  
   public A withReason(String reason) {
     this.reason = reason;
     return (A) this;
   }
+  public class ConditionalDecisionNested<N> extends ConditionsAwareDecisionFluent<ConditionalDecisionNested<N>> implements Nested<N>{
   
+    ConditionsAwareDecisionBuilder builder;
+  
+    ConditionalDecisionNested(ConditionsAwareDecision item) {
+      this.builder = new ConditionsAwareDecisionBuilder(this, item);
+    }
+  
+    public N and() {
+      return (N) SubjectAccessReviewStatusFluent.this.withConditionalDecision(builder.build());
+    }
+    
+    public N endConditionalDecision() {
+      return and();
+    }
+    
+  }
 }

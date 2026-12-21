@@ -78,7 +78,7 @@ public class LimitRangeItem implements Editable<LimitRangeItemBuilder>, Kubernet
     }
 
     /**
-     * Default resource requirement limit value by resource name if resource limit is omitted.
+     * default specifies resource limit values by resource name. These are applied to containers which do not specify their own limits for those resources.
      */
     @JsonProperty("default")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -87,7 +87,7 @@ public class LimitRangeItem implements Editable<LimitRangeItemBuilder>, Kubernet
     }
 
     /**
-     * Default resource requirement limit value by resource name if resource limit is omitted.
+     * default specifies resource limit values by resource name. These are applied to containers which do not specify their own limits for those resources.
      */
     @JsonProperty("default")
     public void setDefault(Map<String, Quantity> _default) {
@@ -95,7 +95,7 @@ public class LimitRangeItem implements Editable<LimitRangeItemBuilder>, Kubernet
     }
 
     /**
-     * DefaultRequest is the default resource requirement request value by resource name if resource request is omitted.
+     * defaultRequest specifies resource request values by resource name. These are applied to containers which do not specify their own requests for those resources.
      */
     @JsonProperty("defaultRequest")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -104,7 +104,7 @@ public class LimitRangeItem implements Editable<LimitRangeItemBuilder>, Kubernet
     }
 
     /**
-     * DefaultRequest is the default resource requirement request value by resource name if resource request is omitted.
+     * defaultRequest specifies resource request values by resource name. These are applied to containers which do not specify their own requests for those resources.
      */
     @JsonProperty("defaultRequest")
     public void setDefaultRequest(Map<String, Quantity> defaultRequest) {
@@ -112,7 +112,7 @@ public class LimitRangeItem implements Editable<LimitRangeItemBuilder>, Kubernet
     }
 
     /**
-     * Max usage constraints on this kind by resource name.
+     * max usage constraints on this kind by resource name.
      */
     @JsonProperty("max")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -121,7 +121,7 @@ public class LimitRangeItem implements Editable<LimitRangeItemBuilder>, Kubernet
     }
 
     /**
-     * Max usage constraints on this kind by resource name.
+     * max usage constraints on this kind by resource name.
      */
     @JsonProperty("max")
     public void setMax(Map<String, Quantity> max) {
@@ -129,7 +129,7 @@ public class LimitRangeItem implements Editable<LimitRangeItemBuilder>, Kubernet
     }
 
     /**
-     * MaxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
+     * maxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
      */
     @JsonProperty("maxLimitRequestRatio")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -138,7 +138,7 @@ public class LimitRangeItem implements Editable<LimitRangeItemBuilder>, Kubernet
     }
 
     /**
-     * MaxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
+     * maxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
      */
     @JsonProperty("maxLimitRequestRatio")
     public void setMaxLimitRequestRatio(Map<String, Quantity> maxLimitRequestRatio) {
@@ -146,7 +146,7 @@ public class LimitRangeItem implements Editable<LimitRangeItemBuilder>, Kubernet
     }
 
     /**
-     * Min usage constraints on this kind by resource name.
+     * min usage constraints on this kind by resource name.
      */
     @JsonProperty("min")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -155,7 +155,7 @@ public class LimitRangeItem implements Editable<LimitRangeItemBuilder>, Kubernet
     }
 
     /**
-     * Min usage constraints on this kind by resource name.
+     * min usage constraints on this kind by resource name.
      */
     @JsonProperty("min")
     public void setMin(Map<String, Quantity> min) {
@@ -163,7 +163,7 @@ public class LimitRangeItem implements Editable<LimitRangeItemBuilder>, Kubernet
     }
 
     /**
-     * Type of resource that this limit applies to.
+     * type of resource that this limit applies to.
      */
     @JsonProperty("type")
     public String getType() {
@@ -171,7 +171,7 @@ public class LimitRangeItem implements Editable<LimitRangeItemBuilder>, Kubernet
     }
 
     /**
-     * Type of resource that this limit applies to.
+     * type of resource that this limit applies to.
      */
     @JsonProperty("type")
     public void setType(String type) {

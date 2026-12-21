@@ -60,7 +60,7 @@ public class PodExtendedResourceClaimStatus implements Editable<PodExtendedResou
     }
 
     /**
-     * RequestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
+     * requestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
      */
     @JsonProperty("requestMappings")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -69,7 +69,7 @@ public class PodExtendedResourceClaimStatus implements Editable<PodExtendedResou
     }
 
     /**
-     * RequestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
+     * requestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
      */
     @JsonProperty("requestMappings")
     public void setRequestMappings(List<ContainerExtendedResourceRequest> requestMappings) {
@@ -77,7 +77,7 @@ public class PodExtendedResourceClaimStatus implements Editable<PodExtendedResou
     }
 
     /**
-     * ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+     * resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
      */
     @JsonProperty("resourceClaimName")
     public String getResourceClaimName() {
@@ -85,7 +85,7 @@ public class PodExtendedResourceClaimStatus implements Editable<PodExtendedResou
     }
 
     /**
-     * ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+     * resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
      */
     @JsonProperty("resourceClaimName")
     public void setResourceClaimName(String resourceClaimName) {

@@ -61,7 +61,7 @@ public class EnvVar implements Editable<EnvVarBuilder>, KubernetesResource
     }
 
     /**
-     * Name of the environment variable. May consist of any printable ASCII characters except '='.
+     * name is the name of the environment variable. May consist of any printable ASCII characters except '='.
      */
     @JsonProperty("name")
     public String getName() {
@@ -69,7 +69,7 @@ public class EnvVar implements Editable<EnvVarBuilder>, KubernetesResource
     }
 
     /**
-     * Name of the environment variable. May consist of any printable ASCII characters except '='.
+     * name is the name of the environment variable. May consist of any printable ASCII characters except '='.
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -77,7 +77,7 @@ public class EnvVar implements Editable<EnvVarBuilder>, KubernetesResource
     }
 
     /**
-     * Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to "".
+     * value is the value of the environment variable. Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to "".
      */
     @JsonProperty("value")
     public String getValue() {
@@ -85,7 +85,7 @@ public class EnvVar implements Editable<EnvVarBuilder>, KubernetesResource
     }
 
     /**
-     * Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to "".
+     * value is the value of the environment variable. Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to "".
      */
     @JsonProperty("value")
     public void setValue(String value) {

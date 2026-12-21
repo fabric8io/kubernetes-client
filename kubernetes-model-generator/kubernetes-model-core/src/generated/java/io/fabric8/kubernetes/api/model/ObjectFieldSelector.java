@@ -57,7 +57,7 @@ public class ObjectFieldSelector implements Editable<ObjectFieldSelectorBuilder>
     }
 
     /**
-     * Version of the schema the FieldPath is written in terms of, defaults to "v1".
+     * apiVersion is the version of the schema the FieldPath is written in terms of, defaults to "v1".
      */
     @JsonProperty("apiVersion")
     public String getApiVersion() {
@@ -65,7 +65,7 @@ public class ObjectFieldSelector implements Editable<ObjectFieldSelectorBuilder>
     }
 
     /**
-     * Version of the schema the FieldPath is written in terms of, defaults to "v1".
+     * apiVersion is the version of the schema the FieldPath is written in terms of, defaults to "v1".
      */
     @JsonProperty("apiVersion")
     public void setApiVersion(String apiVersion) {
@@ -73,7 +73,7 @@ public class ObjectFieldSelector implements Editable<ObjectFieldSelectorBuilder>
     }
 
     /**
-     * Path of the field to select in the specified API version.
+     * fieldPath is the path of the field to select in the specified API version.
      */
     @JsonProperty("fieldPath")
     public String getFieldPath() {
@@ -81,7 +81,7 @@ public class ObjectFieldSelector implements Editable<ObjectFieldSelectorBuilder>
     }
 
     /**
-     * Path of the field to select in the specified API version.
+     * fieldPath is the path of the field to select in the specified API version.
      */
     @JsonProperty("fieldPath")
     public void setFieldPath(String fieldPath) {
