@@ -26,9 +26,7 @@ public interface DynamicResourceAllocationAPIGroupDSL extends Client {
    *
    * @return the DRA v1beta1 API group DSL
    */
-  default V1beta1DynamicResourceAllocationAPIGroupDSL v1beta1() {
-    return adapt(V1beta1DynamicResourceAllocationAPIGroupDSL.class);
-  }
+  V1beta1DynamicResourceAllocationAPIGroupDSL v1beta1();
 
   V1DynamicresourceAllocationAPIGroupDSL v1();
 }

@@ -46,13 +46,16 @@
 * Fix #8192: bump volcano.sh/apis from 1.15.2 to 1.16.0
 
 #### New Features
-* Fix #8045: Support for Kubernetes v1.38.0 (The Lotus of the Heart). Adds `scheduling().v1beta1().compositePodGroups()`. The client retains the `resource.k8s.io/v1beta1` models and exposes them via `dynamicResourceAllocation().v1beta1()` for clusters that serve that version.
+* Fix #8045: Support for Kubernetes v1.38.0 (The Lotus of the Heart). Adds `scheduling().v1beta1().compositePodGroups()`. The client retains the `resource.k8s.io/v1beta1` models and exposes them via `dynamicResourceAllocation().v1beta1()` for Kubernetes 1.32 through 1.37 clusters that serve that version.
 * Fix #8111: Allow configuring the minimum watch lifetime per informer with `SharedIndexInformer#minWatchTimeout(Duration)`
 * Fix #8147: (open-virtual-networking) DSL support for `ClusterNetworkConnect`, `ClusterUserDefinedNetwork`, `RouteAdvertisements` and `VTEP` (`k8s.ovn.org/v1`)
 * Fix #8192: (volcano) DSL support for `NamespaceQueue` (`scheduling.volcano.sh/v1beta1`)
 
 #### _**Note**_: Breaking changes
 * Fix #8045: Kubernetes v1.38.0 replaces `PodStatus.volumeHealth` with `volumeStatuses` and `nodeAllocatableResourceClaimStatuses` with `extraNodeAllocatableResources`. Job scheduling uses the shared `scheduling.v1` model types, and `DeviceCounterConsumption.counters` now uses `CounterRequirement` values in `resource.v1` and `resource.v1beta2`.
+  * The core model classes `NodeAllocatableMappedResources`, `NodeAllocatableOverheadResources`, `NodeAllocatableResourceClaimStatus`, and `PodVolumeHealth` were removed.
+  * The eight `WorkloadPodGroup*` model classes moved from `scheduling.v1alpha3` to `scheduling.v1`. Update imports when using these types with Jobs or with v1alpha3 `Workload` and `PodGroup` resources.
+  * `SeccompProfile` gained the `oci` field. Use `SeccompProfileBuilder` in place of `new SeccompProfile(localhostProfile, type)`, or the nested `withNewSeccompProfile()` builder in place of `withNewSeccompProfile(String, String)`.
 * Fix #8240: (gateway-api) Experimental `SessionPersistence` field `cookieConfig` renamed to `cookie`, and `sessionName` replaced by `CookieConfig.name` and the new `header` (`HeaderConfig`)
 * Fix #8147: (open-virtual-networking) `Layer2Config` field `ipamLifecycle` replaced by `ipam` (`IPAMConfig`, the lifecycle moves to `ipam.lifecycle`)
 

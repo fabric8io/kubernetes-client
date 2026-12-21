@@ -79,8 +79,8 @@ public interface Filterable<T> {
   /**
    * Sets the {@code shardSelector} list option propagated to subsequent list, watch
    * (including informer), and collection-delete requests. The selector is sent verbatim as a
-   * query parameter. This feature is in alpha version, introduced in Kubernetes version 1.36,
-   * and must be enabled with the {@code ShardedListAndWatch} feature gate on your API server.
+   * query parameter. The {@code ShardedListAndWatch} feature gate is beta and enabled by
+   * default starting in Kubernetes 1.38. On Kubernetes 1.36 and 1.37, enable it on the API server.
    *
    * @param shardSelector the shard selector expression, or {@code null} to clear
    * @return filtered resource
@@ -91,9 +91,9 @@ public interface Filterable<T> {
   /**
    * Sets the {@code shardSelector} list option propagated to subsequent list, watch
    * (including informer), and collection-delete requests, from a typed {@link ShardSelector}
-   * instead of a hand-written expression. This feature is in alpha version, introduced in
-   * Kubernetes version 1.36, and must be enabled with the {@code ShardedListAndWatch} feature
-   * gate on your API server.
+   * instead of a hand-written expression. The {@code ShardedListAndWatch} feature gate is beta
+   * and enabled by default starting in Kubernetes 1.38. On Kubernetes 1.36 and 1.37, enable it
+   * on the API server.
    *
    * @param shardSelector the shard selector, or {@code null} to clear
    * @return filtered resource
