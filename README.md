@@ -128,6 +128,8 @@ Config config = new ConfigBuilder().withMasterUrl("https://mymaster.com").build(
 KubernetesClient client = new KubernetesClientBuilder().withConfig(config).build();
 ```
 
+See [hybrid post-quantum TLS](doc/FAQ.md#how-do-i-use-hybrid-post-quantum-tls) for JDK requirements and handshake configuration.
+
 ###
 Using the DSL is the same for all resources.
 
