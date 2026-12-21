@@ -48,6 +48,8 @@ jobs:
         with:
           minikube version: v1.39.0
           kubernetes version: ${{ matrix.kubernetes }}
+          # Minikube's Docker runtime is incompatible with Kubernetes 1.38 (minikube#24017).
+          container runtime: ${{ startsWith(matrix.kubernetes, 'v1.38.') && 'containerd' || 'docker' }}
           github token: ${{ secrets.GITHUB_TOKEN }}
           start args: '--force'
       - name: Setup Java 17

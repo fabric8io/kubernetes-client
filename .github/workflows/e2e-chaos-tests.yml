@@ -42,7 +42,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kubernetes: [v1.38.0]
+        kubernetes: [v1.37.4]
         java-version: [17,21]
         http-client: [okhttp,jdk,jetty,vertx-4,vertx-5]
         chaos-test: ["network-delay.yaml", "network-loss.yaml", "network-duplicate.yaml"]
