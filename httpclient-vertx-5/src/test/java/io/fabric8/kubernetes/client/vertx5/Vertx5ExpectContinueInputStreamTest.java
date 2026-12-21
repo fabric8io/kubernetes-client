@@ -36,6 +36,7 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
@@ -148,40 +149,30 @@ class Vertx5ExpectContinueInputStreamTest {
   @Test
   @DisplayName("An interim 100 that never arrives does not prevent the body from being sent")
   void testInputStreamWithExpectContinueButNoInterimResponse() throws Exception {
-    byte[] data = new byte[256 * 1024]; // 256 KiB
-    int port = startRawServer(0);
-
-    try (HttpClient client = factory.newBuilder().build()) {
-      HttpRequest request = client.newHttpRequestBuilder()
-          .uri(URI.create("http://localhost:" + port + "/upload"))
-          .expectContinue()
-          .post("application/octet-stream", new ByteArrayInputStream(data), data.length)
-          .build();
-
-      // The server answers only after the whole body has been received, so a client
-      // that waits for a 100-continue that never comes times out instead of completing.
-      HttpResponse<String> response = client.sendAsync(request, String.class).get(20, TimeUnit.SECONDS);
-      assertThat(response.code()).isEqualTo(200);
-      assertThat(response.body()).isEqualTo("OK:" + data.length);
-    }
+    assertUploadWithInterimResponses(0);
   }
 
   @Test
   @DisplayName("A duplicated interim 100 response does not send the single-use body twice")
   void testInputStreamWithExpectContinueAndDuplicatedInterimResponse() throws Exception {
-    byte[] data = new byte[256 * 1024]; // 256 KiB
-    int port = startRawServer(2);
+    assertUploadWithInterimResponses(2);
+  }
 
-    try (HttpClient client = factory.newBuilder().build()) {
+  private void assertUploadWithInterimResponses(int interim100s) throws Exception {
+    byte[] data = new byte[256 * 1024]; // 256 KiB
+
+    try (ServerSocket serverSocket = new ServerSocket(0, 1, InetAddress.getLoopbackAddress());
+        HttpClient client = factory.newBuilder().build()) {
+      CompletableFuture<Void> serverCompletion = startRawServer(serverSocket, interim100s);
       HttpRequest request = client.newHttpRequestBuilder()
-          .uri(URI.create("http://localhost:" + port + "/upload"))
+          .uri(URI.create("http://localhost:" + serverSocket.getLocalPort() + "/upload"))
           .expectContinue()
           .post("application/octet-stream", new ByteArrayInputStream(data), data.length)
           .build();
 
-      // A second 100 firing the body write again used to fail the request with
-      // 'Request already complete' and trigger retries sending an already consumed stream.
-      HttpResponse<String> response = client.sendAsync(request, String.class).get(20, TimeUnit.SECONDS);
+      CompletableFuture<HttpResponse<String>> responseFuture = client.sendAsync(request, String.class);
+      serverCompletion.get(20, TimeUnit.SECONDS);
+      HttpResponse<String> response = responseFuture.get(20, TimeUnit.SECONDS);
       assertThat(response.code()).isEqualTo(200);
       assertThat(response.body()).isEqualTo("OK:" + data.length);
     }
@@ -193,26 +184,35 @@ class Vertx5ExpectContinueInputStreamTest {
    * sends the given number of {@code 100 Continue} interim responses before reading the body,
    * and answers {@code 200 OK:<body length>} only once the whole body has been received.
    *
+   * @param serverSocket socket listening for the request
    * @param interim100s number of 100 Continue interim responses to send (0, 1, 2, ...)
-   * @return the local port the server listens on
+   * @return completion of the server's handling of the request
    */
-  private static int startRawServer(int interim100s) throws Exception {
-    ServerSocket serverSocket = new ServerSocket(0, 1, InetAddress.getLoopbackAddress());
+  private static CompletableFuture<Void> startRawServer(ServerSocket serverSocket, int interim100s) {
+    CompletableFuture<Void> completion = new CompletableFuture<>();
     Thread serverThread = new Thread(() -> {
-      try (ServerSocket socket = serverSocket; Socket connection = socket.accept()) {
+      try (Socket connection = serverSocket.accept()) {
         connection.setSoTimeout(20_000);
         BufferedReader reader = new BufferedReader(
             new InputStreamReader(connection.getInputStream(), StandardCharsets.ISO_8859_1));
         String requestLine = reader.readLine();
         long contentLength = 0;
+        String expect = null;
         String header;
         while ((header = reader.readLine()) != null && !header.isEmpty()) {
           int colon = header.indexOf(':');
-          if (colon > 0 && header.substring(0, colon).trim().equalsIgnoreCase("Content-Length")) {
-            contentLength = Long.parseLong(header.substring(colon + 1).trim());
+          if (colon > 0) {
+            String name = header.substring(0, colon).trim();
+            String value = header.substring(colon + 1).trim();
+            if (name.equalsIgnoreCase("Content-Length")) {
+              contentLength = Long.parseLong(value);
+            } else if (name.equalsIgnoreCase("Expect")) {
+              expect = value;
+            }
           }
         }
         assertThat(requestLine).startsWith("POST");
+        assertThat(expect).as("Expect header").isEqualToIgnoringCase("100-continue");
         OutputStream out = connection.getOutputStream();
         for (int i = 0; i < interim100s; i++) {
           out.write("HTTP/1.1 100 Continue\r\n\r\n".getBytes(StandardCharsets.ISO_8859_1));
@@ -230,12 +230,14 @@ class Vertx5ExpectContinueInputStreamTest {
             + "\r\nConnection: close\r\n\r\n").getBytes(StandardCharsets.ISO_8859_1));
         out.write(body);
         out.flush();
-      } catch (Exception expectedOnClientDisconnect) {
-        // the client may close the connection once it has the response
+      } catch (Throwable failure) {
+        completion.completeExceptionally(failure);
+        return;
       }
+      completion.complete(null);
     });
     serverThread.setDaemon(true);
     serverThread.start();
-    return serverSocket.getLocalPort();
+    return completion;
   }
 }

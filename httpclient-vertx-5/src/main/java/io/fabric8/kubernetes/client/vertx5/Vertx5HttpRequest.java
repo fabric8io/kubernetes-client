@@ -93,7 +93,7 @@ class Vertx5HttpRequest {
                 resp.pause(); // Immediately pause to prevent body consumption before handlers are set
                 promise.complete(toFabricResponse(resp, consumer));
               })
-              .onFailure(promise::fail);
+              .onFailure(promise::tryFail);
 
           // Framing has to be set before the head is written: setChunked() throws once writeHead() has flushed it.
           prepareFraming(req, request.body());
