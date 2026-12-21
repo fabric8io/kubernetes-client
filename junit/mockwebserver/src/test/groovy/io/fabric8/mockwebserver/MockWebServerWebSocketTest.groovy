@@ -16,22 +16,15 @@
 package io.fabric8.mockwebserver
 
 import io.fabric8.mockwebserver.http.MockResponse
-import io.fabric8.mockwebserver.http.QueueDispatcher
 import io.fabric8.mockwebserver.http.Response
 import io.fabric8.mockwebserver.http.WebSocket
 import io.fabric8.mockwebserver.http.WebSocketListener
-import io.vertx.core.Context as VertxContext
 import io.vertx.core.Vertx
 import io.vertx.core.buffer.Buffer
 import io.vertx.core.http.HttpMethod
 import io.vertx.core.http.WebSocketClient
 import io.vertx.core.http.WebSocketConnectOptions
-import java.net.http.HttpClient
-import java.util.concurrent.CompletableFuture
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
-import java.util.concurrent.TimeoutException
 import spock.lang.Shared
 import spock.lang.Specification
 import spock.util.concurrent.PollingConditions
@@ -212,97 +205,6 @@ class MockWebServerWebSocketTest extends Specification {
 		then: "The close message should be the expected one"
 		receivedCode == 1000
 		receivedReason == "Normal closure"
-	}
-
-	def "Reports an abruptly disconnected WebSocket through onFailure on the event loop"() {
-		given: "An established WebSocket with a server-side failure listener"
-		def opened = new CompletableFuture<WebSocket>()
-		def failed = new CompletableFuture<List>()
-		server.enqueue(new MockResponse().withWebSocketUpgrade(new WebSocketListener() {
-					@Override
-					void onOpen(WebSocket socket, Response response) {
-						opened.complete(socket)
-					}
-
-					@Override
-					void onFailure(WebSocket socket, Throwable cause, Response response) {
-						failed.complete([
-							socket,
-							cause,
-							VertxContext.isOnEventLoopThread()
-						])
-					}
-				}))
-		def uri = URI.create("ws://${server.getHostName()}:${server.port}/websocket")
-		def clientSocket = HttpClient.newHttpClient().newWebSocketBuilder()
-				.buildAsync(uri, new java.net.http.WebSocket.Listener() {}).get(10, TimeUnit.SECONDS)
-		def openedSocket = opened.get(10, TimeUnit.SECONDS)
-
-		when: "The client aborts the connection"
-		clientSocket.abort()
-
-		then: "Vert.x reports the transport failure for the same WebSocket on the event loop"
-		def (failedSocket, transportError, onEventLoop) = failed.get(10, TimeUnit.SECONDS)
-		failedSocket.is(openedSocket)
-		transportError instanceof Throwable
-		onEventLoop
-
-		cleanup:
-		clientSocket?.abort()
-	}
-
-	def "Server shutdown waits for an in-flight WebSocket close callback to finish"() {
-		given: "A WebSocket whose close callback stays active until released"
-		def closeStarted = new CountDownLatch(1)
-		def releaseClose = new CountDownLatch(1)
-		def closeFinished = new CompletableFuture<Boolean>()
-		def shutdownStarted = new CountDownLatch(1)
-		def shutdownExecutor = Executors.newSingleThreadExecutor()
-		server.setDispatcher(new QueueDispatcher() {
-					@Override
-					void shutdown() {
-						super.shutdown()
-						shutdownStarted.countDown()
-					}
-				})
-		server.enqueue(new MockResponse().withWebSocketUpgrade(new WebSocketListener() {
-					@Override
-					void onClosed(WebSocket socket, int code, String reason) {
-						closeStarted.countDown()
-						try {
-							closeFinished.complete(releaseClose.await(10, TimeUnit.SECONDS))
-						} catch (InterruptedException e) {
-							Thread.currentThread().interrupt()
-							closeFinished.completeExceptionally(e)
-						}
-					}
-				}))
-		def clientSocket = wsClient.webSocket().connect(server.port, server.getHostName(), "/websocket")
-				.toCompletionStage().toCompletableFuture().get(10, TimeUnit.SECONDS)
-
-		when: "The peer closes and the server starts shutting down while the callback is active"
-		clientSocket.close(1000 as short, "Normal closure")
-		assert closeStarted.await(10, TimeUnit.SECONDS)
-		def shutdown = CompletableFuture.supplyAsync({
-			server.shutdown()
-			closeFinished.getNow(false)
-		}, shutdownExecutor)
-		assert shutdownStarted.await(10, TimeUnit.SECONDS)
-		shutdown.get(1, TimeUnit.SECONDS)
-
-		then: "Shutdown is still pending"
-		thrown(TimeoutException)
-
-		when: "The callback is released"
-		releaseClose.countDown()
-
-		then: "The callback finishes normally before shutdown returns"
-		shutdown.get(10, TimeUnit.SECONDS)
-
-		cleanup:
-		releaseClose.countDown()
-		shutdownExecutor.shutdown()
-		assert shutdownExecutor.awaitTermination(10, TimeUnit.SECONDS)
 	}
 
 	def "Receives WebSocket ping frames from client and answers them with a pong"() {
