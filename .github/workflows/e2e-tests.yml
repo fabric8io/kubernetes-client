@@ -72,6 +72,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Enable the containerd CRI plugin
+        if: startsWith(matrix.kubernetes, 'v1.38.')
+        run: |
+          sudo sed -Ei '/^[[:space:]]*disabled_plugins[[:space:]]*=/ { s/"cri"[[:space:]]*,[[:space:]]*//g; s/,[[:space:]]*"cri"//g; s/"cri"//g; }' /etc/containerd/config.toml
+          sudo systemctl restart containerd
       - name: Setup Minikube-Kubernetes
         uses: manusa/actions-setup-minikube@001b9f30165b2a875b835ec5183ced75b94bc269 # v2.19.0
         with:
