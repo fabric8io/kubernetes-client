@@ -3,6 +3,7 @@
 ### 8.1-SNAPSHOT
 
 #### Bugs
+* Fix #8273: (kubernetes-client-api) `CertUtils` falls back to the default KeyStore type when PKCS12 is not available, so the in-memory truststore can be built on JREs that do not load the SUN provider (such as FIPS images using BCFKS)
 * Fix #8253: Don't retry requests with a non-replayable InputStream body
 * Fix #7041: (crd-generator) Files to scan that don't exist, like Gradle's `build/classes/java/main` in a Kotlin-only project, are skipped with a warning instead of failing with "Not a class file, JAR file or directory". The Gradle build-script recipes only pass existing class directories
 * Fix #8103: informer indexes no longer keep entries for objects a custom `ItemStore` does not retain
