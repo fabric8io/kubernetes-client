@@ -15,45 +15,41 @@
  */
 package io.fabric8.kubernetes.client.utils.internal;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class SerialExecutorTest {
 
   @Test
-  void clearInterrupt() {
-    ExecutorService es = Executors.newSingleThreadExecutor();
-    SerialExecutor serialExecutor = new SerialExecutor(es);
-
-    CompletableFuture<Thread> future = new CompletableFuture<>();
-    serialExecutor.execute(() -> {
-      future.complete(Thread.currentThread());
-      while (!Thread.currentThread().isInterrupted()) {
-        try {
-          Thread.sleep(10);
-        } catch (InterruptedException e) {
-          Thread.currentThread().interrupt();
-        }
-      }
-      throw new RuntimeException();
+  @DisplayName("A failing task's interrupt flag is cleared before the next queued task runs")
+  void clearInterrupt() throws InterruptedException {
+    final RuntimeException failure = new RuntimeException();
+    final AtomicReference<Throwable> uncaught = new AtomicReference<>();
+    final AtomicReference<Boolean> interrupted = new AtomicReference<>();
+    final Thread worker = new Thread(() -> {
+      // A thread pool can clear the interrupt flag between tasks and hide a missing clear in SerialExecutor.
+      final SerialExecutor serialExecutor = new SerialExecutor(Runnable::run);
+      serialExecutor.execute(() -> {
+        serialExecutor.execute(() -> interrupted.set(Thread.currentThread().isInterrupted()));
+        Thread.currentThread().interrupt();
+        throw failure;
+      });
     });
-    CompletableFuture<Boolean> interrupted = new CompletableFuture<>();
-    serialExecutor.execute(() -> {
-      interrupted.complete(Thread.currentThread().isInterrupted());
-    });
+    worker.setUncaughtExceptionHandler((thread, error) -> uncaught.set(error));
+    worker.start();
+    worker.join();
 
-    Thread t = future.join();
-    t.interrupt(); // interrupt the first task
-    assertFalse(interrupted.join()); // make sure the second is not interrrupted
+    assertThat(uncaught).hasValue(failure);
+    assertThat(interrupted).hasValue(false);
   }
 
   @Test
