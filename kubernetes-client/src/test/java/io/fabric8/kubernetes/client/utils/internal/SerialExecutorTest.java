@@ -39,8 +39,8 @@ class SerialExecutorTest {
       // A thread pool can clear the interrupt flag between tasks and hide a missing clear in SerialExecutor.
       final SerialExecutor serialExecutor = new SerialExecutor(Runnable::run);
       serialExecutor.execute(() -> {
-        serialExecutor.execute(() -> interrupted.set(Thread.currentThread().isInterrupted()));
         Thread.currentThread().interrupt();
+        serialExecutor.execute(() -> interrupted.set(Thread.currentThread().isInterrupted()));
         throw failure;
       });
     });
