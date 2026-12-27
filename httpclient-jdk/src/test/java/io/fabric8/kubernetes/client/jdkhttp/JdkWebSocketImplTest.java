@@ -35,19 +35,19 @@ import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.Base64;
+import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.after;
-import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -56,49 +56,83 @@ class JdkWebSocketImplTest {
   private static final String WEBSOCKET_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
 
   private java.net.http.WebSocket jdkWebSocket;
+  private List<String> events;
+  private ManualTimer timer;
 
   @BeforeEach
   void setUp() {
+    events = new ArrayList<>();
+    timer = new ManualTimer(events);
     jdkWebSocket = mock(java.net.http.WebSocket.class);
-    when(jdkWebSocket.sendPing(any())).thenReturn(CompletableFuture.completedFuture(jdkWebSocket));
+    when(jdkWebSocket.sendPing(any())).thenAnswer(invocation -> {
+      events.add("ping");
+      return CompletableFuture.completedFuture(jdkWebSocket);
+    });
   }
 
   @Test
-  @DisplayName("With a ping interval, sends pings while open and stops once closed (the ping task doesn't outlive the socket)")
+  @DisplayName("With a ping interval, each tick sends a ping and only then arms the timer for the next one with the full interval, so pings keep a fixed delay after a stall instead of catching up")
+  void pingTickSendsPingThenArmsNextTimer() {
+    // Given
+    final JdkWebSocketImpl webSocket = new JdkWebSocketImpl(new WebSocket.Listener() {
+    }, Duration.ofSeconds(30), timer);
+    webSocket.onOpen(jdkWebSocket);
+    // When
+    timer.tick(0);
+    // Then
+    assertThat(events).containsExactly("arm 30000 ms", "ping", "arm 30000 ms");
+  }
+
+  @Test
+  @DisplayName("With a ping interval, closing cancels the pending ping timer, also after it was re-armed (the ping task doesn't outlive the socket)")
   void pingsStopOnClose() {
     // Given
     final JdkWebSocketImpl webSocket = new JdkWebSocketImpl(new WebSocket.Listener() {
-    }, Duration.ofMillis(10));
+    }, Duration.ofSeconds(30), timer);
     webSocket.onOpen(jdkWebSocket);
-    verify(jdkWebSocket, timeout(5000).atLeast(2)).sendPing(any());
+    timer.tick(0);
     // When
     webSocket.onClose(jdkWebSocket, 1000, "done");
-    clearInvocations(jdkWebSocket);
     // Then
-    verify(jdkWebSocket, after(200).atMost(1)).sendPing(any());
+    assertThat(timer.scheduled(1)).isCancelled();
   }
 
   @Test
-  @DisplayName("With a ping interval, stops sending pings after an error")
+  @DisplayName("With a ping interval, an error cancels the pending ping timer, also after it was re-armed")
   void pingsStopOnError() {
     // Given
     final JdkWebSocketImpl webSocket = new JdkWebSocketImpl(new WebSocket.Listener() {
-    }, Duration.ofMillis(10));
+    }, Duration.ofSeconds(30), timer);
     webSocket.onOpen(jdkWebSocket);
-    verify(jdkWebSocket, timeout(5000).atLeast(2)).sendPing(any());
+    timer.tick(0);
     // When
     webSocket.onError(jdkWebSocket, new Exception("broken"));
-    clearInvocations(jdkWebSocket);
     // Then
-    verify(jdkWebSocket, after(200).atMost(1)).sendPing(any());
+    assertThat(timer.scheduled(1)).isCancelled();
   }
 
   @Test
-  @DisplayName("Without a ping interval, sends no pings")
+  @DisplayName("With a ping interval, a tick that fires after the WebSocket closed neither pings nor arms another timer")
+  void pingTickAfterCloseStops() {
+    // Given
+    final JdkWebSocketImpl webSocket = new JdkWebSocketImpl(new WebSocket.Listener() {
+    }, Duration.ofSeconds(30), timer);
+    webSocket.onOpen(jdkWebSocket);
+    webSocket.onClose(jdkWebSocket, 1000, "done");
+    // When
+    timer.tick(0);
+    // Then
+    assertThat(events).containsExactly("arm 30000 ms");
+  }
+
+  @Test
+  @DisplayName("Without a ping interval, neither sends pings nor arms a ping timer")
   void noPingsWithoutInterval() {
+    // When
     new JdkWebSocketImpl(new WebSocket.Listener() {
-    }, null).onOpen(jdkWebSocket);
-    verify(jdkWebSocket, after(200).never()).sendPing(any());
+    }, null, timer).onOpen(jdkWebSocket);
+    // Then
+    assertThat(events).isEmpty();
   }
 
   @ParameterizedTest(name = "{0} is sent as {1}")
@@ -190,5 +224,38 @@ class JdkWebSocketImplTest {
       }
     }
     throw new IOException("Handshake request without Sec-WebSocket-Key");
+  }
+
+  /**
+   * Records each task the WebSocket arms instead of running it after the delay, so the test fires each tick itself.
+   */
+  private static final class ManualTimer implements JdkWebSocketImpl.Timer {
+
+    private final List<String> events;
+    private final List<Runnable> tasks = new ArrayList<>();
+    private final List<CompletableFuture<Void>> futures = new ArrayList<>();
+
+    private ManualTimer(List<String> events) {
+      this.events = events;
+    }
+
+    @Override
+    public Future<?> schedule(Runnable task, Duration delay) {
+      events.add("arm " + delay.toMillis() + " ms");
+      tasks.add(task);
+      final CompletableFuture<Void> future = new CompletableFuture<>();
+      futures.add(future);
+      return future;
+    }
+
+    /** Runs the task armed at {@code index}, as the delay running out would. */
+    void tick(int index) {
+      assertThat(tasks).as("armed ping timers").hasSizeGreaterThan(index);
+      tasks.get(index).run();
+    }
+
+    CompletableFuture<Void> scheduled(int index) {
+      return futures.get(index);
+    }
   }
 }

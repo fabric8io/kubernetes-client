@@ -15,7 +15,6 @@
  */
 package io.fabric8.crd.generator.approvaltests;
 
-import com.spun.util.tests.TestUtils;
 import io.fabric8.crd.generator.approvaltests.annotated.Annotated;
 import io.fabric8.crd.generator.approvaltests.complex.Complex;
 import io.fabric8.crd.generator.approvaltests.described.Described;
@@ -36,7 +35,6 @@ import io.fabric8.crdv2.generator.CRDGenerator;
 import io.fabric8.crdv2.generator.CRDInfo;
 import io.fabric8.kubernetes.client.CustomResource;
 import org.approvaltests.Approvals;
-import org.approvaltests.namer.StackTraceNamer;
 import org.approvaltests.writers.FileApprovalWriter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -89,7 +87,7 @@ class CRDGeneratorApprovalTest {
 
     Approvals.verify(
         new FileApprovalWriter(new File(result.get(expectedCrd).get(CRD_VERSION).getFilePath())),
-        new Namer(expectedCrd, CRD_VERSION));
+        Approvals.NAMES.withParameters(expectedCrd, CRD_VERSION));
   }
 
   static Stream<Arguments> crdApprovalTests() {
@@ -135,20 +133,6 @@ class CRDGeneratorApprovalTest {
     public TestCase(String expectedCrd, Class<? extends CustomResource<?, ?>>... crClasses) {
       this.expectedCrd = expectedCrd;
       this.crClasses = crClasses;
-    }
-  }
-
-  private static final class Namer extends StackTraceNamer {
-    private final String additionalInformation;
-
-    public Namer(String... parameters) {
-      super(TestUtils.getCurrentFileForMethod(0), null);
-      additionalInformation = String.join(".", parameters);
-    }
-
-    @Override
-    public String getApprovalName() {
-      return String.format("%s.approvalTest.%s", CRDGeneratorApprovalTest.class.getSimpleName(), additionalInformation);
     }
   }
 

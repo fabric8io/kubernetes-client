@@ -41,15 +41,13 @@ import io.fabric8.mockwebserver.MockWebServer;
 import io.fabric8.mockwebserver.http.Dispatcher;
 import io.fabric8.mockwebserver.http.MockResponse;
 import io.fabric8.mockwebserver.http.RecordedRequest;
-import org.awaitility.Awaitility;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.time.Duration;
-import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -60,6 +58,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  */
 @EnableKubeAPIServer
 class KubernetesValidationHookHandlingTest {
+
+  private static final String REJECTION_MESSAGE = "Ingress with annotation 'reject=true' is not allowed";
 
   @KubeConfig
   static String kubeConfig;
@@ -91,6 +91,7 @@ class KubernetesValidationHookHandlingTest {
   }
 
   @Test
+  @DisplayName("validating webhook admits an Ingress without the reject annotation")
   void validatingWebhookAllowsValidResource() {
     KubernetesClient client = new KubernetesClientBuilder().withConfig(Config.fromKubeconfig(kubeConfig)).build();
     applyConfig(client);
@@ -101,27 +102,15 @@ class KubernetesValidationHookHandlingTest {
   }
 
   @Test
+  @DisplayName("validating webhook rejects an Ingress annotated reject=true")
   void validatingWebhookRejectsInvalidResource() {
     KubernetesClient client = new KubernetesClientBuilder().withConfig(Config.fromKubeconfig(kubeConfig)).build();
     applyConfig(client);
+    NamespaceableResource<Ingress> invalid = client.resource(invalidIngress("invalid-ingress"));
 
-    // Webhook activation has a brief propagation delay after applyConfig; poll with a fresh
-    // resource name each attempt so a slipped-through create on an early poll does not
-    // shadow later attempts via AlreadyExists.
-    Awaitility.await()
-        .atMost(Duration.ofSeconds(30))
-        .pollInterval(Duration.ofMillis(200))
-        .untilAsserted(() -> {
-          Ingress invalid = invalidIngress("invalid-ingress-" + UUID.randomUUID());
-          NamespaceableResource<Ingress> ingressResource = client.resource(invalid);
-          try {
-            assertThatThrownBy(ingressResource::create)
-                .isInstanceOf(KubernetesClientException.class)
-                .hasMessageContaining("Ingress with annotation 'reject=true' is not allowed");
-          } finally {
-            client.resource(invalid).delete();
-          }
-        });
+    assertThatThrownBy(invalid::create)
+        .isInstanceOf(KubernetesClientException.class)
+        .hasMessageContaining("Ingress with annotation 'reject=true' is not allowed");
   }
 
   static MockResponse handleValidatingWebhook(RecordedRequest request) {
@@ -143,7 +132,7 @@ class KubernetesValidationHookHandlingTest {
             .withAllowed(false)
             .withStatus(new StatusBuilder()
                 .withCode(403)
-                .withMessage("Ingress with annotation 'reject=true' is not allowed")
+                .withMessage(REJECTION_MESSAGE)
                 .build())
             .withUid(admissionRequest.getUid())
             .endResponse()
@@ -169,6 +158,19 @@ class KubernetesValidationHookHandlingTest {
       client.resource(hook).serverSideApply();
     } catch (IOException e) {
       throw new RuntimeException(e);
+    }
+    WebhookServerTestUtils.awaitWebhookActive(() -> rejectsInvalidIngress(client));
+  }
+
+  private static boolean rejectsInvalidIngress(KubernetesClient client) {
+    try {
+      client.resource(invalidIngress("activation-probe")).dryRun().create();
+      return false;
+    } catch (KubernetesClientException e) {
+      if (e.getMessage().contains(REJECTION_MESSAGE)) {
+        return true;
+      }
+      throw e;
     }
   }
 

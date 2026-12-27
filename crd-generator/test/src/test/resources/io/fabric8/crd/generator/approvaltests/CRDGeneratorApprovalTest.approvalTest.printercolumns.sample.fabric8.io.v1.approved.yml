@@ -14,23 +14,18 @@ spec:
   - additionalPrinterColumns:
     - jsonPath: ".spec.deepLevel1.deepLevel2.fromLevel2"
       name: "FROMLEVEL2"
-      priority: 0
       type: "boolean"
     - jsonPath: ".spec.deepLevel1.fromLevel1"
       name: "FROMLEVEL1"
-      priority: 0
       type: "integer"
     - jsonPath: ".spec.deepLevel1.name"
       name: "NAME"
-      priority: 0
       type: "string"
     - jsonPath: ".spec.id"
       name: "ID"
-      priority: 0
       type: "string"
     - jsonPath: ".spec.since"
       name: "SINCE"
-      priority: 0
       type: "string"
     name: "v1alpha1"
     schema:

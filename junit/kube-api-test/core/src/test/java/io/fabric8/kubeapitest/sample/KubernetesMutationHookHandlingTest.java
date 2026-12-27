@@ -42,6 +42,7 @@ import io.fabric8.mockwebserver.http.RecordedRequest;
 import io.fabric8.zjsonpatch.JsonDiff;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.JsonNode;
 
@@ -50,6 +51,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Collections;
+import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -92,6 +94,7 @@ class KubernetesMutationHookHandlingTest {
   }
 
   @Test
+  @DisplayName("mutating webhook adds its label to a created Ingress")
   void handleMutatingWebhook() {
     KubernetesClient client = new KubernetesClientBuilder().withConfig(Config.fromKubeconfig(kubeConfig)).build();
     applyConfig(client);
@@ -139,6 +142,12 @@ class KubernetesMutationHookHandlingTest {
     } catch (IOException e) {
       throw new RuntimeException(e);
     }
+    WebhookServerTestUtils.awaitWebhookActive(() -> hasMutationLabel(client.resource(testIngress()).dryRun().create()));
+  }
+
+  private static boolean hasMutationLabel(Ingress ingress) {
+    Map<String, String> labels = ingress.getMetadata().getLabels();
+    return labels != null && "mutation".equals(labels.get("test"));
   }
 
   public static Ingress testIngress() {
