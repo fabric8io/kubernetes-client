@@ -55,7 +55,7 @@ public class JEnum extends AbstractJSONSchema2Pojo {
       final boolean isNullable, JsonNode defaultValue) {
     super(config, description, isNullable, defaultValue, null);
     this.type = AbstractJSONSchema2Pojo.sanitizeString(
-        type.substring(0, 1).toUpperCase() + type.substring(1));
+        type.substring(0, 1).toUpperCase(Locale.ROOT) + type.substring(1));
     this.underlyingType = underlyingType;
     //Tests assume order so let's use LinkedHashSet instead of just using Collectors.toSet()
     this.values = values.stream().map(JsonNode::asText).collect(Collectors.toCollection(LinkedHashSet::new));
