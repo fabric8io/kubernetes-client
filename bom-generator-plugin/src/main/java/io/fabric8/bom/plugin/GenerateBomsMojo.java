@@ -288,8 +288,9 @@ public class GenerateBomsMojo extends AbstractMojo {
         continue;
       }
 
-      // Skip pom-packaged modules (aggregator parents) - they don't produce deployable artifacts
-      if ("pom".equals(reactorProject.getPackaging())) {
+      // Omit aggregators and modules that opt out of deployment.
+      if ("pom".equals(reactorProject.getPackaging())
+          || Boolean.parseBoolean(reactorProject.getProperties().getProperty("maven.deploy.skip"))) {
         continue;
       }
 

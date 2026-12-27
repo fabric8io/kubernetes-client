@@ -133,7 +133,7 @@ public class JettyWebSocket implements WebSocket, Session.Listener {
   public void onWebSocketOpen(Session session) {
     this.webSocketSession = session;
     if (pingInterval != null) {
-      final CompletableFuture<?> pings = Utils.scheduleAtFixedRate(Runnable::run,
+      final CompletableFuture<?> pings = Utils.scheduleWithFixedDelay(Runnable::run,
           () -> session.sendPing(ByteBuffer.allocate(0), Callback.NOOP), pingInterval.toMillis(),
           pingInterval.toMillis(), TimeUnit.MILLISECONDS);
       terminated.whenComplete((v, t) -> pings.cancel(true));

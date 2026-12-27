@@ -21,13 +21,16 @@ import io.fabric8.kubernetes.api.model.admission.v1.AdmissionReview;
 import io.fabric8.kubernetes.client.utils.Serialization;
 import io.fabric8.mockwebserver.http.MockResponse;
 import io.fabric8.mockwebserver.http.RecordedRequest;
+import org.awaitility.Awaitility;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.Base64;
 import java.util.Objects;
+import java.util.function.BooleanSupplier;
 
 /**
  * Utility methods for webhook testing.
@@ -95,5 +98,23 @@ public final class WebhookServerTestUtils {
   public static String getEncodedCertificate(String certPath) throws IOException {
     String cert = Files.readString(Path.of(certPath), StandardCharsets.UTF_8);
     return Base64.getEncoder().encodeToString(cert.getBytes(StandardCharsets.UTF_8));
+  }
+
+  /**
+   * Waits until a just-registered admission webhook handles requests.
+   * <p>
+   * kube-apiserver reads webhook configurations from an informer cache that the configuration
+   * write reaches asynchronously, and it exposes no signal for when a configuration is active
+   * (the upstream e2e suite polls a marker request for the same reason). Once a probe sees the
+   * webhook, every later request does too, as long as the configuration is not changed.
+   *
+   * @param webhookHandled a side-effect-free (dry-run) request that returns true once the webhook handled it
+   */
+  public static void awaitWebhookActive(BooleanSupplier webhookHandled) {
+    Awaitility.await("webhook configuration active")
+        .atMost(Duration.ofSeconds(30))
+        .pollDelay(Duration.ZERO)
+        .pollInterval(Duration.ofMillis(50))
+        .until(webhookHandled::getAsBoolean);
   }
 }

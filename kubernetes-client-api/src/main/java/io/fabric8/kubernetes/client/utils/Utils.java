@@ -503,6 +503,25 @@ public class Utils {
    * Schedule a repeated task to run in the given {@link Executor} - which should run the task in a different thread as to not
    * hold the scheduling thread.
    * <p>
+   * Has the same general contract as
+   * {@link ScheduledThreadPoolExecutor#scheduleWithFixedDelay(Runnable, long, long, TimeUnit)}: unlike
+   * {@link #scheduleAtFixedRate(Executor, Runnable, long, long, TimeUnit)}, runs missed during a stall (a long GC pause, a busy
+   * scheduler) aren't caught up with back-to-back.
+   */
+  public static CompletableFuture<?> scheduleWithFixedDelay(Executor executor, Runnable command, long initialDelay,
+      long delay, TimeUnit unit) {
+    CompletableFuture<Void> completion = new CompletableFuture<>();
+    AtomicReference<ScheduledFuture<?>> currentScheduledFuture = new AtomicReference<>();
+    schedule(() -> CompletableFuture.runAsync(command, executor), initialDelay, unit, completion, () -> delay,
+        currentScheduledFuture);
+    completion.whenComplete((v, t) -> Optional.ofNullable(currentScheduledFuture.get()).ifPresent(s -> s.cancel(true)));
+    return completion;
+  }
+
+  /**
+   * Schedule a repeated task to run in the given {@link Executor} - which should run the task in a different thread as to not
+   * hold the scheduling thread.
+   * <p>
    *
    * @param nextDelay provides the relative next delay - that is the values are applied cumulatively to the initial start
    *        time. Supplying a fixed value produces a fixed rate.
@@ -512,14 +531,18 @@ public class Utils {
       LongSupplier nextDelay, TimeUnit unit) {
     AtomicReference<ScheduledFuture<?>> currentScheduledFuture = new AtomicReference<>();
     AtomicLong next = new AtomicLong(unit.convert(System.nanoTime(), TimeUnit.NANOSECONDS) + Math.max(0, initialDelay));
-    schedule(() -> CompletableFuture.runAsync(command, executor), initialDelay, unit, completion, nextDelay, next,
+    schedule(() -> CompletableFuture.runAsync(command, executor), initialDelay, unit, completion,
+        () -> next.addAndGet(nextDelay.getAsLong()) - unit.convert(System.nanoTime(), TimeUnit.NANOSECONDS),
         currentScheduledFuture);
     // remove on cancel is true, so this may proactively clean up
     completion.whenComplete((v, t) -> Optional.ofNullable(currentScheduledFuture.get()).ifPresent(s -> s.cancel(true)));
   }
 
+  /**
+   * @param delayAfterRun provides the delay before the next run, evaluated once the previous run completes
+   */
   private static void schedule(Supplier<CompletableFuture<?>> runner, long delay, TimeUnit unit,
-      CompletableFuture<?> completion, LongSupplier nextDelay, AtomicLong next,
+      CompletableFuture<?> completion, LongSupplier delayAfterRun,
       AtomicReference<ScheduledFuture<?>> currentScheduledFuture) {
     currentScheduledFuture.set(SHARED_SCHEDULER.schedule(() -> {
       if (completion.isDone()) {
@@ -530,8 +553,7 @@ public class Utils {
         if (t != null) {
           completion.completeExceptionally(t);
         } else if (!completion.isDone()) {
-          schedule(runner, next.addAndGet(nextDelay.getAsLong()) - unit.convert(System.nanoTime(), TimeUnit.NANOSECONDS),
-              unit, completion, nextDelay, next, currentScheduledFuture);
+          schedule(runner, delayAfterRun.getAsLong(), unit, completion, delayAfterRun, currentScheduledFuture);
         }
       });
     }, delay, unit));

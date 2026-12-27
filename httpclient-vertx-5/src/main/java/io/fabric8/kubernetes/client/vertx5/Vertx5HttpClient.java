@@ -110,7 +110,7 @@ public class Vertx5HttpClient<F extends io.fabric8.kubernetes.client.http.HttpCl
         .connect(options)
         .onSuccess(ws -> {
           final Vertx5WebSocket ret = new Vertx5WebSocket(ws, listener);
-          // before initHandlers, the listener's onOpen may close the WebSocket and Vert.x rejects a closeHandler once closed
+          // same order as the Vert.x 4 client, where a close in the listener's onOpen would make closeHandler throw
           if (builder.getWebsocketPingInterval() != null) {
             ret.startPings(vertx, builder.getWebsocketPingInterval());
           }

@@ -16,8 +16,11 @@
 package io.fabric8.kubernetes.client.mock;
 
 import io.fabric8.kubernetes.api.model.ConfigMapBuilder;
+import io.fabric8.kubernetes.api.model.coordination.v1.Lease;
 import io.fabric8.kubernetes.api.model.coordination.v1.LeaseBuilder;
 import io.fabric8.kubernetes.client.KubernetesClient;
+import io.fabric8.kubernetes.client.NamespacedKubernetesClient;
+import io.fabric8.kubernetes.client.RequestConfigBuilder;
 import io.fabric8.kubernetes.client.extended.leaderelection.LeaderCallbacks;
 import io.fabric8.kubernetes.client.extended.leaderelection.LeaderElectionConfigBuilder;
 import io.fabric8.kubernetes.client.extended.leaderelection.resourcelock.ConfigMapLock;
@@ -25,6 +28,9 @@ import io.fabric8.kubernetes.client.extended.leaderelection.resourcelock.LeaseLo
 import io.fabric8.kubernetes.client.extended.leaderelection.resourcelock.Lock;
 import io.fabric8.kubernetes.client.server.mock.EnableKubernetesMockClient;
 import io.fabric8.kubernetes.client.server.mock.KubernetesMockServer;
+import io.fabric8.kubernetes.client.utils.ImpersonatorInterceptor;
+import io.fabric8.mockwebserver.http.RecordedRequest;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
@@ -50,7 +56,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class LeaderElectionTest {
 
   KubernetesMockServer server;
-  KubernetesClient client;
+  NamespacedKubernetesClient client;
 
   @Test
   void singleLeaderConfigMapLockCreateTest() throws Exception {
@@ -186,6 +192,81 @@ class LeaderElectionTest {
     executorService.shutdownNow();
     assertTrue(executorService.awaitTermination(10, TimeUnit.SECONDS));
     assertFalse(startLeadingCalled.get(), "onStartLeading() must not be called when lock.update() fails with 409");
+  }
+
+  @Test
+  @DisplayName("Renewal requests keep the caller's request config impersonation")
+  void renewalRequestsKeepCallerImpersonation() throws Exception {
+    // Given
+    final String identity = "impersonated-leader";
+    // the first GET reports an expired lease held by someone else so the elector takes it over;
+    // later GETs report our own record so the renew loop takes the renewal path
+    server.expect()
+        .get()
+        .withPath("/apis/coordination.k8s.io/v1/namespaces/namespace/leases/name")
+        .andReturn(200, lease("someone-else", ZonedDateTime.now().minusYears(1)))
+        .once();
+    server.expect()
+        .get()
+        .withPath("/apis/coordination.k8s.io/v1/namespaces/namespace/leases/name")
+        .andReturn(200, lease(identity, ZonedDateTime.now()))
+        .always();
+    server.expect()
+        .patch()
+        .withPath("/apis/coordination.k8s.io/v1/namespaces/namespace/leases/name")
+        .andReturn(200, null)
+        .always();
+    final CountDownLatch leaderLatch = new CountDownLatch(1);
+    final ExecutorService executorService = Executors.newSingleThreadExecutor();
+    // When
+    final Future<?> leaderElectorTask = executorService.submit(() -> assertThrows(InterruptedException.class,
+        () -> client.withRequestConfig(new RequestConfigBuilder().withImpersonateUsername("imposter").build())
+            .call(c -> {
+              c.leaderElector()
+                  .withConfig(new LeaderElectionConfigBuilder()
+                      .withName("Impersonated renewal test")
+                      .withLeaseDuration(Duration.ofSeconds(15L))
+                      .withLock(new LeaseLock("namespace", "name", identity))
+                      .withRenewDeadline(Duration.ofSeconds(10L))
+                      .withRetryPeriod(Duration.ofMillis(100L))
+                      .withLeaderCallbacks(new LeaderCallbacks(
+                          leaderLatch::countDown,
+                          () -> {
+                          },
+                          newLeader -> {
+                          }))
+                      .build())
+                  .build()
+                  .run();
+              return null;
+            })));
+    assertTrue(leaderLatch.await(10, TimeUnit.SECONDS));
+    // Then - the acquisition and at least one renewal GET + PATCH must all be impersonated
+    await().atMost(10, TimeUnit.SECONDS).until(() -> server.getRequestCount() >= 4);
+    leaderElectorTask.cancel(true);
+    executorService.shutdownNow();
+    assertTrue(executorService.awaitTermination(10, TimeUnit.SECONDS));
+    for (int i = 0; i < 4; i++) {
+      final RecordedRequest request = server.takeRequest();
+      assertEquals("imposter", request.getHeader(ImpersonatorInterceptor.IMPERSONATE_USER),
+          "request " + i + " (" + request.getMethod() + " " + request.getPath() + ") must be impersonated");
+    }
+  }
+
+  private static Lease lease(String holderIdentity, ZonedDateTime renewTime) {
+    return new LeaseBuilder()
+        .withNewMetadata()
+        .withName("name")
+        .withResourceVersion("1")
+        .endMetadata()
+        .withNewSpec()
+        .withHolderIdentity(holderIdentity)
+        .withLeaseDurationSeconds(15)
+        .withAcquireTime(renewTime)
+        .withRenewTime(renewTime)
+        .withLeaseTransitions(0)
+        .endSpec()
+        .build();
   }
 
   static void testAndAssertSingleLeader(KubernetesClient client, String id, Lock lock) throws Exception {

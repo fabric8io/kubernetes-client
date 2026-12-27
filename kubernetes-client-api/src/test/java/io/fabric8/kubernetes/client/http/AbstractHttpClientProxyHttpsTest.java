@@ -171,8 +171,18 @@ public abstract class AbstractHttpClientProxyHttpsTest {
   }
 
   @Test
-  @DisplayName("Proxied HttpClient doesn't answer a 407 from the HTTPS server (e.g. through pods/proxy) with the proxy credentials, which would send them through the tunnel")
+  @DisplayName("Proxied HttpClient with other (non Basic) authorization doesn't answer a 407 from the HTTPS server (e.g. through pods/proxy) with it, which would send it through the tunnel")
   protected void proxyCredentialsAreNotSentThroughTunnelOnOrigin407() throws Exception {
+    assertProxyCredentialsAreNotSentThroughTunnelOnOrigin407("Other kind of auth");
+  }
+
+  @Test
+  @DisplayName("Proxied HttpClient with basic authorization doesn't answer a 407 from the HTTPS server (e.g. through pods/proxy) with it, which would send it through the tunnel")
+  protected void proxyBasicCredentialsAreNotSentThroughTunnelOnOrigin407() throws Exception {
+    assertProxyCredentialsAreNotSentThroughTunnelOnOrigin407(basicCredentials("auth", "cred"));
+  }
+
+  private void assertProxyCredentialsAreNotSentThroughTunnelOnOrigin407(String proxyAuthorization) throws Exception {
     final DefaultMockServer origin = new DefaultMockServer(true);
     origin.start();
     try (TunnelingProxy proxy = new TunnelingProxy(origin.getPort())) {
@@ -184,7 +194,7 @@ public abstract class AbstractHttpClientProxyHttpsTest {
       try (HttpClient client = getHttpClientFactory().newBuilder()
           .sslContext(null, SSLUtils.trustManagers(null, null, true, null, null))
           .proxyAddress(new InetSocketAddress(InetAddress.getLoopbackAddress(), proxy.getPort()))
-          .proxyAuthorization("Other kind of auth")
+          .proxyAuthorization(proxyAuthorization)
           .build()) {
         // When
         final HttpResponse<String> response = client
@@ -194,6 +204,10 @@ public abstract class AbstractHttpClientProxyHttpsTest {
         // Then
         assertThat(response.code()).isEqualTo(407);
       }
+      assertThat(proxy.getRequestHeads())
+          .as("the requests should have been tunneled through the proxy")
+          .isNotEmpty()
+          .allMatch(head -> head.startsWith("CONNECT "));
       final int requestCount = origin.getRequestCount();
       for (int i = 0; i < requestCount; i++) {
         assertThat(origin.takeRequest().getHeader(StandardHttpHeaders.PROXY_AUTHORIZATION))

@@ -89,44 +89,44 @@
 
     <!-- Core versions -->
     <sundrio.version>0.230.2</sundrio.version>
-    <okhttp.version>5.5.0</okhttp.version>
-    <jackson.version>3.2.3</jackson.version>
+    <okhttp.version>5.5.1</okhttp.version>
+    <jackson.version>3.3.0</jackson.version>
     <jackson.bundle.version>${jackson.version}</jackson.bundle.version>
     <!-- jackson-annotations is shared between Jackson 2.x and 3.x, uses 2.x groupId and major.minor versioning -->
-    <jackson.bundle.version.annotations>2.22</jackson.bundle.version.annotations>
+    <jackson.bundle.version.annotations>2.23</jackson.bundle.version.annotations>
     <!-- Jackson 2 for the internal openapi model generator/validator tooling (swagger-parser, swagger-request-validator) -->
-    <jackson2.version>2.22.4</jackson2.version>
-    <jetty.version>12.1.14</jetty.version>
-    <maven-core.version>3.10.0</maven-core.version>
+    <jackson2.version>2.23.0</jackson2.version>
+    <jetty.version>12.1.15</jetty.version>
+    <maven-core.version>3.10.2</maven-core.version>
     <maven-plugin-annotations.version>3.16.0</maven-plugin-annotations.version>
-    <vertx.version>5.2.1</vertx.version>
-    <vertx4.version>4.5.35</vertx4.version>
-    <jandex.version>3.6.0</jandex.version>
+    <vertx.version>5.2.3</vertx.version>
+    <vertx4.version>4.5.36</vertx4.version>
+    <jandex.version>3.6.1</jandex.version>
     <snakeyaml.version>3.2</snakeyaml.version>
     <snakeyaml.bundle.version>2.5</snakeyaml.bundle.version> <!-- Transitive Jackson -->
 
     <!-- API versions -->
     <jsr305.version>3.0.2</jsr305.version>
     <gradle-api.version>8.5</gradle-api.version>
-    <groovy-api.version>5.1.3</groovy-api.version>
+    <groovy-api.version>5.1.4</groovy-api.version>
 
     <!-- Testing versions -->
     <junit4.version>4.13.2</junit4.version>
-    <junit.version>5.14.4</junit.version>
+    <junit.version>5.14.5</junit.version>
     <assertj.core.version>3.27.7</assertj.core.version>
     <awaitility.version>4.3.0</awaitility.version>
-    <approvaltests.version>31.0.0</approvaltests.version>
-    <bouncycastle.version>1.86</bouncycastle.version>
+    <approvaltests.version>32.2.0</approvaltests.version>
+    <bouncycastle.version>1.87</bouncycastle.version>
     <bc-fips.version>2.1.3</bc-fips.version>
     <bcpkix-fips.version>2.1.13</bcpkix-fips.version>
-    <keycloak.version>26.8.1</keycloak.version><!-- Used by CRD Generator integration tests for verifications -->
+    <keycloak.version>26.8.2</keycloak.version><!-- Used by CRD Generator integration tests for verifications -->
     <jboss-logging.version>3.6.3.Final</jboss-logging.version><!-- Keycloak classes reference it; needed to introspect them -->
     <mockito.version>5.24.0</mockito.version>
     <!-- byte-buddy-agent is loaded as a startup -javaagent by surefire (see maven-surefire-plugin) to
          avoid Mockito's runtime self-attach. Keep this in sync with the byte-buddy-agent that mockito-core
          ${mockito.version} pulls transitively; a small skew is harmless since the agent only installs
          Instrumentation. -->
-    <byte-buddy.version>1.18.15-jdk5</byte-buddy.version>
+    <byte-buddy.version>1.18.17-jdk5</byte-buddy.version>
     <spock.version>2.4-groovy-5.0</spock.version>
 
     <conscrypt-openjdk-uber.bundle.version>1.4.2_1</conscrypt-openjdk-uber.bundle.version>
@@ -136,26 +136,26 @@
     <lombok.version>1.18.48</lombok.version>
     <commons-compress.version>1.28.0</commons-compress.version>
     <commons-io.version>2.22.0</commons-io.version> <!-- Required by Gradle Testing Toolkit -->
-    <guava.version>33.7.2-jre</guava.version> <!-- Required by Gradle Testing Toolkit -->
+    <guava.version>33.8.0-jre</guava.version> <!-- Required by Gradle Testing Toolkit -->
     <osgi.annotations.version>1.5.1</osgi.annotations.version>
     <jmustache.version>1.16</jmustache.version>
     <picocli.version>4.7.7</picocli.version>
     <swagger-request-validator-core.version>2.46.1</swagger-request-validator-core.version>
-    <swagger-parser.version>2.1.48</swagger-parser.version>
+    <swagger-parser.version>2.1.49</swagger-parser.version>
 
     <!-- Maven plugin versions -->
-    <buildnumber.plugin.version>3.3.1</buildnumber.plugin.version>
-    <exec.maven-plugin.version>3.6.4</exec.maven-plugin.version>
+    <buildnumber.plugin.version>3.4.0</buildnumber.plugin.version>
+    <exec.maven-plugin.version>3.8.0</exec.maven-plugin.version>
     <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
     <maven.bundle.plugin.version>6.2.0</maven.bundle.plugin.version>
-    <maven.buildhelper.plugin.version>3.6.2</maven.buildhelper.plugin.version>
+    <maven.buildhelper.plugin.version>3.9.0</maven.buildhelper.plugin.version>
     <maven.jar.plugin.version>3.5.1</maven.jar.plugin.version>
-    <maven.surefire.plugin.version>3.6.0</maven.surefire.plugin.version>
+    <maven.surefire.plugin.version>3.6.1</maven.surefire.plugin.version>
     <maven.resources.plugin.version>3.5.0</maven.resources.plugin.version>
     <maven.release.plugin.version>3.3.1</maven.release.plugin.version>
     <maven.javadoc.plugin.version>3.12.0</maven.javadoc.plugin.version>
     <maven.source.plugin.version>3.4.0</maven.source.plugin.version>
-    <maven.enforcer.plugin.version>3.6.3</maven.enforcer.plugin.version>
+    <maven.enforcer.plugin.version>3.7.0</maven.enforcer.plugin.version>
     <maven.deploy.plugin.version>3.2.0</maven.deploy.plugin.version>
     <maven.gpg.plugin.version>3.2.8</maven.gpg.plugin.version>
     <maven.antrun.plugin.version>3.2.0</maven.antrun.plugin.version>
@@ -166,12 +166,12 @@
     <maven.plugin.plugin.version>3.16.0</maven.plugin.plugin.version>
     <gmavenplus-plugin.version>5.1.0</gmavenplus-plugin.version>
     <gradle-api-maven-plugin.version>0.0.7</gradle-api-maven-plugin.version>
-    <jacoco-maven-plugin.version>0.8.15</jacoco-maven-plugin.version>
+    <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
     <jkube.version>1.20.0</jkube.version>
-    <sonar-maven-plugin.version>5.8.0.7211</sonar-maven-plugin.version>
+    <sonar-maven-plugin.version>5.9.0.7382</sonar-maven-plugin.version>
     <central-publishing-maven-plugin>0.12.0</central-publishing-maven-plugin>
     <properties.maven.plugin.version>1.0.0</properties.maven.plugin.version>
-    <spotless-maven-plugin.version>3.10.4</spotless-maven-plugin.version>
+    <spotless-maven-plugin.version>3.12.0</spotless-maven-plugin.version>
     <really-executable-jar-maven-plugin.version>2.1.1</really-executable-jar-maven-plugin.version>
 
     <!-- Other options -->

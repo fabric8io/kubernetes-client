@@ -3,12 +3,22 @@
 ### 8.1-SNAPSHOT
 
 #### Bugs
-* Fix #8022: (kubernetes-client-api) Client key algorithm is now detected from key material returned by kubeconfig exec credential plugins. Previously only static `client-key-data` / `client-key` entries ran `getKeyAlgorithm` (see #3535); exec-provided ECDSA keys left `clientKeyAlgo` unset so `CertUtils` defaulted to RSA and failed with `Invalid DER: object is not integer`
+* Fix #8253: Don't retry requests with a non-replayable InputStream body
 * Fix #7041: (crd-generator) Files to scan that don't exist, like Gradle's `build/classes/java/main` in a Kotlin-only project, are skipped with a warning instead of failing with "Not a class file, JAR file or directory". The Gradle build-script recipes only pass existing class directories
+* Fix #8022: (kubernetes-client-api) Client key algorithm is now detected from key material returned by kubeconfig exec credential plugins. Previously only static `client-key-data` / `client-key` entries ran `getKeyAlgorithm` (see #3535); exec-provided ECDSA keys left `clientKeyAlgo` unset so `CertUtils` defaulted to RSA and failed with `Invalid DER: object is not integer`
 * Fix #8103: informer indexes no longer keep entries for objects a custom `ItemStore` does not retain
+* Fix #8152: (httpclient-vertx, httpclient-vertx-5, httpclient-jetty, httpclient-jdk) WebSocket pings keep `Config#websocketPingInterval` between them after a stall, like OkHttp, instead of sending the missed ones back-to-back
 * Fix #8178: (kube-api-test) certificates in the kubeapitest directory are regenerated when they are expired, about to expire, unreadable or don't match their key files, instead of every test failing with `Kube API Server did not start properly`; the regeneration is also guarded by a lock file against concurrent test JVMs
 * Fix #8182: (kubernetes-client-api) `KubernetesResourceUtil.areLabelsValid` and `isValidKey` accept label keys with uppercase names (`example.com/MyKey`) or prefixes of up to 253 characters, and label values with uppercase, `_`, `.` or empty, like Kubernetes does
 * Fix #8195: (kubernetes-client-api) `KubernetesResourceUtil.sanitizeName` no longer fails on empty names and produces valid names regardless of the default locale
+* Fix #8197: (httpclient-jdk) when an HTTP proxy refuses to open the tunnel for an HTTPS request with a 407, the caller gets a response with that status instead of failing with `NullPointerException: Cannot invoke "AsyncBody.done()" because "asyncBody" is null`
+* Fix #8203: (httpclient-jdk) WebSockets close with 1000, or 1008 for codes like the 1002 of a protocol error, instead of failing with `IllegalArgumentException: statusCode` ("Queued close did not succeed") when a listener, like the watch, echoes a code the JDK can't send, such as the 1006 of a dropped connection
+* Fix #8208: (kubernetes-client-api) leader election bounds each renewal and release request by the remaining renew deadline, anchored to the start of the last successful lock attempt, disables retries for those requests and no longer counts responses arriving past the deadline as renewals; the release attempted on stop is bounded by a separate renew-deadline window, so a transient error during it skips the release
+* Fix #8237: (kubernetes-model-common) `Jackson2JdkTypesModule` keeps writing `Locale` map keys as `zh_TW_#Hant` and reading `und` as the root locale with Jackson 3.2.4 and 3.3
+* Fix #8239: (crd-generator) `org.w3c.dom.Node` properties keep the schema that accepts any value on Jackson 3.3, which describes them as strings
+* Fix #8255: (crd-generator) printer columns without an explicit priority no longer get `priority: 0`, the Kubernetes default the API server drops, so a server-side apply of the generated CRD by another field manager no longer conflicts on `.spec.versions`
+* Fix #8264: (httpclient-vertx) WebSockets with per-message or per-frame compression enabled through `VertxHttpClientFactory.additionalConfig` connect again with Vert.x 4.5.35 or later, instead of never completing with `maxAllocation : -2147483137 (expected: >= 0)` logged
+* Fix #8284: (bom-generator-plugin) Both Kubernetes client BOMs now exclude modules that set `maven.deploy.skip` to `true`
 
 #### Improvements
 * Fix #8180: (kubernetes-client-api) Optimized `Utils.convertSystemPropertyNameToEnvVar`.
@@ -17,16 +27,59 @@
 
 #### Dependency Upgrade
 * Fix #8150: bump baremetal-operator/apis from 0.13.0 to 0.14.1
+* Fix #8224: bump cert-manager from 1.21.2 to 1.21.3
+* Fix #8200: bump cluster-api from 1.14.2 to 1.14.3
+* Fix #8240: bump cluster-api from 1.14.3 to 1.14.4
 * Fix #8150: bump cluster-api-provider-metal3 from 1.14.0 to 1.14.1
+* Fix #8200: bump cluster-api-provider-metal3 from 1.14.1 to 1.14.2
+* Fix #8240: bump controller-runtime from 0.25.1 to 0.25.2
+* Fix #8240: bump gateway-api from 1.6.2 to 1.7.0
+* Fix #8240: bump k8s.io/api from 0.37.0 to 0.37.2
+* Fix #8240: bump k8s.io/apiextensions-apiserver from 0.37.0 to 0.37.2
+* Fix #8240: bump k8s.io/apimachinery from 0.37.0 to 0.37.2
+* Fix #8240: bump k8s.io/autoscaler/vertical-pod-autoscaler from 1.7.1 to 1.8.1
+* Fix #8240: bump k8s.io/client-go from 0.37.0 to 0.37.2
+* Fix #8240: bump k8s.io/cloud-provider from 0.37.0 to 0.37.2
+* Fix #8240: bump k8s.io/csi-translation-lib from 0.37.0 to 0.37.2
+* Fix #8240: bump k8s.io/kube-scheduler from 0.37.0 to 0.37.2
+* Fix #8240: bump k8s.io/metrics from 0.37.0 to 0.37.2
+* Fix #8240: bump k8s.io/mount-utils from 0.37.0 to 0.37.2
+* Fix #8240: bump kustomize/api from 0.21.1 to 0.21.3
 * Fix #8147: bump ovn-kubernetes/go-controller from a68ef49 to 5ff49b3 (module moved from `github.com/ovn-org` to `github.com/ovn-kubernetes`)
+* Fix #8216: bump ovn-kubernetes/go-controller from 5ff49b3 to b17ddc4
 * Fix #8192: bump volcano.sh/apis from 1.15.2 to 1.16.0
 
 #### New Features
+* Fix #8111: Allow configuring the minimum watch lifetime per informer with `SharedIndexInformer#minWatchTimeout(Duration)`
 * Fix #8147: (open-virtual-networking) DSL support for `ClusterNetworkConnect`, `ClusterUserDefinedNetwork`, `RouteAdvertisements` and `VTEP` (`k8s.ovn.org/v1`)
 * Fix #8192: (volcano) DSL support for `NamespaceQueue` (`scheduling.volcano.sh/v1beta1`)
 
 #### _**Note**_: Breaking changes
+* Fix #8240: (gateway-api) Experimental `SessionPersistence` field `cookieConfig` renamed to `cookie`, and `sessionName` replaced by `CookieConfig.name` and the new `header` (`HeaderConfig`)
 * Fix #8147: (open-virtual-networking) `Layer2Config` field `ipamLifecycle` replaced by `ipam` (`IPAMConfig`, the lifecycle moves to `ipam.lifecycle`)
+
+### 7.9.1 (2026-12-14)
+
+#### Bugs
+* Fix #8152: (httpclient-vertx, httpclient-vertx-5, httpclient-jdk) WebSockets send a ping every `Config#websocketPingInterval` (30s by default), like OkHttp already did, so load balancers that close idle connections no longer drop quiet watches
+* Fix #8264: (httpclient-vertx) WebSockets connect on Vert.x 4.5.35 or later when per-message or per-frame compression is enabled through `VertxHttpClientFactory.additionalConfig`.
+* Fix #8105: requests hanging when a retry action, retry decision, or response cleanup throws an exception.
+* Fix #8197: (httpclient-jdk) when an HTTP proxy refuses to open the tunnel for an HTTPS request with a 407, the caller gets a response with that status instead of failing with `NullPointerException: Cannot invoke "AsyncBody.done()" because "asyncBody" is null`
+* Fix #8203: (httpclient-jdk) WebSockets close with 1000, or 1008 for codes like the 1002 of a protocol error, instead of failing with `IllegalArgumentException: statusCode` ("Queued close did not succeed") when a listener, like the watch, echoes a code the JDK can't send, such as the 1006 of a dropped connection
+* Fix #8139: (httpclient-okhttp) WebSockets answer the server's Close frame even when the listener doesn't, so port forwarding and custom listeners release the connection instead of waiting for the server to drop it
+* Fix #6779: (httpclient-jetty, httpclient-vertx, httpclient-vertx-5) A proxy password containing a colon, or a proxy URL with a user and no password, is now used to authenticate with the proxy, instead of falling back to a `Proxy-Authorization` request header that HTTPS requests carry through the proxy tunnel to the API server
+* Fix #6779: A proxy username configured without a password is sent with an empty password instead of `null`, and a proxy URL with a user and no password as `user:` instead of `user` (RFC 7617)
+* Fix #8134: (httpclient-vertx) Proxy credentials that aren't `Basic user:password` are only added as a `Proxy-Authorization` header to the requests an HTTP proxy reads. HTTPS and WSS requests, WebSockets that Vert.x tunnels, and requests through a SOCKS proxy carried them to the API server
+* Fix #8134: (httpclient-vertx-5) Proxy credentials that aren't `Basic user:password` are sent to the HTTP proxy by Vert.x, on the CONNECT too, so HTTPS and WebSocket requests through a proxy that requires them work, and they no longer reach the API server
+* Fix #8134: (httpclient-okhttp) A 407 from the API server (through `pods/proxy` for example) is no longer answered with the proxy credentials, which went through the proxy tunnel to it, and credentials the proxy rejected aren't sent again
+* Fix #8134: (httpclient-jetty) Proxy credentials that aren't `Basic user:password` are only added as a `Proxy-Authorization` header to the plain HTTP requests and WebSocket upgrades an HTTP proxy reads. HTTPS and WSS requests, and requests through a SOCKS proxy, carried them to the API server
+* Fix #8278: (httpclient-jetty) A 407 from the API server (through `pods/proxy` for example) is no longer answered with the `Basic` proxy credentials, which went through the proxy tunnel to it. Only a 407 from the proxy is answered, like Jetty 12 does
+
+#### Dependency Upgrade
+* Fix #8197: bump Vert.x 4 from 4.5.31 to 4.5.36 (CVE-2026-102467)
+* Fix #8197: bump okhttp.version from 5.4.0 to 5.5.1
+* Fix #8247: bump Vert.x 5 from 5.1.5 to 5.2.3 to bring security fixes into the 7.9 patch release. Vert.x 5.1.10 addresses CVE-2026-102476, CVE-2026-102479, and CVE-2026-102467. The upgrade also includes the WebSocket decompression overflow fix introduced in 5.2.2 (eclipse-vertx/vert.x#6452) and the buffer and HTTP/2 security fixes in Netty 4.2.20.Final.
+* Fix #8197: bump Jackson from 2.21.4 to 2.21.9
 
 ### 8.0.0 (2026-09-24)
 

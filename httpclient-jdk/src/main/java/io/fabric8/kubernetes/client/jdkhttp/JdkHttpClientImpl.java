@@ -251,7 +251,15 @@ public class JdkHttpClientImpl extends StandardHttpClient<JdkHttpClientImpl, Jdk
     BodyHandler<AsyncBody> handlerAdapter = new BodyHandlerAdapter(subscriber, handler);
 
     return this.getHttpClient().sendAsync(requestBuilder(request).build(), handlerAdapter)
-        .thenApply(r -> new JdkHttpResponseImpl<>(r, r.body()));
+        .thenApply(r -> {
+          AsyncBody body = r.body();
+          if (body == null) {
+            // For a 407 a proxy answers to a CONNECT, the JDK applies no body handler and returns a null body
+            subscriber.onComplete();
+            body = subscriber;
+          }
+          return new JdkHttpResponseImpl<>(r, body);
+        });
   }
 
   java.net.http.HttpRequest.Builder requestBuilder(StandardHttpRequest request) {

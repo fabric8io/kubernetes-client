@@ -62,6 +62,16 @@ public class LeaderElectionConfig {
     return leaderCallbacks;
   }
 
+  /**
+   * Whether the lease is released when the elector stops leading.
+   * <p>
+   * The release is attempted before {@link LeaderCallbacks#onStopLeading()} runs and is bounded
+   * by its own renew-deadline window, so with the release enabled a stalled release can delay
+   * the callback and extend leadership past the renew deadline by up to one additional renew
+   * deadline.
+   *
+   * @return whether the lease is released on stop
+   */
   public boolean isReleaseOnCancel() {
     return releaseOnCancel;
   }
