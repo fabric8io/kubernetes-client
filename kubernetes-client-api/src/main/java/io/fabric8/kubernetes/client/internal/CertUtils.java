@@ -116,7 +116,7 @@ public class CertUtils {
           // could be that the store type is not writable, rather than some elaborate check for read-only
           // we'll simply try again with a well supported type
           pemInputStream.reset();
-          KeyStore writableStore = KeyStore.getInstance("PKCS12");
+          KeyStore writableStore = newWritableTrustStore();
           try {
             writableStore.load(null, null); // initialize the instance
           } catch (NoSuchAlgorithmException | CertificateException | IOException e1) {
@@ -131,6 +131,20 @@ public class CertUtils {
       }
     }
     return trustStore;
+  }
+
+  private static KeyStore newWritableTrustStore() throws KeyStoreException {
+    try {
+      return KeyStore.getInstance("PKCS12");
+    } catch (KeyStoreException e) {
+      // some runtimes don't register PKCS12, e.g. FIPS JREs that don't load the SUN provider and only offer BCFKS
+      final String defaultType = KeyStore.getDefaultType();
+      if ("PKCS12".equalsIgnoreCase(defaultType)) {
+        throw e;
+      }
+      logger.debug("PKCS12 KeyStore is not available, using the default KeyStore type {}", defaultType, e);
+      return KeyStore.getInstance(defaultType);
+    }
   }
 
   public static KeyStore createKeyStore(InputStream certInputStream, InputStream keyInputStream, String clientKeyAlgo,
