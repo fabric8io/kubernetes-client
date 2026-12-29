@@ -35,7 +35,15 @@
   "packageRules": [
     {
       "matchManagers": ["maven"],
-      "reviewers": ["oscerd", "rohanKanojia", "manusa"]
+      "reviewers": ["oscerd", "rohanKanojia", "manusa", "ash-thakur-rh"]
+    },
+    {
+      "description": "Parent POMs at the repository's 999-SNAPSHOT version are resolved from the checkout",
+      "matchManagers": ["maven"],
+      "matchDepTypes": ["parent"],
+      "matchPackageNames": ["io.fabric8:*", "io.fabric8.kubernetes:*"],
+      "matchCurrentValue": "999-SNAPSHOT",
+      "enabled": false
     },
     {
       "description": "httpclient-vertx (4.x) and httpclient-vertx-5 (5.x) each stay on their own major",
