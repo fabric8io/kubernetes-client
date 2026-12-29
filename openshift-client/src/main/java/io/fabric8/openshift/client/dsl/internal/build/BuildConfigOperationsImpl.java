@@ -155,8 +155,6 @@ public class BuildConfigOperationsImpl
       throw new IllegalArgumentException("Can't instantiate binary build from the specified file. The file does not exists");
     }
     try (InputStream is = new FileInputStream(file)) {
-      // Use a length to prevent chunked encoding with OkHttp, which in turn
-      // doesn't work with 'Expect: 100-continue' negotiation with the OpenShift API server
       logger.debug("Uploading archive file \"{}\" as binary input for the build ...", file.getAbsolutePath());
       return submitToApiServer(is, file.length());
     } catch (IOException e) {
@@ -253,9 +251,11 @@ public class BuildConfigOperationsImpl
 
   protected Build submitToApiServer(InputStream inputStream, long contentLength) {
     try {
+      // The Expect: 100-continue handshake let OpenShift validate the request before upload.
+      // Sending the body immediately avoids stalls when a proxy drops the interim response.
+      // With OkHttp and Jetty, this can send the archive before the client receives a 401 or 403.
       HttpRequest.Builder requestBuilder = this.httpClient.newHttpRequestBuilder()
           .post("application/octet-stream", inputStream, contentLength)
-          .expectContinue()
           .timeout(getOperationContext().getTimeout(), getOperationContext().getTimeoutUnit())
           .uri(getQueryParameters());
       return waitForResult(handleResponse(this.httpClient, requestBuilder, new TypeReference<Build>() {
