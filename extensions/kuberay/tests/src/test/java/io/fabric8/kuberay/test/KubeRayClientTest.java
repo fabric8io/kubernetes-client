@@ -16,10 +16,13 @@
 package io.fabric8.kuberay.test;
 
 import io.fabric8.kuberay.api.model.v1.RayClusterBuilder;
+import io.fabric8.kuberay.api.model.v1.RayClusterSpec;
+import io.fabric8.kuberay.api.model.v1.RayClusterSpecBuilder;
 import io.fabric8.kuberay.api.model.v1.RayJob;
 import io.fabric8.kuberay.api.model.v1.RayJobBuilder;
 import io.fabric8.kuberay.api.model.v1.RayServiceBuilder;
 import io.fabric8.kuberay.client.KubeRayClient;
+import io.fabric8.kubernetes.api.model.PodTemplateSpec;
 import io.fabric8.kubernetes.api.model.PodTemplateSpecBuilder;
 import io.fabric8.kubernetes.client.Watch;
 import io.fabric8.kubernetes.client.Watcher;
@@ -36,15 +39,17 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @EnableKubernetesMockClient(https = false, crud = true)
 class KubeRayClientTest {
+  private static final String RAY_VERSION = "2.50.0";
+
   KubeRayClient client;
   KubernetesMockServer server;
 
   @Test
-  @DisplayName("RayCluster listings use the ray.io/v1 endpoint and only include clusters in the requested namespace")
+  @DisplayName("RayCluster listings preserve head and worker pod templates in the requested namespace")
   void listClusters() throws InterruptedException {
     var cluster = new RayClusterBuilder()
         .withNewMetadata().withName("training").endMetadata()
-        .withNewSpec().withRayVersion("2.50.0").endSpec()
+        .withSpec(clusterSpec())
         .build();
     client.rayClusters().inNamespace("team-a").resource(cluster).create();
     client.rayClusters().inNamespace("team-b").resource(cluster).create();
@@ -54,37 +59,35 @@ class KubeRayClientTest {
     assertThat(server.getLastRequest().getPath()).isEqualTo("/apis/ray.io/v1/namespaces/team-a/rayclusters");
     assertThat(clusters.getItems()).singleElement().satisfies(item -> {
       assertThat(item.getMetadata().getNamespace()).isEqualTo("team-a");
-      assertThat(item.getSpec().getRayVersion()).isEqualTo("2.50.0");
+      assertThat(item.getSpec().getRayVersion()).isEqualTo(RAY_VERSION);
+      assertThat(item.getSpec().getHeadGroupSpec().getTemplate()).isEqualTo(podTemplate("ray-head"));
+      assertThat(item.getSpec().getWorkerGroupSpecs()).singleElement().satisfies(worker -> {
+        assertThat(worker.getGroupName()).isEqualTo("workers");
+        assertThat(worker.getTemplate()).isEqualTo(podTemplate("ray-worker"));
+      });
     });
   }
 
   @Test
   @DisplayName("RayJob creation and retrieval preserve the entrypoint and the Kubernetes submitter pod template")
   void createJob() throws InterruptedException {
-    var template = new PodTemplateSpecBuilder()
-        .withNewSpec().addNewContainer().withName("submitter").withImage("rayproject/ray:2.50.0").endContainer().endSpec()
-        .build();
-    var job = new RayJobBuilder()
-        .withNewMetadata().withName("train").endMetadata()
-        .withNewSpec().withEntrypoint("python train.py").withSubmitterPodTemplate(template).endSpec()
-        .build();
-
     var jobs = client.rayJobs().inNamespace("team-a");
-    jobs.resource(job).create();
+    jobs.resource(newJob()).create();
 
     assertThat(server.getLastRequest().getPath()).isEqualTo("/apis/ray.io/v1/namespaces/team-a/rayjobs");
     RayJob result = jobs.withName("train").get();
     assertThat(result.getApiVersion()).isEqualTo("ray.io/v1");
     assertThat(result.getKind()).isEqualTo("RayJob");
     assertThat(result.getSpec().getEntrypoint()).isEqualTo("python train.py");
-    assertThat(result.getSpec().getSubmitterPodTemplate()).isEqualTo(template);
+    assertThat(result.getSpec().getRayClusterSpec()).isEqualTo(clusterSpec());
+    assertThat(result.getSpec().getSubmitterPodTemplate()).isEqualTo(podTemplate("submitter"));
   }
 
   @Test
   @DisplayName("A RayJob watch delivers typed status updates")
   void watchJob() throws Exception {
     var jobs = client.rayJobs().inNamespace("team-a");
-    jobs.resource(new RayJobBuilder().withNewMetadata().withName("train").endMetadata().build()).create();
+    jobs.resource(newJob()).create();
     var job = jobs.withName("train");
     var updated = new CompletableFuture<RayJob>();
     try (Watch ignored = job.watch(new Watcher<>() {
@@ -112,14 +115,45 @@ class KubeRayClientTest {
     var services = client.rayServices().inNamespace("team-a");
     var service = new RayServiceBuilder()
         .withNewMetadata().withName("serve").endMetadata()
-        .withNewSpec().withNewRayClusterConfig().withRayVersion("2.50.0").endRayClusterConfig().endSpec()
+        .withNewSpec().withRayClusterConfig(clusterSpec()).endSpec()
         .build();
 
     var created = services.resource(service).create();
 
     assertThat(server.getLastRequest().getPath()).isEqualTo("/apis/ray.io/v1/namespaces/team-a/rayservices");
-    assertThat(created.getSpec().getRayClusterConfig().getRayVersion()).isEqualTo("2.50.0");
+    assertThat(created.getSpec().getRayClusterConfig()).isEqualTo(clusterSpec());
     assertThat(services.withName("serve").delete()).hasSize(1);
     assertThat(services.withName("serve").get()).isNull();
+  }
+
+  private static RayJob newJob() {
+    return new RayJobBuilder()
+        .withNewMetadata().withName("train").endMetadata()
+        .withNewSpec()
+        .withEntrypoint("python train.py")
+        .withRayClusterSpec(clusterSpec())
+        .withSubmitterPodTemplate(podTemplate("submitter"))
+        .endSpec()
+        .build();
+  }
+
+  private static RayClusterSpec clusterSpec() {
+    return new RayClusterSpecBuilder()
+        .withRayVersion(RAY_VERSION)
+        .withNewHeadGroupSpec().withTemplate(podTemplate("ray-head")).endHeadGroupSpec()
+        .addNewWorkerGroupSpec()
+        .withGroupName("workers")
+        .withReplicas(1).withMinReplicas(1).withMaxReplicas(1)
+        .withTemplate(podTemplate("ray-worker"))
+        .endWorkerGroupSpec()
+        .build();
+  }
+
+  private static PodTemplateSpec podTemplate(String name) {
+    return new PodTemplateSpecBuilder()
+        .withNewSpec()
+        .addNewContainer().withName(name).withImage("rayproject/ray:" + RAY_VERSION).endContainer()
+        .endSpec()
+        .build();
   }
 }
