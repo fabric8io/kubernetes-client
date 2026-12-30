@@ -47,10 +47,10 @@ import java.security.UnrecoverableKeyException;
 import java.security.cert.Certificate;
 import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
-import java.time.LocalTime;
-import java.time.temporal.ChronoUnit;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 import java.util.function.BooleanSupplier;
+import java.util.function.LongSupplier;
 
 import javax.net.ssl.KeyManager;
 import javax.net.ssl.KeyManagerFactory;
@@ -69,6 +69,23 @@ public class ProcessReadinessChecker {
   public static final int POLLING_INTERVAL = 200;
 
   private static final char[] EMPTY_PASSWORD = new char[0];
+
+  private final LongSupplier nanoTime;
+  private final Sleeper sleeper;
+
+  @FunctionalInterface
+  interface Sleeper {
+    void sleep(long millis) throws InterruptedException;
+  }
+
+  public ProcessReadinessChecker() {
+    this(System::nanoTime, Thread::sleep);
+  }
+
+  ProcessReadinessChecker(LongSupplier nanoTime, Sleeper sleeper) {
+    this.nanoTime = nanoTime;
+    this.sleeper = sleeper;
+  }
 
   public void waitUntilDefaultNamespaceAvailable(int apiServerPort, BinaryManager binaryManager,
       CertManager certManager, KubeAPIServerConfig config, int timeoutMillis) {
@@ -149,10 +166,11 @@ public class ProcessReadinessChecker {
         abortCheck);
   }
 
-  private static void pollWithTimeout(BooleanSupplier predicate, String processName,
+  private void pollWithTimeout(BooleanSupplier predicate, String processName,
       int timeoutMillis, BooleanSupplier abortCheck) {
+    final long timeoutNanos = TimeUnit.MILLISECONDS.toNanos(timeoutMillis);
+    final long startedAt = nanoTime.getAsLong();
     try {
-      LocalTime startedAt = LocalTime.now();
       while (true) {
         // abortCheck is consulted before the (potentially slow, network-bound) predicate so an
         // already-dead child process does not burn another HTTP-timeout window before throwing.
@@ -162,10 +180,10 @@ public class ProcessReadinessChecker {
         if (predicate.getAsBoolean()) {
           return;
         }
-        if (LocalTime.now().isAfter(startedAt.plus(timeoutMillis, ChronoUnit.MILLIS))) {
+        if (nanoTime.getAsLong() - startedAt > timeoutNanos) {
           throw new KubeAPITestException(processName + " did not start properly");
         }
-        Thread.sleep(POLLING_INTERVAL);
+        sleeper.sleep(POLLING_INTERVAL);
       }
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
