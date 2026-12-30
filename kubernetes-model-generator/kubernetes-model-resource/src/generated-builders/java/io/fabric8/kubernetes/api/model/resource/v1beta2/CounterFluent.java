@@ -1,6 +1,7 @@
 package io.fabric8.kubernetes.api.model.resource.v1beta2;
 
 import io.fabric8.kubernetes.api.builder.BaseFluent;
+import io.fabric8.kubernetes.api.builder.Nested;
 import io.fabric8.kubernetes.api.model.Quantity;
 import java.lang.Object;
 import java.lang.String;
@@ -9,6 +10,7 @@ import java.lang.SuppressWarnings;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * Generated
@@ -17,6 +19,7 @@ import java.util.Objects;
 public class CounterFluent<A extends io.fabric8.kubernetes.api.model.resource.v1beta2.CounterFluent<A>> extends BaseFluent<A>{
 
   private Map<String,Object> additionalProperties;
+  private CapacityRequestPolicyBuilder consumptionPolicy;
   private Quantity value;
 
   public CounterFluent() {
@@ -46,12 +49,29 @@ public class CounterFluent<A extends io.fabric8.kubernetes.api.model.resource.v1
     return (A) this;
   }
   
+  public CapacityRequestPolicy buildConsumptionPolicy() {
+    return this.consumptionPolicy != null ? this.consumptionPolicy.build() : null;
+  }
+  
   protected void copyInstance(Counter instance) {
     instance = instance != null ? instance : new Counter();
     if (instance != null) {
+        this.withConsumptionPolicy(instance.getConsumptionPolicy());
         this.withValue(instance.getValue());
         this.withAdditionalProperties(instance.getAdditionalProperties());
     }
+  }
+  
+  public ConsumptionPolicyNested<A> editConsumptionPolicy() {
+    return this.withNewConsumptionPolicyLike(Optional.ofNullable(this.buildConsumptionPolicy()).orElse(null));
+  }
+  
+  public ConsumptionPolicyNested<A> editOrNewConsumptionPolicy() {
+    return this.withNewConsumptionPolicyLike(Optional.ofNullable(this.buildConsumptionPolicy()).orElse(new CapacityRequestPolicyBuilder().build()));
+  }
+  
+  public ConsumptionPolicyNested<A> editOrNewConsumptionPolicyLike(CapacityRequestPolicy item) {
+    return this.withNewConsumptionPolicyLike(Optional.ofNullable(this.buildConsumptionPolicy()).orElse(item));
   }
   
   public boolean equals(Object o) {
@@ -65,6 +85,9 @@ public class CounterFluent<A extends io.fabric8.kubernetes.api.model.resource.v1
       return false;
     }
     CounterFluent that = (CounterFluent) o;
+    if (!(Objects.equals(consumptionPolicy, that.consumptionPolicy))) {
+      return false;
+    }
     if (!(Objects.equals(value, that.value))) {
       return false;
     }
@@ -86,12 +109,16 @@ public class CounterFluent<A extends io.fabric8.kubernetes.api.model.resource.v1
     return this.additionalProperties != null;
   }
   
+  public boolean hasConsumptionPolicy() {
+    return this.consumptionPolicy != null;
+  }
+  
   public boolean hasValue() {
     return this.value != null;
   }
   
   public int hashCode() {
-    return Objects.hash(value, additionalProperties);
+    return Objects.hash(consumptionPolicy, value, additionalProperties);
   }
   
   public A removeFromAdditionalProperties(String key) {
@@ -121,6 +148,11 @@ public class CounterFluent<A extends io.fabric8.kubernetes.api.model.resource.v1
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("{");
+    if (!(consumptionPolicy == null)) {
+        sb.append("consumptionPolicy:");
+        sb.append(consumptionPolicy);
+        sb.append(",");
+    }
     if (!(value == null)) {
         sb.append("value:");
         sb.append(value);
@@ -143,6 +175,26 @@ public class CounterFluent<A extends io.fabric8.kubernetes.api.model.resource.v1
     return (A) this;
   }
   
+  public A withConsumptionPolicy(CapacityRequestPolicy consumptionPolicy) {
+    this._visitables.remove("consumptionPolicy");
+    if (consumptionPolicy != null) {
+        this.consumptionPolicy = new CapacityRequestPolicyBuilder(consumptionPolicy);
+        this._visitables.get("consumptionPolicy").add(this.consumptionPolicy);
+    } else {
+        this.consumptionPolicy = null;
+        this._visitables.get("consumptionPolicy").remove(this.consumptionPolicy);
+    }
+    return (A) this;
+  }
+  
+  public ConsumptionPolicyNested<A> withNewConsumptionPolicy() {
+    return new ConsumptionPolicyNested(null);
+  }
+  
+  public ConsumptionPolicyNested<A> withNewConsumptionPolicyLike(CapacityRequestPolicy item) {
+    return new ConsumptionPolicyNested(item);
+  }
+  
   public A withNewValue(String amount) {
     return (A) this.withValue(new Quantity(amount));
   }
@@ -155,5 +207,21 @@ public class CounterFluent<A extends io.fabric8.kubernetes.api.model.resource.v1
     this.value = value;
     return (A) this;
   }
+  public class ConsumptionPolicyNested<N> extends CapacityRequestPolicyFluent<ConsumptionPolicyNested<N>> implements Nested<N>{
   
+    CapacityRequestPolicyBuilder builder;
+  
+    ConsumptionPolicyNested(CapacityRequestPolicy item) {
+      this.builder = new CapacityRequestPolicyBuilder(this, item);
+    }
+  
+    public N and() {
+      return (N) CounterFluent.this.withConsumptionPolicy(builder.build());
+    }
+    
+    public N endConsumptionPolicy() {
+      return and();
+    }
+    
+  }
 }

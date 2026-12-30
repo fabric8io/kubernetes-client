@@ -43,6 +43,7 @@ import tools.jackson.databind.annotation.JsonDeserialize;
     "progressDeadlineSeconds",
     "replicas",
     "revisionHistoryLimit",
+    "scheduling",
     "selector",
     "strategy",
     "template"
@@ -82,6 +83,8 @@ public class DeploymentSpec implements Editable<DeploymentSpecBuilder>, Kubernet
     private Integer replicas;
     @JsonProperty("revisionHistoryLimit")
     private Integer revisionHistoryLimit;
+    @JsonProperty("scheduling")
+    private DeploymentSchedulingConfiguration scheduling;
     @JsonProperty("selector")
     private LabelSelector selector;
     @JsonProperty("strategy")
@@ -97,20 +100,21 @@ public class DeploymentSpec implements Editable<DeploymentSpecBuilder>, Kubernet
     public DeploymentSpec() {
     }
 
-    public DeploymentSpec(Integer minReadySeconds, Boolean paused, Integer progressDeadlineSeconds, Integer replicas, Integer revisionHistoryLimit, LabelSelector selector, DeploymentStrategy strategy, PodTemplateSpec template) {
+    public DeploymentSpec(Integer minReadySeconds, Boolean paused, Integer progressDeadlineSeconds, Integer replicas, Integer revisionHistoryLimit, DeploymentSchedulingConfiguration scheduling, LabelSelector selector, DeploymentStrategy strategy, PodTemplateSpec template) {
         super();
         this.minReadySeconds = minReadySeconds;
         this.paused = paused;
         this.progressDeadlineSeconds = progressDeadlineSeconds;
         this.replicas = replicas;
         this.revisionHistoryLimit = revisionHistoryLimit;
+        this.scheduling = scheduling;
         this.selector = selector;
         this.strategy = strategy;
         this.template = template;
     }
 
     /**
-     * Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+     * minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
      */
     @JsonProperty("minReadySeconds")
     public Integer getMinReadySeconds() {
@@ -118,7 +122,7 @@ public class DeploymentSpec implements Editable<DeploymentSpecBuilder>, Kubernet
     }
 
     /**
-     * Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+     * minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
      */
     @JsonProperty("minReadySeconds")
     public void setMinReadySeconds(Integer minReadySeconds) {
@@ -126,7 +130,7 @@ public class DeploymentSpec implements Editable<DeploymentSpecBuilder>, Kubernet
     }
 
     /**
-     * Indicates that the deployment is paused.
+     * paused indicates that the deployment is paused.
      */
     @JsonProperty("paused")
     public Boolean getPaused() {
@@ -134,7 +138,7 @@ public class DeploymentSpec implements Editable<DeploymentSpecBuilder>, Kubernet
     }
 
     /**
-     * Indicates that the deployment is paused.
+     * paused indicates that the deployment is paused.
      */
     @JsonProperty("paused")
     public void setPaused(Boolean paused) {
@@ -142,7 +146,7 @@ public class DeploymentSpec implements Editable<DeploymentSpecBuilder>, Kubernet
     }
 
     /**
-     * The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+     * progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
      */
     @JsonProperty("progressDeadlineSeconds")
     public Integer getProgressDeadlineSeconds() {
@@ -150,7 +154,7 @@ public class DeploymentSpec implements Editable<DeploymentSpecBuilder>, Kubernet
     }
 
     /**
-     * The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+     * progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
      */
     @JsonProperty("progressDeadlineSeconds")
     public void setProgressDeadlineSeconds(Integer progressDeadlineSeconds) {
@@ -158,7 +162,7 @@ public class DeploymentSpec implements Editable<DeploymentSpecBuilder>, Kubernet
     }
 
     /**
-     * Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+     * replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
      */
     @JsonProperty("replicas")
     public Integer getReplicas() {
@@ -166,7 +170,7 @@ public class DeploymentSpec implements Editable<DeploymentSpecBuilder>, Kubernet
     }
 
     /**
-     * Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+     * replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
      */
     @JsonProperty("replicas")
     public void setReplicas(Integer replicas) {
@@ -174,7 +178,7 @@ public class DeploymentSpec implements Editable<DeploymentSpecBuilder>, Kubernet
     }
 
     /**
-     * The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+     * revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
      */
     @JsonProperty("revisionHistoryLimit")
     public Integer getRevisionHistoryLimit() {
@@ -182,11 +186,27 @@ public class DeploymentSpec implements Editable<DeploymentSpecBuilder>, Kubernet
     }
 
     /**
-     * The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+     * revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
      */
     @JsonProperty("revisionHistoryLimit")
     public void setRevisionHistoryLimit(Integer revisionHistoryLimit) {
         this.revisionHistoryLimit = revisionHistoryLimit;
+    }
+
+    /**
+     * DeploymentSpec is the specification of the desired behavior of the Deployment.
+     */
+    @JsonProperty("scheduling")
+    public DeploymentSchedulingConfiguration getScheduling() {
+        return scheduling;
+    }
+
+    /**
+     * DeploymentSpec is the specification of the desired behavior of the Deployment.
+     */
+    @JsonProperty("scheduling")
+    public void setScheduling(DeploymentSchedulingConfiguration scheduling) {
+        this.scheduling = scheduling;
     }
 
     /**

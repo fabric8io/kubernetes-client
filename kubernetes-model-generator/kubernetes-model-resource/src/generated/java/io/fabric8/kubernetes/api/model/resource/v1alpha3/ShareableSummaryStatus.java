@@ -93,7 +93,7 @@ public class ShareableSummaryStatus implements Editable<ShareableSummaryStatusBu
     }
 
     /**
-     * Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+     * capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
      */
     @JsonProperty("capacity")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -102,7 +102,7 @@ public class ShareableSummaryStatus implements Editable<ShareableSummaryStatusBu
     }
 
     /**
-     * Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+     * capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
      */
     @JsonProperty("capacity")
     public void setCapacity(List<ShareableCapacityStatus> capacity) {
@@ -110,7 +110,7 @@ public class ShareableSummaryStatus implements Editable<ShareableSummaryStatusBu
     }
 
     /**
-     * FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+     * fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
      */
     @JsonProperty("fullyAvailableDevices")
     public Integer getFullyAvailableDevices() {
@@ -118,7 +118,7 @@ public class ShareableSummaryStatus implements Editable<ShareableSummaryStatusBu
     }
 
     /**
-     * FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+     * fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
      */
     @JsonProperty("fullyAvailableDevices")
     public void setFullyAvailableDevices(Integer fullyAvailableDevices) {
@@ -126,7 +126,7 @@ public class ShareableSummaryStatus implements Editable<ShareableSummaryStatusBu
     }
 
     /**
-     * PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+     * partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
      */
     @JsonProperty("partiallyAvailableDevices")
     public Integer getPartiallyAvailableDevices() {
@@ -134,7 +134,7 @@ public class ShareableSummaryStatus implements Editable<ShareableSummaryStatusBu
     }
 
     /**
-     * PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+     * partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
      */
     @JsonProperty("partiallyAvailableDevices")
     public void setPartiallyAvailableDevices(Integer partiallyAvailableDevices) {

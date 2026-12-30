@@ -25,7 +25,7 @@ public class NodeRuntimeHandlerFeaturesBuilder extends NodeRuntimeHandlerFeature
   }
 
   public NodeRuntimeHandlerFeatures build() {
-    NodeRuntimeHandlerFeatures buildable = new NodeRuntimeHandlerFeatures(fluent.getRecursiveReadOnlyMounts(), fluent.getUserNamespaces());
+    NodeRuntimeHandlerFeatures buildable = new NodeRuntimeHandlerFeatures(fluent.getCgroupNamespaces(), fluent.getRecursiveReadOnlyMounts(), fluent.getUserNamespaces());
     buildable.setAdditionalProperties(fluent.getAdditionalProperties());
     return buildable;
   }

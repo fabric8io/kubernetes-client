@@ -89,7 +89,7 @@ public class ClusterTrustBundleProjection implements Editable<ClusterTrustBundle
     }
 
     /**
-     * Select a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
+     * name selects a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
      */
     @JsonProperty("name")
     public String getName() {
@@ -97,7 +97,7 @@ public class ClusterTrustBundleProjection implements Editable<ClusterTrustBundle
     }
 
     /**
-     * Select a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
+     * name selects a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -105,7 +105,7 @@ public class ClusterTrustBundleProjection implements Editable<ClusterTrustBundle
     }
 
     /**
-     * If true, don't block pod startup if the referenced ClusterTrustBundle(s) aren't available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
+     * optional indicates that if true, don't block pod startup if the referenced ClusterTrustBundle(s) aren't available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
      */
     @JsonProperty("optional")
     public Boolean getOptional() {
@@ -113,7 +113,7 @@ public class ClusterTrustBundleProjection implements Editable<ClusterTrustBundle
     }
 
     /**
-     * If true, don't block pod startup if the referenced ClusterTrustBundle(s) aren't available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
+     * optional indicates that if true, don't block pod startup if the referenced ClusterTrustBundle(s) aren't available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
      */
     @JsonProperty("optional")
     public void setOptional(Boolean optional) {
@@ -121,7 +121,7 @@ public class ClusterTrustBundleProjection implements Editable<ClusterTrustBundle
     }
 
     /**
-     * Relative path from the volume root to write the bundle.
+     * path is the relative path from the volume root to write the bundle.
      */
     @JsonProperty("path")
     public String getPath() {
@@ -129,7 +129,7 @@ public class ClusterTrustBundleProjection implements Editable<ClusterTrustBundle
     }
 
     /**
-     * Relative path from the volume root to write the bundle.
+     * path is the relative path from the volume root to write the bundle.
      */
     @JsonProperty("path")
     public void setPath(String path) {
@@ -137,7 +137,7 @@ public class ClusterTrustBundleProjection implements Editable<ClusterTrustBundle
     }
 
     /**
-     * Select all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
+     * signerName selects all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
      */
     @JsonProperty("signerName")
     public String getSignerName() {
@@ -145,7 +145,7 @@ public class ClusterTrustBundleProjection implements Editable<ClusterTrustBundle
     }
 
     /**
-     * Select all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
+     * signerName selects all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
      */
     @JsonProperty("signerName")
     public void setSignerName(String signerName) {
@@ -153,7 +153,7 @@ public class ClusterTrustBundleProjection implements Editable<ClusterTrustBundle
     }
 
     /**
-     * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+     * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
      */
     @JsonProperty("user")
     public Long getUser() {
@@ -161,7 +161,7 @@ public class ClusterTrustBundleProjection implements Editable<ClusterTrustBundle
     }
 
     /**
-     * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+     * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
      */
     @JsonProperty("user")
     public void setUser(Long user) {

@@ -61,7 +61,7 @@ public class PortworxVolumeSource implements Editable<PortworxVolumeSourceBuilde
     }
 
     /**
-     * fSType represents the filesystem type to mount Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs". Implicitly inferred to be "ext4" if unspecified.
+     * fsType represents the filesystem type to mount Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs". Implicitly inferred to be "ext4" if unspecified.
      */
     @JsonProperty("fsType")
     public String getFsType() {
@@ -69,7 +69,7 @@ public class PortworxVolumeSource implements Editable<PortworxVolumeSourceBuilde
     }
 
     /**
-     * fSType represents the filesystem type to mount Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs". Implicitly inferred to be "ext4" if unspecified.
+     * fsType represents the filesystem type to mount Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs". Implicitly inferred to be "ext4" if unspecified.
      */
     @JsonProperty("fsType")
     public void setFsType(String fsType) {

@@ -94,7 +94,7 @@ public class ResourceClaimConsumerReference implements Editable<ResourceClaimCon
     }
 
     /**
-     * APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+     * apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
      */
     @JsonProperty("apiGroup")
     public String getApiGroup() {
@@ -102,7 +102,7 @@ public class ResourceClaimConsumerReference implements Editable<ResourceClaimCon
     }
 
     /**
-     * APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+     * apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
      */
     @JsonProperty("apiGroup")
     public void setApiGroup(String apiGroup) {
@@ -110,7 +110,7 @@ public class ResourceClaimConsumerReference implements Editable<ResourceClaimCon
     }
 
     /**
-     * Name is the name of resource being referenced.
+     * name is the name of resource being referenced.
      */
     @JsonProperty("name")
     public String getName() {
@@ -118,7 +118,7 @@ public class ResourceClaimConsumerReference implements Editable<ResourceClaimCon
     }
 
     /**
-     * Name is the name of resource being referenced.
+     * name is the name of resource being referenced.
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -126,7 +126,7 @@ public class ResourceClaimConsumerReference implements Editable<ResourceClaimCon
     }
 
     /**
-     * Resource is the type of resource being referenced, for example "pods".
+     * resource is the type of resource being referenced, for example "pods".
      */
     @JsonProperty("resource")
     public String getResource() {
@@ -134,7 +134,7 @@ public class ResourceClaimConsumerReference implements Editable<ResourceClaimCon
     }
 
     /**
-     * Resource is the type of resource being referenced, for example "pods".
+     * resource is the type of resource being referenced, for example "pods".
      */
     @JsonProperty("resource")
     public void setResource(String resource) {
@@ -142,7 +142,7 @@ public class ResourceClaimConsumerReference implements Editable<ResourceClaimCon
     }
 
     /**
-     * UID identifies exactly one incarnation of the resource.
+     * uid identifies exactly one incarnation of the resource.
      */
     @JsonProperty("uid")
     public String getUid() {
@@ -150,7 +150,7 @@ public class ResourceClaimConsumerReference implements Editable<ResourceClaimCon
     }
 
     /**
-     * UID identifies exactly one incarnation of the resource.
+     * uid identifies exactly one incarnation of the resource.
      */
     @JsonProperty("uid")
     public void setUid(String uid) {

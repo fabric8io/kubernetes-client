@@ -57,6 +57,13 @@
               <settings combine.self="append">
                 <schemas>
                   <schema>${project.basedir}/../openapi/schemas/kubernetes-1.30.9.json</schema>
+                  <!--
+                    Keep resource.k8s.io/v1beta1 models for Kubernetes 1.37 and earlier.
+                    This schema also includes v1, v1beta2, and v1alpha3. The latest schema wins on
+                    overlaps, but definitions it drops from those versions still generate from this pin.
+                    When updating to Kubernetes 1.39, check those versions for removed definitions.
+                  -->
+                  <schema>${project.basedir}/../openapi/schemas/kubernetes-1.37.0.json</schema>
                   <schema>${openapi.schema.kubernetes-latest}</schema>
                 </schemas>
                 <packageMappings combine.self="append">

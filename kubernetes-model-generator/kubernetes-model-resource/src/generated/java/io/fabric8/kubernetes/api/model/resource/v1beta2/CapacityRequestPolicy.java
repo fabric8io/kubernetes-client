@@ -36,7 +36,7 @@ import lombok.experimental.Accessors;
 import tools.jackson.databind.annotation.JsonDeserialize;
 
 /**
- * CapacityRequestPolicy defines how requests consume device capacity.<br><p> <br><p> Must not set more than one ValidRequestValues.
+ * CapacityRequestPolicy defines how requests consume device capacity and how devices consume counters.<br><p> <br><p> It is used by DeviceCapacity.RequestPolicy and Counter.ConsumptionPolicy. For counter consumption, capacity means the available counter value, and a request means the device's required counter amount. Both use the same default selection, rounding and range arithmetic, including the DRAFractionalCapacityRange feature gate and the rules described by CapacityRequestPolicyRange.<br><p> <br><p> Must not set more than one ValidRequestValues.
  */
 @JsonDeserialize(using = tools.jackson.databind.ValueDeserializer.None.class)
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -94,7 +94,7 @@ public class CapacityRequestPolicy implements Editable<CapacityRequestPolicyBuil
     }
 
     /**
-     * CapacityRequestPolicy defines how requests consume device capacity.<br><p> <br><p> Must not set more than one ValidRequestValues.
+     * CapacityRequestPolicy defines how requests consume device capacity and how devices consume counters.<br><p> <br><p> It is used by DeviceCapacity.RequestPolicy and Counter.ConsumptionPolicy. For counter consumption, capacity means the available counter value, and a request means the device's required counter amount. Both use the same default selection, rounding and range arithmetic, including the DRAFractionalCapacityRange feature gate and the rules described by CapacityRequestPolicyRange.<br><p> <br><p> Must not set more than one ValidRequestValues.
      */
     @JsonProperty("default")
     public Quantity getDefault() {
@@ -102,7 +102,7 @@ public class CapacityRequestPolicy implements Editable<CapacityRequestPolicyBuil
     }
 
     /**
-     * CapacityRequestPolicy defines how requests consume device capacity.<br><p> <br><p> Must not set more than one ValidRequestValues.
+     * CapacityRequestPolicy defines how requests consume device capacity and how devices consume counters.<br><p> <br><p> It is used by DeviceCapacity.RequestPolicy and Counter.ConsumptionPolicy. For counter consumption, capacity means the available counter value, and a request means the device's required counter amount. Both use the same default selection, rounding and range arithmetic, including the DRAFractionalCapacityRange feature gate and the rules described by CapacityRequestPolicyRange.<br><p> <br><p> Must not set more than one ValidRequestValues.
      */
     @JsonProperty("default")
     public void setDefault(Quantity _default) {
@@ -110,7 +110,7 @@ public class CapacityRequestPolicy implements Editable<CapacityRequestPolicyBuil
     }
 
     /**
-     * CapacityRequestPolicy defines how requests consume device capacity.<br><p> <br><p> Must not set more than one ValidRequestValues.
+     * CapacityRequestPolicy defines how requests consume device capacity and how devices consume counters.<br><p> <br><p> It is used by DeviceCapacity.RequestPolicy and Counter.ConsumptionPolicy. For counter consumption, capacity means the available counter value, and a request means the device's required counter amount. Both use the same default selection, rounding and range arithmetic, including the DRAFractionalCapacityRange feature gate and the rules described by CapacityRequestPolicyRange.<br><p> <br><p> Must not set more than one ValidRequestValues.
      */
     @JsonProperty("validRange")
     public CapacityRequestPolicyRange getValidRange() {
@@ -118,7 +118,7 @@ public class CapacityRequestPolicy implements Editable<CapacityRequestPolicyBuil
     }
 
     /**
-     * CapacityRequestPolicy defines how requests consume device capacity.<br><p> <br><p> Must not set more than one ValidRequestValues.
+     * CapacityRequestPolicy defines how requests consume device capacity and how devices consume counters.<br><p> <br><p> It is used by DeviceCapacity.RequestPolicy and Counter.ConsumptionPolicy. For counter consumption, capacity means the available counter value, and a request means the device's required counter amount. Both use the same default selection, rounding and range arithmetic, including the DRAFractionalCapacityRange feature gate and the rules described by CapacityRequestPolicyRange.<br><p> <br><p> Must not set more than one ValidRequestValues.
      */
     @JsonProperty("validRange")
     public void setValidRange(CapacityRequestPolicyRange validRange) {
@@ -126,7 +126,7 @@ public class CapacityRequestPolicy implements Editable<CapacityRequestPolicyBuil
     }
 
     /**
-     * ValidValues defines a set of acceptable quantity values in consuming requests.<br><p> <br><p> Must not contain more than 10 entries. Must be sorted in ascending order.<br><p> <br><p> If this field is set, Default must be defined and it must be included in ValidValues list.<br><p> <br><p> If the requested amount does not match any valid value but smaller than some valid values, the scheduler calculates the smallest valid value that is greater than or equal to the request. That is: min(ceil(requestedValue) ∈ validValues), where requestedValue ≤ max(validValues).<br><p> <br><p> If the requested amount exceeds all valid values, the request violates the policy, and this device cannot be allocated.
+     * validValues defines a set of acceptable quantity values in consuming requests.<br><p> <br><p> Must not contain more than 10 entries. Must be sorted in ascending order.<br><p> <br><p> If this field is set, Default must be defined and it must be included in ValidValues list.<br><p> <br><p> If the requested amount does not match any valid value but smaller than some valid values, the scheduler calculates the smallest valid value that is greater than or equal to the request. That is: min(ceil(requestedValue) ∈ validValues), where requestedValue ≤ max(validValues).<br><p> <br><p> If the requested amount exceeds all valid values, the request violates the policy, and this device cannot be allocated.
      */
     @JsonProperty("validValues")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -135,7 +135,7 @@ public class CapacityRequestPolicy implements Editable<CapacityRequestPolicyBuil
     }
 
     /**
-     * ValidValues defines a set of acceptable quantity values in consuming requests.<br><p> <br><p> Must not contain more than 10 entries. Must be sorted in ascending order.<br><p> <br><p> If this field is set, Default must be defined and it must be included in ValidValues list.<br><p> <br><p> If the requested amount does not match any valid value but smaller than some valid values, the scheduler calculates the smallest valid value that is greater than or equal to the request. That is: min(ceil(requestedValue) ∈ validValues), where requestedValue ≤ max(validValues).<br><p> <br><p> If the requested amount exceeds all valid values, the request violates the policy, and this device cannot be allocated.
+     * validValues defines a set of acceptable quantity values in consuming requests.<br><p> <br><p> Must not contain more than 10 entries. Must be sorted in ascending order.<br><p> <br><p> If this field is set, Default must be defined and it must be included in ValidValues list.<br><p> <br><p> If the requested amount does not match any valid value but smaller than some valid values, the scheduler calculates the smallest valid value that is greater than or equal to the request. That is: min(ceil(requestedValue) ∈ validValues), where requestedValue ≤ max(validValues).<br><p> <br><p> If the requested amount exceeds all valid values, the request violates the policy, and this device cannot be allocated.
      */
     @JsonProperty("validValues")
     public void setValidValues(List<Quantity> validValues) {

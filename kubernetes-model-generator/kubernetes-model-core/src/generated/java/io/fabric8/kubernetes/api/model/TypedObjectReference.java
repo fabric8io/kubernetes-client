@@ -65,7 +65,7 @@ public class TypedObjectReference implements Editable<TypedObjectReferenceBuilde
     }
 
     /**
-     * APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
+     * apiGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
      */
     @JsonProperty("apiGroup")
     public String getApiGroup() {
@@ -73,7 +73,7 @@ public class TypedObjectReference implements Editable<TypedObjectReferenceBuilde
     }
 
     /**
-     * APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
+     * apiGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
      */
     @JsonProperty("apiGroup")
     public void setApiGroup(String apiGroup) {
@@ -81,7 +81,7 @@ public class TypedObjectReference implements Editable<TypedObjectReferenceBuilde
     }
 
     /**
-     * Kind is the type of resource being referenced
+     * kind is the type of resource being referenced
      */
     @JsonProperty("kind")
     public String getKind() {
@@ -89,7 +89,7 @@ public class TypedObjectReference implements Editable<TypedObjectReferenceBuilde
     }
 
     /**
-     * Kind is the type of resource being referenced
+     * kind is the type of resource being referenced
      */
     @JsonProperty("kind")
     public void setKind(String kind) {
@@ -97,7 +97,7 @@ public class TypedObjectReference implements Editable<TypedObjectReferenceBuilde
     }
 
     /**
-     * Name is the name of resource being referenced
+     * name is the name of resource being referenced
      */
     @JsonProperty("name")
     public String getName() {
@@ -105,7 +105,7 @@ public class TypedObjectReference implements Editable<TypedObjectReferenceBuilde
     }
 
     /**
-     * Name is the name of resource being referenced
+     * name is the name of resource being referenced
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -113,7 +113,7 @@ public class TypedObjectReference implements Editable<TypedObjectReferenceBuilde
     }
 
     /**
-     * Namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace's owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled.
+     * namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace's owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled.
      */
     @JsonProperty("namespace")
     public String getNamespace() {
@@ -121,7 +121,7 @@ public class TypedObjectReference implements Editable<TypedObjectReferenceBuilde
     }
 
     /**
-     * Namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace's owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled.
+     * namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace's owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled.
      */
     @JsonProperty("namespace")
     public void setNamespace(String namespace) {

@@ -65,7 +65,7 @@ public class FileKeySelector implements Editable<FileKeySelectorBuilder>, Kubern
     }
 
     /**
-     * The key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except '='. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
+     * key is the key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except '='. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
      */
     @JsonProperty("key")
     public String getKey() {
@@ -73,7 +73,7 @@ public class FileKeySelector implements Editable<FileKeySelectorBuilder>, Kubern
     }
 
     /**
-     * The key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except '='. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
+     * key is the key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except '='. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
      */
     @JsonProperty("key")
     public void setKey(String key) {
@@ -81,7 +81,7 @@ public class FileKeySelector implements Editable<FileKeySelectorBuilder>, Kubern
     }
 
     /**
-     * Specify whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod's containers.<br><p> <br><p> If optional is set to false and the specified key does not exist, an error will be returned during Pod creation.
+     * optional specifies whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod's containers.<br><p> <br><p> If optional is set to false and the specified key does not exist, an error will be returned during Pod creation.
      */
     @JsonProperty("optional")
     public Boolean getOptional() {
@@ -89,7 +89,7 @@ public class FileKeySelector implements Editable<FileKeySelectorBuilder>, Kubern
     }
 
     /**
-     * Specify whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod's containers.<br><p> <br><p> If optional is set to false and the specified key does not exist, an error will be returned during Pod creation.
+     * optional specifies whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod's containers.<br><p> <br><p> If optional is set to false and the specified key does not exist, an error will be returned during Pod creation.
      */
     @JsonProperty("optional")
     public void setOptional(Boolean optional) {
@@ -97,7 +97,7 @@ public class FileKeySelector implements Editable<FileKeySelectorBuilder>, Kubern
     }
 
     /**
-     * The path within the volume from which to select the file. Must be relative and may not contain the '..' path or start with '..'.
+     * path is the path within the volume from which to select the file. Must be relative and may not contain the '..' path or start with '..'.
      */
     @JsonProperty("path")
     public String getPath() {
@@ -105,7 +105,7 @@ public class FileKeySelector implements Editable<FileKeySelectorBuilder>, Kubern
     }
 
     /**
-     * The path within the volume from which to select the file. Must be relative and may not contain the '..' path or start with '..'.
+     * path is the path within the volume from which to select the file. Must be relative and may not contain the '..' path or start with '..'.
      */
     @JsonProperty("path")
     public void setPath(String path) {
@@ -113,7 +113,7 @@ public class FileKeySelector implements Editable<FileKeySelectorBuilder>, Kubern
     }
 
     /**
-     * The name of the volume mount containing the env file.
+     * volumeName is the name of the volume mount containing the env file.
      */
     @JsonProperty("volumeName")
     public String getVolumeName() {
@@ -121,7 +121,7 @@ public class FileKeySelector implements Editable<FileKeySelectorBuilder>, Kubern
     }
 
     /**
-     * The name of the volume mount containing the env file.
+     * volumeName is the name of the volume mount containing the env file.
      */
     @JsonProperty("volumeName")
     public void setVolumeName(String volumeName) {

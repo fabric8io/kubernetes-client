@@ -56,7 +56,7 @@ public class LimitRangeSpec implements Editable<LimitRangeSpecBuilder>, Kubernet
     }
 
     /**
-     * Limits is the list of LimitRangeItem objects that are enforced.
+     * limits is the list of LimitRangeItem objects that are enforced.
      */
     @JsonProperty("limits")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -65,7 +65,7 @@ public class LimitRangeSpec implements Editable<LimitRangeSpecBuilder>, Kubernet
     }
 
     /**
-     * Limits is the list of LimitRangeItem objects that are enforced.
+     * limits is the list of LimitRangeItem objects that are enforced.
      */
     @JsonProperty("limits")
     public void setLimits(List<LimitRangeItem> limits) {

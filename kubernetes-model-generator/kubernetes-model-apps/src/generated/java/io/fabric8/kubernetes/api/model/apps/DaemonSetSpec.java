@@ -98,7 +98,7 @@ public class DaemonSetSpec implements Editable<DaemonSetSpecBuilder>, Kubernetes
     }
 
     /**
-     * The minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
+     * minReadySeconds is the minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
      */
     @JsonProperty("minReadySeconds")
     public Integer getMinReadySeconds() {
@@ -106,7 +106,7 @@ public class DaemonSetSpec implements Editable<DaemonSetSpecBuilder>, Kubernetes
     }
 
     /**
-     * The minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
+     * minReadySeconds is the minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
      */
     @JsonProperty("minReadySeconds")
     public void setMinReadySeconds(Integer minReadySeconds) {
@@ -114,7 +114,7 @@ public class DaemonSetSpec implements Editable<DaemonSetSpecBuilder>, Kubernetes
     }
 
     /**
-     * The number of old history to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+     * revisionHistoryLimit is the maximum number of old revisions to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
      */
     @JsonProperty("revisionHistoryLimit")
     public Integer getRevisionHistoryLimit() {
@@ -122,7 +122,7 @@ public class DaemonSetSpec implements Editable<DaemonSetSpecBuilder>, Kubernetes
     }
 
     /**
-     * The number of old history to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+     * revisionHistoryLimit is the maximum number of old revisions to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
      */
     @JsonProperty("revisionHistoryLimit")
     public void setRevisionHistoryLimit(Integer revisionHistoryLimit) {

@@ -82,7 +82,7 @@ public class PodCertificateProjection implements Editable<PodCertificateProjecti
     }
 
     /**
-     * Write the certificate chain at this path in the projected volume.<br><p> <br><p> Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
+     * certificateChainPath is the path to write the certificate chain at this path in the projected volume.<br><p> <br><p> Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
      */
     @JsonProperty("certificateChainPath")
     public String getCertificateChainPath() {
@@ -90,7 +90,7 @@ public class PodCertificateProjection implements Editable<PodCertificateProjecti
     }
 
     /**
-     * Write the certificate chain at this path in the projected volume.<br><p> <br><p> Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
+     * certificateChainPath is the path to write the certificate chain at this path in the projected volume.<br><p> <br><p> Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
      */
     @JsonProperty("certificateChainPath")
     public void setCertificateChainPath(String certificateChainPath) {
@@ -98,7 +98,7 @@ public class PodCertificateProjection implements Editable<PodCertificateProjecti
     }
 
     /**
-     * Write the credential bundle at this path in the projected volume.<br><p> <br><p> The credential bundle is a single file that contains multiple PEM blocks. The first PEM block is a PRIVATE KEY block, containing a PKCS#8 private key.<br><p> <br><p> The remaining blocks are CERTIFICATE blocks, containing the issued certificate chain from the signer (leaf and any intermediates).<br><p> <br><p> Using credentialBundlePath lets your Pod's application code make a single atomic read that retrieves a consistent key and certificate chain.  If you project them to separate files, your application code will need to additionally check that the leaf certificate was issued to the key.
+     * credentialBundlePath is the path to write the credential bundle at in the projected volume.<br><p> <br><p> The credential bundle is a single file that contains multiple PEM blocks. The first PEM block is a PRIVATE KEY block, containing a PKCS#8 private key.<br><p> <br><p> The remaining blocks are CERTIFICATE blocks, containing the issued certificate chain from the signer (leaf and any intermediates).<br><p> <br><p> Using credentialBundlePath lets your Pod's application code make a single atomic read that retrieves a consistent key and certificate chain.  If you project them to separate files, your application code will need to additionally check that the leaf certificate was issued to the key.
      */
     @JsonProperty("credentialBundlePath")
     public String getCredentialBundlePath() {
@@ -106,7 +106,7 @@ public class PodCertificateProjection implements Editable<PodCertificateProjecti
     }
 
     /**
-     * Write the credential bundle at this path in the projected volume.<br><p> <br><p> The credential bundle is a single file that contains multiple PEM blocks. The first PEM block is a PRIVATE KEY block, containing a PKCS#8 private key.<br><p> <br><p> The remaining blocks are CERTIFICATE blocks, containing the issued certificate chain from the signer (leaf and any intermediates).<br><p> <br><p> Using credentialBundlePath lets your Pod's application code make a single atomic read that retrieves a consistent key and certificate chain.  If you project them to separate files, your application code will need to additionally check that the leaf certificate was issued to the key.
+     * credentialBundlePath is the path to write the credential bundle at in the projected volume.<br><p> <br><p> The credential bundle is a single file that contains multiple PEM blocks. The first PEM block is a PRIVATE KEY block, containing a PKCS#8 private key.<br><p> <br><p> The remaining blocks are CERTIFICATE blocks, containing the issued certificate chain from the signer (leaf and any intermediates).<br><p> <br><p> Using credentialBundlePath lets your Pod's application code make a single atomic read that retrieves a consistent key and certificate chain.  If you project them to separate files, your application code will need to additionally check that the leaf certificate was issued to the key.
      */
     @JsonProperty("credentialBundlePath")
     public void setCredentialBundlePath(String credentialBundlePath) {
@@ -114,7 +114,7 @@ public class PodCertificateProjection implements Editable<PodCertificateProjecti
     }
 
     /**
-     * Write the key at this path in the projected volume.<br><p> <br><p> Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
+     * keyPath is the path to write the key at in the projected volume.<br><p> <br><p> Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
      */
     @JsonProperty("keyPath")
     public String getKeyPath() {
@@ -122,7 +122,7 @@ public class PodCertificateProjection implements Editable<PodCertificateProjecti
     }
 
     /**
-     * Write the key at this path in the projected volume.<br><p> <br><p> Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
+     * keyPath is the path to write the key at in the projected volume.<br><p> <br><p> Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
      */
     @JsonProperty("keyPath")
     public void setKeyPath(String keyPath) {
@@ -130,7 +130,7 @@ public class PodCertificateProjection implements Editable<PodCertificateProjecti
     }
 
     /**
-     * The type of keypair Kubelet will generate for the pod.<br><p> <br><p> Valid values are "RSA3072", "RSA4096", "ECDSAP256", "ECDSAP384", "ECDSAP521", and "ED25519".
+     * keyType is the type of keypair Kubelet will generate for the pod.<br><p> <br><p> Valid values are "RSA3072", "RSA4096", "ECDSAP256", "ECDSAP384", "ECDSAP521", "ED25519", "MLDSA44", "MLDSA65", and "MLDSA87".<br><p> <br><p> MLDSA key types are only allowed when the PodCertificateMLDSA feature gate is enabled.
      */
     @JsonProperty("keyType")
     public String getKeyType() {
@@ -138,7 +138,7 @@ public class PodCertificateProjection implements Editable<PodCertificateProjecti
     }
 
     /**
-     * The type of keypair Kubelet will generate for the pod.<br><p> <br><p> Valid values are "RSA3072", "RSA4096", "ECDSAP256", "ECDSAP384", "ECDSAP521", and "ED25519".
+     * keyType is the type of keypair Kubelet will generate for the pod.<br><p> <br><p> Valid values are "RSA3072", "RSA4096", "ECDSAP256", "ECDSAP384", "ECDSAP521", "ED25519", "MLDSA44", "MLDSA65", and "MLDSA87".<br><p> <br><p> MLDSA key types are only allowed when the PodCertificateMLDSA feature gate is enabled.
      */
     @JsonProperty("keyType")
     public void setKeyType(String keyType) {
@@ -162,7 +162,7 @@ public class PodCertificateProjection implements Editable<PodCertificateProjecti
     }
 
     /**
-     * Kubelet's generated CSRs will be addressed to this signer.
+     * signerName is the name of the signer. Kubelet's generated CSRs will be addressed to this signer.
      */
     @JsonProperty("signerName")
     public String getSignerName() {
@@ -170,7 +170,7 @@ public class PodCertificateProjection implements Editable<PodCertificateProjecti
     }
 
     /**
-     * Kubelet's generated CSRs will be addressed to this signer.
+     * signerName is the name of the signer. Kubelet's generated CSRs will be addressed to this signer.
      */
     @JsonProperty("signerName")
     public void setSignerName(String signerName) {
@@ -178,7 +178,7 @@ public class PodCertificateProjection implements Editable<PodCertificateProjecti
     }
 
     /**
-     * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+     * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
      */
     @JsonProperty("user")
     public Long getUser() {
@@ -186,7 +186,7 @@ public class PodCertificateProjection implements Editable<PodCertificateProjecti
     }
 
     /**
-     * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+     * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
      */
     @JsonProperty("user")
     public void setUser(Long user) {

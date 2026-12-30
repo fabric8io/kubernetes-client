@@ -56,7 +56,7 @@ public class NodeSelector implements Editable<NodeSelectorBuilder>, KubernetesRe
     }
 
     /**
-     * Required. A list of node selector terms. The terms are ORed.
+     * nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
      */
     @JsonProperty("nodeSelectorTerms")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -65,7 +65,7 @@ public class NodeSelector implements Editable<NodeSelectorBuilder>, KubernetesRe
     }
 
     /**
-     * Required. A list of node selector terms. The terms are ORed.
+     * nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
      */
     @JsonProperty("nodeSelectorTerms")
     public void setNodeSelectorTerms(List<NodeSelectorTerm> nodeSelectorTerms) {

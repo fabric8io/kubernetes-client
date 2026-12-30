@@ -39,6 +39,7 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
     "allowed",
+    "conditionalDecision",
     "denied",
     "evaluationError",
     "reason"
@@ -70,6 +71,8 @@ public class SubjectAccessReviewStatus implements Editable<SubjectAccessReviewSt
 
     @JsonProperty("allowed")
     private Boolean allowed;
+    @JsonProperty("conditionalDecision")
+    private ConditionsAwareDecision conditionalDecision;
     @JsonProperty("denied")
     private Boolean denied;
     @JsonProperty("evaluationError")
@@ -85,16 +88,17 @@ public class SubjectAccessReviewStatus implements Editable<SubjectAccessReviewSt
     public SubjectAccessReviewStatus() {
     }
 
-    public SubjectAccessReviewStatus(Boolean allowed, Boolean denied, String evaluationError, String reason) {
+    public SubjectAccessReviewStatus(Boolean allowed, ConditionsAwareDecision conditionalDecision, Boolean denied, String evaluationError, String reason) {
         super();
         this.allowed = allowed;
+        this.conditionalDecision = conditionalDecision;
         this.denied = denied;
         this.evaluationError = evaluationError;
         this.reason = reason;
     }
 
     /**
-     * allowed is required. True if the action would be allowed, false otherwise.
+     * allowed is true if the action would be allowed, false otherwise. allowed=true is mutually exclusive with denied=true and conditionalDecision != nil.
      */
     @JsonProperty("allowed")
     public Boolean getAllowed() {
@@ -102,7 +106,7 @@ public class SubjectAccessReviewStatus implements Editable<SubjectAccessReviewSt
     }
 
     /**
-     * allowed is required. True if the action would be allowed, false otherwise.
+     * allowed is true if the action would be allowed, false otherwise. allowed=true is mutually exclusive with denied=true and conditionalDecision != nil.
      */
     @JsonProperty("allowed")
     public void setAllowed(Boolean allowed) {
@@ -110,7 +114,23 @@ public class SubjectAccessReviewStatus implements Editable<SubjectAccessReviewSt
     }
 
     /**
-     * denied is optional. True if the action would be denied, otherwise false. If both allowed is false and denied is false, then the authorizer has no opinion on whether to authorize the action. Denied may not be true if Allowed is true.
+     * SubjectAccessReviewStatus
+     */
+    @JsonProperty("conditionalDecision")
+    public ConditionsAwareDecision getConditionalDecision() {
+        return conditionalDecision;
+    }
+
+    /**
+     * SubjectAccessReviewStatus
+     */
+    @JsonProperty("conditionalDecision")
+    public void setConditionalDecision(ConditionsAwareDecision conditionalDecision) {
+        this.conditionalDecision = conditionalDecision;
+    }
+
+    /**
+     * denied is optional. True if the action would be denied, otherwise false If allowed is false, denied is false, and conditionalDecision is unset, then the authorizer has no opinion on whether to authorize the action. denied=true is mutually exclusive with allowed=true and conditionalDecision != nil.
      */
     @JsonProperty("denied")
     public Boolean getDenied() {
@@ -118,7 +138,7 @@ public class SubjectAccessReviewStatus implements Editable<SubjectAccessReviewSt
     }
 
     /**
-     * denied is optional. True if the action would be denied, otherwise false. If both allowed is false and denied is false, then the authorizer has no opinion on whether to authorize the action. Denied may not be true if Allowed is true.
+     * denied is optional. True if the action would be denied, otherwise false If allowed is false, denied is false, and conditionalDecision is unset, then the authorizer has no opinion on whether to authorize the action. denied=true is mutually exclusive with allowed=true and conditionalDecision != nil.
      */
     @JsonProperty("denied")
     public void setDenied(Boolean denied) {

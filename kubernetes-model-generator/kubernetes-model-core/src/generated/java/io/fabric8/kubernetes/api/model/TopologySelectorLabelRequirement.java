@@ -60,7 +60,7 @@ public class TopologySelectorLabelRequirement implements Editable<TopologySelect
     }
 
     /**
-     * The label key that the selector applies to.
+     * key is the label key that the selector applies to.
      */
     @JsonProperty("key")
     public String getKey() {
@@ -68,7 +68,7 @@ public class TopologySelectorLabelRequirement implements Editable<TopologySelect
     }
 
     /**
-     * The label key that the selector applies to.
+     * key is the label key that the selector applies to.
      */
     @JsonProperty("key")
     public void setKey(String key) {
@@ -76,7 +76,7 @@ public class TopologySelectorLabelRequirement implements Editable<TopologySelect
     }
 
     /**
-     * An array of string values. One value must match the label to be selected. Each entry in Values is ORed.
+     * values is an array of string values. One value must match the label to be selected. Each entry in values is ORed.
      */
     @JsonProperty("values")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -85,7 +85,7 @@ public class TopologySelectorLabelRequirement implements Editable<TopologySelect
     }
 
     /**
-     * An array of string values. One value must match the label to be selected. Each entry in Values is ORed.
+     * values is an array of string values. One value must match the label to be selected. Each entry in values is ORed.
      */
     @JsonProperty("values")
     public void setValues(List<String> values) {

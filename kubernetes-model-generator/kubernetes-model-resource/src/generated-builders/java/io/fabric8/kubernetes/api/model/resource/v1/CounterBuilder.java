@@ -25,7 +25,7 @@ public class CounterBuilder extends CounterFluent<CounterBuilder> implements Vis
   }
 
   public Counter build() {
-    Counter buildable = new Counter(fluent.getValue());
+    Counter buildable = new Counter(fluent.buildConsumptionPolicy(), fluent.getValue());
     buildable.setAdditionalProperties(fluent.getAdditionalProperties());
     return buildable;
   }

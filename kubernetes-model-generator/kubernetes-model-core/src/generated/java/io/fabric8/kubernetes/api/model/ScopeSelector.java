@@ -56,7 +56,7 @@ public class ScopeSelector implements Editable<ScopeSelectorBuilder>, Kubernetes
     }
 
     /**
-     * A list of scope selector requirements by scope of the resources.
+     * matchExpressions is a list of scope selector requirements by scope of the resources.
      */
     @JsonProperty("matchExpressions")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -65,7 +65,7 @@ public class ScopeSelector implements Editable<ScopeSelectorBuilder>, Kubernetes
     }
 
     /**
-     * A list of scope selector requirements by scope of the resources.
+     * matchExpressions is a list of scope selector requirements by scope of the resources.
      */
     @JsonProperty("matchExpressions")
     public void setMatchExpressions(List<ScopedResourceSelectorRequirement> matchExpressions) {

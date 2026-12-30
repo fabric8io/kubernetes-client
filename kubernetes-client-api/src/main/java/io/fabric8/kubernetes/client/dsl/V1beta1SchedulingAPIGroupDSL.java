@@ -15,6 +15,8 @@
  */
 package io.fabric8.kubernetes.client.dsl;
 
+import io.fabric8.kubernetes.api.model.scheduling.v1beta1.CompositePodGroup;
+import io.fabric8.kubernetes.api.model.scheduling.v1beta1.CompositePodGroupList;
 import io.fabric8.kubernetes.api.model.scheduling.v1beta1.PodGroup;
 import io.fabric8.kubernetes.api.model.scheduling.v1beta1.PodGroupList;
 import io.fabric8.kubernetes.api.model.scheduling.v1beta1.PriorityClass;
@@ -32,6 +34,15 @@ public interface V1beta1SchedulingAPIGroupDSL extends Client {
    * @return {@link MixedOperation} for PodGroup
    */
   MixedOperation<PodGroup, PodGroupList, Resource<PodGroup>> podGroups();
+
+  /**
+   * Operations for namespaced {@code scheduling.k8s.io/v1beta1} CompositePodGroups.
+   * Use {@link AnyNamespaceable#inAnyNamespace()} to list or watch across namespaces.
+   * The cluster must enable the {@code CompositePodGroup} feature gate and serve this API version.
+   *
+   * @return {@link MixedOperation} for CompositePodGroup
+   */
+  MixedOperation<CompositePodGroup, CompositePodGroupList, Resource<CompositePodGroup>> compositePodGroups();
 
   /**
    * API entrypoint for scheduling.k8s.io/v1beta1 Workload (namespaced)

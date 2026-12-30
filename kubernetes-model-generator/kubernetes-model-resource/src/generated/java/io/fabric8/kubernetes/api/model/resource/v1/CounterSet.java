@@ -87,7 +87,7 @@ public class CounterSet implements Editable<CounterSetBuilder>, KubernetesResour
     }
 
     /**
-     * Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.<br><p> <br><p> The maximum number of counters is 32.
+     * counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.<br><p> <br><p> The maximum number of counters is 32.
      */
     @JsonProperty("counters")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -96,7 +96,7 @@ public class CounterSet implements Editable<CounterSetBuilder>, KubernetesResour
     }
 
     /**
-     * Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.<br><p> <br><p> The maximum number of counters is 32.
+     * counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.<br><p> <br><p> The maximum number of counters is 32.
      */
     @JsonProperty("counters")
     public void setCounters(Map<String, Counter> counters) {
@@ -104,7 +104,7 @@ public class CounterSet implements Editable<CounterSetBuilder>, KubernetesResour
     }
 
     /**
-     * Name defines the name of the counter set. It must be a DNS label.
+     * name defines the name of the counter set. It must be a DNS label.
      */
     @JsonProperty("name")
     public String getName() {
@@ -112,7 +112,7 @@ public class CounterSet implements Editable<CounterSetBuilder>, KubernetesResour
     }
 
     /**
-     * Name defines the name of the counter set. It must be a DNS label.
+     * name defines the name of the counter set. It must be a DNS label.
      */
     @JsonProperty("name")
     public void setName(String name) {

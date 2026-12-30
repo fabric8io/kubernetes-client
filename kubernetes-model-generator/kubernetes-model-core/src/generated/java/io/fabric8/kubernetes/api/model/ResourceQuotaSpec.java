@@ -98,7 +98,7 @@ public class ResourceQuotaSpec implements Editable<ResourceQuotaSpecBuilder>, Ku
     }
 
     /**
-     * A collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
+     * scopes is a collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
      */
     @JsonProperty("scopes")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -107,7 +107,7 @@ public class ResourceQuotaSpec implements Editable<ResourceQuotaSpecBuilder>, Ku
     }
 
     /**
-     * A collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
+     * scopes is a collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
      */
     @JsonProperty("scopes")
     public void setScopes(List<String> scopes) {

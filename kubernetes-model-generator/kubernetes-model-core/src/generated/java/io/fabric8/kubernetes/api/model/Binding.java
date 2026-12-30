@@ -20,7 +20,7 @@ import lombok.experimental.Accessors;
 import tools.jackson.databind.annotation.JsonDeserialize;
 
 /**
- * Binding ties one object to another; for example, a pod is bound to a node by a scheduler.
+ * Binding assigns a pod to a node.
  */
 @JsonDeserialize(using = tools.jackson.databind.ValueDeserializer.None.class)
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -101,7 +101,7 @@ public class Binding implements Editable<BindingBuilder>, HasMetadata, Namespace
     }
 
     /**
-     * Binding ties one object to another; for example, a pod is bound to a node by a scheduler.
+     * Binding assigns a pod to a node.
      */
     @JsonProperty("metadata")
     public ObjectMeta getMetadata() {
@@ -109,7 +109,7 @@ public class Binding implements Editable<BindingBuilder>, HasMetadata, Namespace
     }
 
     /**
-     * Binding ties one object to another; for example, a pod is bound to a node by a scheduler.
+     * Binding assigns a pod to a node.
      */
     @JsonProperty("metadata")
     public void setMetadata(ObjectMeta metadata) {
@@ -117,7 +117,7 @@ public class Binding implements Editable<BindingBuilder>, HasMetadata, Namespace
     }
 
     /**
-     * Binding ties one object to another; for example, a pod is bound to a node by a scheduler.
+     * Binding assigns a pod to a node.
      */
     @JsonProperty("target")
     public ObjectReference getTarget() {
@@ -125,7 +125,7 @@ public class Binding implements Editable<BindingBuilder>, HasMetadata, Namespace
     }
 
     /**
-     * Binding ties one object to another; for example, a pod is bound to a node by a scheduler.
+     * Binding assigns a pod to a node.
      */
     @JsonProperty("target")
     public void setTarget(ObjectReference target) {

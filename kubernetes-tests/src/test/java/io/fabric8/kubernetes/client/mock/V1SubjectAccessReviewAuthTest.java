@@ -28,6 +28,7 @@ import io.fabric8.kubernetes.api.model.authorization.v1.SelfSubjectRulesReviewBu
 import io.fabric8.kubernetes.api.model.authorization.v1.SubjectAccessReview;
 import io.fabric8.kubernetes.api.model.authorization.v1.SubjectAccessReviewBuilder;
 import io.fabric8.kubernetes.api.model.authorization.v1.SubjectAccessReviewStatus;
+import io.fabric8.kubernetes.api.model.authorization.v1.SubjectAccessReviewStatusBuilder;
 import io.fabric8.kubernetes.api.model.authorization.v1.SubjectRulesReviewStatusBuilder;
 import io.fabric8.kubernetes.client.KubernetesClient;
 import io.fabric8.kubernetes.client.server.mock.EnableKubernetesMockClient;
@@ -70,7 +71,7 @@ class V1SubjectAccessReviewAuthTest {
         .andReply(HttpURLConnection.HTTP_OK, recordedRequest -> {
           LocalSubjectAccessReview reviewResponse = Serialization
               .unmarshal(recordedRequest.getBody().readString(Charset.defaultCharset()), LocalSubjectAccessReview.class);
-          reviewResponse.setStatus(new SubjectAccessReviewStatus(true, false, "", ""));
+          reviewResponse.setStatus(allowedStatus());
 
           return reviewResponse;
         }).once();
@@ -101,7 +102,7 @@ class V1SubjectAccessReviewAuthTest {
         .andReply(HttpURLConnection.HTTP_OK, recordedRequest -> {
           LocalSubjectAccessReview reviewResponse = Serialization
               .unmarshal(recordedRequest.getBody().readString(Charset.defaultCharset()), LocalSubjectAccessReview.class);
-          reviewResponse.setStatus(new SubjectAccessReviewStatus(true, false, "", ""));
+          reviewResponse.setStatus(allowedStatus());
 
           return reviewResponse;
         }).once();
@@ -195,7 +196,7 @@ class V1SubjectAccessReviewAuthTest {
         .andReply(HttpURLConnection.HTTP_OK, recordedRequest -> {
           SelfSubjectAccessReview reviewResponse = Serialization
               .unmarshal(recordedRequest.getBody().readString(Charset.defaultCharset()), SelfSubjectAccessReview.class);
-          reviewResponse.setStatus(new SubjectAccessReviewStatus(true, false, "", ""));
+          reviewResponse.setStatus(allowedStatus());
 
           return reviewResponse;
         }).once();
@@ -209,5 +210,14 @@ class V1SubjectAccessReviewAuthTest {
     assertNotNull(reviewResponse);
     assertEquals("test", reviewResponse.getSpec().getResourceAttributes().getNamespace());
     assertTrue(reviewResponse.getStatus().getAllowed());
+  }
+
+  private static SubjectAccessReviewStatus allowedStatus() {
+    return new SubjectAccessReviewStatusBuilder()
+        .withAllowed(true)
+        .withDenied(false)
+        .withEvaluationError("")
+        .withReason("")
+        .build();
   }
 }

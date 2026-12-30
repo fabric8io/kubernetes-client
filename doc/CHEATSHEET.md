@@ -2364,7 +2364,7 @@ PodList podList = client.pods().inNamespace("default").list(new ListOptionsBuild
   .withContinue(null)
   .build());
 ```
-- List only the resources belonging to one shard, here the first of an even four way split of the UID hash space (alpha, requires Kubernetes 1.36+ with the `ShardedListAndWatch` feature gate). It applies to watches and informers too:
+- List only the resources belonging to one shard, here the first of four equal ranges in the UID hash space. Shard selectors also apply to watches and informers. The `ShardedListAndWatch` feature gate is beta and enabled by default starting in Kubernetes 1.38. On Kubernetes 1.36 and 1.37, enable it on the API server.
 ```
 PodList podList = client.pods().inNamespace("default").withShardSelector(ShardSelector.ofShard(0, 4)).list();
 ```

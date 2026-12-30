@@ -34,11 +34,12 @@ import lombok.experimental.Accessors;
 import tools.jackson.databind.annotation.JsonDeserialize;
 
 /**
- * Counter describes a quantity associated with a device.
+ * Counter describes a quantity that is available in a counter set.
  */
 @JsonDeserialize(using = tools.jackson.databind.ValueDeserializer.None.class)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
+    "consumptionPolicy",
     "value"
 })
 @ToString
@@ -66,6 +67,8 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 public class Counter implements Editable<CounterBuilder>, KubernetesResource
 {
 
+    @JsonProperty("consumptionPolicy")
+    private CapacityRequestPolicy consumptionPolicy;
     @JsonProperty("value")
     private Quantity value;
     @JsonIgnore
@@ -77,13 +80,30 @@ public class Counter implements Editable<CounterBuilder>, KubernetesResource
     public Counter() {
     }
 
-    public Counter(Quantity value) {
+    public Counter(CapacityRequestPolicy consumptionPolicy, Quantity value) {
         super();
+        this.consumptionPolicy = consumptionPolicy;
         this.value = value;
     }
 
     /**
-     * Counter describes a quantity associated with a device.
+     * Counter describes a quantity that is available in a counter set.
+     */
+    @JsonProperty("consumptionPolicy")
+    public CapacityRequestPolicy getConsumptionPolicy() {
+        return consumptionPolicy;
+    }
+
+    /**
+     * Counter describes a quantity that is available in a counter set.
+     */
+    @JsonProperty("consumptionPolicy")
+    public void setConsumptionPolicy(CapacityRequestPolicy consumptionPolicy) {
+        this.consumptionPolicy = consumptionPolicy;
+    }
+
+    /**
+     * Counter describes a quantity that is available in a counter set.
      */
     @JsonProperty("value")
     public Quantity getValue() {
@@ -91,7 +111,7 @@ public class Counter implements Editable<CounterBuilder>, KubernetesResource
     }
 
     /**
-     * Counter describes a quantity associated with a device.
+     * Counter describes a quantity that is available in a counter set.
      */
     @JsonProperty("value")
     public void setValue(Quantity value) {

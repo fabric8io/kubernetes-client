@@ -61,7 +61,7 @@ public class ResourceFieldSelector implements Editable<ResourceFieldSelectorBuil
     }
 
     /**
-     * Container name: required for volumes, optional for env vars
+     * containerName is the name of the container: required for volumes, optional for env vars
      */
     @JsonProperty("containerName")
     public String getContainerName() {
@@ -69,7 +69,7 @@ public class ResourceFieldSelector implements Editable<ResourceFieldSelectorBuil
     }
 
     /**
-     * Container name: required for volumes, optional for env vars
+     * containerName is the name of the container: required for volumes, optional for env vars
      */
     @JsonProperty("containerName")
     public void setContainerName(String containerName) {
@@ -93,7 +93,7 @@ public class ResourceFieldSelector implements Editable<ResourceFieldSelectorBuil
     }
 
     /**
-     * Required: resource to select
+     * resource is the resource to select
      */
     @JsonProperty("resource")
     public String getResource() {
@@ -101,7 +101,7 @@ public class ResourceFieldSelector implements Editable<ResourceFieldSelectorBuil
     }
 
     /**
-     * Required: resource to select
+     * resource is the resource to select
      */
     @JsonProperty("resource")
     public void setResource(String resource) {

@@ -125,7 +125,7 @@ public class StatefulSetSpec implements Editable<StatefulSetSpecBuilder>, Kubern
     }
 
     /**
-     * Minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+     * minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
      */
     @JsonProperty("minReadySeconds")
     public Integer getMinReadySeconds() {
@@ -133,7 +133,7 @@ public class StatefulSetSpec implements Editable<StatefulSetSpecBuilder>, Kubern
     }
 
     /**
-     * Minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+     * minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
      */
     @JsonProperty("minReadySeconds")
     public void setMinReadySeconds(Integer minReadySeconds) {

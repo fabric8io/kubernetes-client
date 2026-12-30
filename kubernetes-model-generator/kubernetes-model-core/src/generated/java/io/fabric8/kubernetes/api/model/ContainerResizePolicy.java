@@ -57,7 +57,7 @@ public class ContainerResizePolicy implements Editable<ContainerResizePolicyBuil
     }
 
     /**
-     * Name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
+     * resourceName is the name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
      */
     @JsonProperty("resourceName")
     public String getResourceName() {
@@ -65,7 +65,7 @@ public class ContainerResizePolicy implements Editable<ContainerResizePolicyBuil
     }
 
     /**
-     * Name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
+     * resourceName is the name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
      */
     @JsonProperty("resourceName")
     public void setResourceName(String resourceName) {
@@ -73,7 +73,7 @@ public class ContainerResizePolicy implements Editable<ContainerResizePolicyBuil
     }
 
     /**
-     * Restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
+     * restartPolicy is the restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
      */
     @JsonProperty("restartPolicy")
     public String getRestartPolicy() {
@@ -81,7 +81,7 @@ public class ContainerResizePolicy implements Editable<ContainerResizePolicyBuil
     }
 
     /**
-     * Restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
+     * restartPolicy is the restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
      */
     @JsonProperty("restartPolicy")
     public void setRestartPolicy(String restartPolicy) {

@@ -18,6 +18,7 @@ package io.fabric8.kubernetes.client.impl;
 import io.fabric8.kubernetes.client.V1Alpha2DynamicResourceAllocationAPIGroupDSL;
 import io.fabric8.kubernetes.client.dsl.DynamicResourceAllocationAPIGroupDSL;
 import io.fabric8.kubernetes.client.dsl.V1DynamicresourceAllocationAPIGroupDSL;
+import io.fabric8.kubernetes.client.dsl.V1beta1DynamicResourceAllocationAPIGroupDSL;
 import io.fabric8.kubernetes.client.extension.ClientAdapter;
 
 public class DynamicResourceAllocationAPIGroupClient extends ClientAdapter<DynamicResourceAllocationAPIGroupClient>
@@ -30,6 +31,11 @@ public class DynamicResourceAllocationAPIGroupClient extends ClientAdapter<Dynam
   @Override
   public V1Alpha2DynamicResourceAllocationAPIGroupDSL v1alpha2() {
     return adapt(V1Alpha2DynamicResourceAllocationAPIGroupClient.class);
+  }
+
+  @Override
+  public V1beta1DynamicResourceAllocationAPIGroupDSL v1beta1() {
+    return adapt(V1beta1DynamicResourceAllocationAPIGroupClient.class);
   }
 
   @Override

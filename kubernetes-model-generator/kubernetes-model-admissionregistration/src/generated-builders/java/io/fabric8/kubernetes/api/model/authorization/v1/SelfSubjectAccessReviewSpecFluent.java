@@ -18,6 +18,7 @@ import java.util.Optional;
 public class SelfSubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.api.model.authorization.v1.SelfSubjectAccessReviewSpecFluent<A>> extends BaseFluent<A>{
 
   private Map<String,Object> additionalProperties;
+  private AuthorizationOptionsBuilder authorizationOptions;
   private NonResourceAttributesBuilder nonResourceAttributes;
   private ResourceAttributesBuilder resourceAttributes;
 
@@ -48,6 +49,10 @@ public class SelfSubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.a
     return (A) this;
   }
   
+  public AuthorizationOptions buildAuthorizationOptions() {
+    return this.authorizationOptions != null ? this.authorizationOptions.build() : null;
+  }
+  
   public NonResourceAttributes buildNonResourceAttributes() {
     return this.nonResourceAttributes != null ? this.nonResourceAttributes.build() : null;
   }
@@ -59,14 +64,27 @@ public class SelfSubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.a
   protected void copyInstance(SelfSubjectAccessReviewSpec instance) {
     instance = instance != null ? instance : new SelfSubjectAccessReviewSpec();
     if (instance != null) {
+        this.withAuthorizationOptions(instance.getAuthorizationOptions());
         this.withNonResourceAttributes(instance.getNonResourceAttributes());
         this.withResourceAttributes(instance.getResourceAttributes());
         this.withAdditionalProperties(instance.getAdditionalProperties());
     }
   }
   
+  public AuthorizationOptionsNested<A> editAuthorizationOptions() {
+    return this.withNewAuthorizationOptionsLike(Optional.ofNullable(this.buildAuthorizationOptions()).orElse(null));
+  }
+  
   public NonResourceAttributesNested<A> editNonResourceAttributes() {
     return this.withNewNonResourceAttributesLike(Optional.ofNullable(this.buildNonResourceAttributes()).orElse(null));
+  }
+  
+  public AuthorizationOptionsNested<A> editOrNewAuthorizationOptions() {
+    return this.withNewAuthorizationOptionsLike(Optional.ofNullable(this.buildAuthorizationOptions()).orElse(new AuthorizationOptionsBuilder().build()));
+  }
+  
+  public AuthorizationOptionsNested<A> editOrNewAuthorizationOptionsLike(AuthorizationOptions item) {
+    return this.withNewAuthorizationOptionsLike(Optional.ofNullable(this.buildAuthorizationOptions()).orElse(item));
   }
   
   public NonResourceAttributesNested<A> editOrNewNonResourceAttributes() {
@@ -100,6 +118,9 @@ public class SelfSubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.a
       return false;
     }
     SelfSubjectAccessReviewSpecFluent that = (SelfSubjectAccessReviewSpecFluent) o;
+    if (!(Objects.equals(authorizationOptions, that.authorizationOptions))) {
+      return false;
+    }
     if (!(Objects.equals(nonResourceAttributes, that.nonResourceAttributes))) {
       return false;
     }
@@ -120,6 +141,10 @@ public class SelfSubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.a
     return this.additionalProperties != null;
   }
   
+  public boolean hasAuthorizationOptions() {
+    return this.authorizationOptions != null;
+  }
+  
   public boolean hasNonResourceAttributes() {
     return this.nonResourceAttributes != null;
   }
@@ -129,7 +154,7 @@ public class SelfSubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.a
   }
   
   public int hashCode() {
-    return Objects.hash(nonResourceAttributes, resourceAttributes, additionalProperties);
+    return Objects.hash(authorizationOptions, nonResourceAttributes, resourceAttributes, additionalProperties);
   }
   
   public A removeFromAdditionalProperties(String key) {
@@ -159,6 +184,11 @@ public class SelfSubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.a
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("{");
+    if (!(authorizationOptions == null)) {
+        sb.append("authorizationOptions:");
+        sb.append(authorizationOptions);
+        sb.append(",");
+    }
     if (!(nonResourceAttributes == null)) {
         sb.append("nonResourceAttributes:");
         sb.append(nonResourceAttributes);
@@ -184,6 +214,26 @@ public class SelfSubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.a
       this.additionalProperties = new LinkedHashMap(additionalProperties);
     }
     return (A) this;
+  }
+  
+  public A withAuthorizationOptions(AuthorizationOptions authorizationOptions) {
+    this._visitables.remove("authorizationOptions");
+    if (authorizationOptions != null) {
+        this.authorizationOptions = new AuthorizationOptionsBuilder(authorizationOptions);
+        this._visitables.get("authorizationOptions").add(this.authorizationOptions);
+    } else {
+        this.authorizationOptions = null;
+        this._visitables.get("authorizationOptions").remove(this.authorizationOptions);
+    }
+    return (A) this;
+  }
+  
+  public AuthorizationOptionsNested<A> withNewAuthorizationOptions() {
+    return new AuthorizationOptionsNested(null);
+  }
+  
+  public AuthorizationOptionsNested<A> withNewAuthorizationOptionsLike(AuthorizationOptions item) {
+    return new AuthorizationOptionsNested(item);
   }
   
   public NonResourceAttributesNested<A> withNewNonResourceAttributes() {
@@ -228,6 +278,23 @@ public class SelfSubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.a
         this._visitables.get("resourceAttributes").remove(this.resourceAttributes);
     }
     return (A) this;
+  }
+  public class AuthorizationOptionsNested<N> extends AuthorizationOptionsFluent<AuthorizationOptionsNested<N>> implements Nested<N>{
+  
+    AuthorizationOptionsBuilder builder;
+  
+    AuthorizationOptionsNested(AuthorizationOptions item) {
+      this.builder = new AuthorizationOptionsBuilder(this, item);
+    }
+  
+    public N and() {
+      return (N) SelfSubjectAccessReviewSpecFluent.this.withAuthorizationOptions(builder.build());
+    }
+    
+    public N endAuthorizationOptions() {
+      return and();
+    }
+    
   }
   public class NonResourceAttributesNested<N> extends NonResourceAttributesFluent<NonResourceAttributesNested<N>> implements Nested<N>{
   

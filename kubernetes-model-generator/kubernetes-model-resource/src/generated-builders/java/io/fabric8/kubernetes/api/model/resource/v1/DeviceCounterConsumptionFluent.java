@@ -22,7 +22,7 @@ public class DeviceCounterConsumptionFluent<A extends io.fabric8.kubernetes.api.
   private Map<String,Object> additionalProperties;
   private List<String> compatibilityGroups = new ArrayList<String>();
   private String counterSet;
-  private Map<String,Counter> counters;
+  private Map<String,CounterRequirement> counters;
 
   public DeviceCounterConsumptionFluent() {
   }
@@ -79,7 +79,7 @@ public class DeviceCounterConsumptionFluent<A extends io.fabric8.kubernetes.api.
     return (A) this;
   }
   
-  public A addToCounters(Map<String,Counter> map) {
+  public A addToCounters(Map<String,CounterRequirement> map) {
     if (this.counters == null && map != null) {
       this.counters = new LinkedHashMap();
     }
@@ -89,7 +89,7 @@ public class DeviceCounterConsumptionFluent<A extends io.fabric8.kubernetes.api.
     return (A) this;
   }
   
-  public A addToCounters(String key,Counter value) {
+  public A addToCounters(String key,CounterRequirement value) {
     if (this.counters == null && key != null && value != null) {
       this.counters = new LinkedHashMap();
     }
@@ -151,7 +151,7 @@ public class DeviceCounterConsumptionFluent<A extends io.fabric8.kubernetes.api.
     return this.counterSet;
   }
   
-  public Map<String,Counter> getCounters() {
+  public Map<String,CounterRequirement> getCounters() {
     return this.counters;
   }
   
@@ -255,7 +255,7 @@ public class DeviceCounterConsumptionFluent<A extends io.fabric8.kubernetes.api.
     return (A) this;
   }
   
-  public A removeFromCounters(Map<String,Counter> map) {
+  public A removeFromCounters(Map<String,CounterRequirement> map) {
     if (this.counters == null) {
       return (A) this;
     }
@@ -342,7 +342,7 @@ public class DeviceCounterConsumptionFluent<A extends io.fabric8.kubernetes.api.
     return (A) this;
   }
   
-  public <K,V>A withCounters(Map<String,Counter> counters) {
+  public <K,V>A withCounters(Map<String,CounterRequirement> counters) {
     if (counters == null) {
       this.counters = null;
     } else {

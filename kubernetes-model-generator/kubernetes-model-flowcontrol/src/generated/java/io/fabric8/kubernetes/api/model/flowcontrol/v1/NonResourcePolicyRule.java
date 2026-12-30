@@ -90,7 +90,7 @@ public class NonResourcePolicyRule implements Editable<NonResourcePolicyRuleBuil
     }
 
     /**
-     * `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:<br><p>   - "/healthz" is legal<br><p>   - "/hea&#42;" is illegal<br><p>   - "/hea" is legal but matches nothing<br><p>   - "/hea/&#42;" also matches nothing<br><p>   - "/healthz/&#42;" matches all per-component health checks.<br><p> "&#42;" matches all non-resource urls. if it is present, it must be the only entry. Required.
+     * nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:<br><p>   - "/healthz" is legal<br><p>   - "/hea&#42;" is illegal<br><p>   - "/hea" is legal but matches nothing<br><p>   - "/hea/&#42;" also matches nothing<br><p>   - "/healthz/&#42;" matches all per-component health checks.<br><p> "&#42;" matches all non-resource urls. if it is present, it must be the only entry. Required.
      */
     @JsonProperty("nonResourceURLs")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -99,7 +99,7 @@ public class NonResourcePolicyRule implements Editable<NonResourcePolicyRuleBuil
     }
 
     /**
-     * `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:<br><p>   - "/healthz" is legal<br><p>   - "/hea&#42;" is illegal<br><p>   - "/hea" is legal but matches nothing<br><p>   - "/hea/&#42;" also matches nothing<br><p>   - "/healthz/&#42;" matches all per-component health checks.<br><p> "&#42;" matches all non-resource urls. if it is present, it must be the only entry. Required.
+     * nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:<br><p>   - "/healthz" is legal<br><p>   - "/hea&#42;" is illegal<br><p>   - "/hea" is legal but matches nothing<br><p>   - "/hea/&#42;" also matches nothing<br><p>   - "/healthz/&#42;" matches all per-component health checks.<br><p> "&#42;" matches all non-resource urls. if it is present, it must be the only entry. Required.
      */
     @JsonProperty("nonResourceURLs")
     public void setNonResourceURLs(List<String> nonResourceURLs) {
@@ -107,7 +107,7 @@ public class NonResourcePolicyRule implements Editable<NonResourcePolicyRuleBuil
     }
 
     /**
-     * `verbs` is a list of matching verbs and may not be empty. "&#42;" matches all verbs. If it is present, it must be the only entry. Required.
+     * verbs is a list of matching verbs and may not be empty. "&#42;" matches all verbs. If it is present, it must be the only entry. Required.
      */
     @JsonProperty("verbs")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -116,7 +116,7 @@ public class NonResourcePolicyRule implements Editable<NonResourcePolicyRuleBuil
     }
 
     /**
-     * `verbs` is a list of matching verbs and may not be empty. "&#42;" matches all verbs. If it is present, it must be the only entry. Required.
+     * verbs is a list of matching verbs and may not be empty. "&#42;" matches all verbs. If it is present, it must be the only entry. Required.
      */
     @JsonProperty("verbs")
     public void setVerbs(List<String> verbs) {

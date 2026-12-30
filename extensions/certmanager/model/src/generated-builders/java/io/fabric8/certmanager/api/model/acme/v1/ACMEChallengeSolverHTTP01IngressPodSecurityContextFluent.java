@@ -485,10 +485,6 @@ public class ACMEChallengeSolverHTTP01IngressPodSecurityContextFluent<A extends 
     return (A) this.withSeLinuxOptions(new SELinuxOptions(level, role, type, user));
   }
   
-  public A withNewSeccompProfile(String localhostProfile,String type) {
-    return (A) this.withSeccompProfile(new SeccompProfile(localhostProfile, type));
-  }
-  
   public A withRunAsGroup(Long runAsGroup) {
     this.runAsGroup = runAsGroup;
     return (A) this;

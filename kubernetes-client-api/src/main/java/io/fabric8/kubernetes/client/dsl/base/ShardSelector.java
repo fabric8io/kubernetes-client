@@ -45,8 +45,8 @@ import java.util.stream.Collectors;
  * }</pre>
  *
  * All the ranges of a selector must use the same field, as required by the API server. Instances are
- * immutable. This feature is in alpha version, introduced in Kubernetes version 1.36, and must be enabled
- * with the {@code ShardedListAndWatch} feature gate on your API server.
+ * immutable. The {@code ShardedListAndWatch} feature gate is beta and enabled by default starting
+ * in Kubernetes 1.38. On Kubernetes 1.36 and 1.37, enable it on the API server.
  *
  * @see ShardRange
  * @see io.fabric8.kubernetes.client.dsl.Filterable#withShardSelector(ShardSelector)

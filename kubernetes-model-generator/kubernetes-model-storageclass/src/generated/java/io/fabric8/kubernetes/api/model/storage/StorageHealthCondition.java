@@ -33,7 +33,7 @@ import lombok.experimental.Accessors;
 import tools.jackson.databind.annotation.JsonDeserialize;
 
 /**
- * StorageHealthCondition represents an adverse health condition reported by a CSI driver for its storage backend on a node.
+ * StorageHealthCondition represents a health condition reported by a CSI driver for its storage backend on a node.
  */
 @JsonDeserialize(using = tools.jackson.databind.ValueDeserializer.None.class)
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -118,7 +118,7 @@ public class StorageHealthCondition implements Editable<StorageHealthConditionBu
     }
 
     /**
-     * StorageHealthCondition represents an adverse health condition reported by a CSI driver for its storage backend on a node.
+     * StorageHealthCondition represents a health condition reported by a CSI driver for its storage backend on a node.
      */
     @JsonProperty("lastTransitionTime")
     public String getLastTransitionTime() {
@@ -126,7 +126,7 @@ public class StorageHealthCondition implements Editable<StorageHealthConditionBu
     }
 
     /**
-     * StorageHealthCondition represents an adverse health condition reported by a CSI driver for its storage backend on a node.
+     * StorageHealthCondition represents a health condition reported by a CSI driver for its storage backend on a node.
      */
     @JsonProperty("lastTransitionTime")
     public void setLastTransitionTime(String lastTransitionTime) {
@@ -134,7 +134,7 @@ public class StorageHealthCondition implements Editable<StorageHealthConditionBu
     }
 
     /**
-     * message is a human-readable description. Maximum permitted length of a message is 1024 characters.
+     * message is a human-readable description. Maximum permitted length of a message is 1024 bytes.
      */
     @JsonProperty("message")
     public String getMessage() {
@@ -142,7 +142,7 @@ public class StorageHealthCondition implements Editable<StorageHealthConditionBu
     }
 
     /**
-     * message is a human-readable description. Maximum permitted length of a message is 1024 characters.
+     * message is a human-readable description. Maximum permitted length of a message is 1024 bytes.
      */
     @JsonProperty("message")
     public void setMessage(String message) {
@@ -150,7 +150,7 @@ public class StorageHealthCondition implements Editable<StorageHealthConditionBu
     }
 
     /**
-     * reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 characters.
+     * reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 bytes.
      */
     @JsonProperty("reason")
     public String getReason() {
@@ -158,7 +158,7 @@ public class StorageHealthCondition implements Editable<StorageHealthConditionBu
     }
 
     /**
-     * reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 characters.
+     * reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 bytes.
      */
     @JsonProperty("reason")
     public void setReason(String reason) {
@@ -166,7 +166,7 @@ public class StorageHealthCondition implements Editable<StorageHealthConditionBu
     }
 
     /**
-     * status is the health status category. One of "StorageUnreachable", "StorageDegraded".
+     * status is the health status category. Possible values are: - "StorageHealthUnknown": the driver reported an unknown health status, or a status Kubernetes does not recognize; the backend must not be considered healthy. - "StorageUnreachable": the storage backend is unreachable. - "StorageDegraded": the storage backend is functioning with reduced capability. - "StorageHealthy": the storage backend is healthy as seen from this node.<br><p> <br><p> Additional values may be introduced as the CSI specification evolves. Writers that do not recognize a status may classify it as StorageHealthUnknown. Readers that do not recognize a status must use it only for health reporting and observability.
      */
     @JsonProperty("status")
     public String getStatus() {
@@ -174,7 +174,7 @@ public class StorageHealthCondition implements Editable<StorageHealthConditionBu
     }
 
     /**
-     * status is the health status category. One of "StorageUnreachable", "StorageDegraded".
+     * status is the health status category. Possible values are: - "StorageHealthUnknown": the driver reported an unknown health status, or a status Kubernetes does not recognize; the backend must not be considered healthy. - "StorageUnreachable": the storage backend is unreachable. - "StorageDegraded": the storage backend is functioning with reduced capability. - "StorageHealthy": the storage backend is healthy as seen from this node.<br><p> <br><p> Additional values may be introduced as the CSI specification evolves. Writers that do not recognize a status may classify it as StorageHealthUnknown. Readers that do not recognize a status must use it only for health reporting and observability.
      */
     @JsonProperty("status")
     public void setStatus(String status) {

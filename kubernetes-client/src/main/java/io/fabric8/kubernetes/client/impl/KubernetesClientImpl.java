@@ -138,6 +138,7 @@ import io.fabric8.kubernetes.client.dsl.V1StorageMigrationAPIGroupDSL;
 import io.fabric8.kubernetes.client.dsl.V1beta1BatchAPIGroupDSL;
 import io.fabric8.kubernetes.client.dsl.V1beta1CertificatesAPIGroupDSL;
 import io.fabric8.kubernetes.client.dsl.V1beta1DiscoveryAPIGroupDSL;
+import io.fabric8.kubernetes.client.dsl.V1beta1DynamicResourceAllocationAPIGroupDSL;
 import io.fabric8.kubernetes.client.dsl.V1beta1EventingAPIGroupDSL;
 import io.fabric8.kubernetes.client.dsl.V1beta1FlowControlAPIGroupDSL;
 import io.fabric8.kubernetes.client.dsl.V1beta1PolicyAPIGroupDSL;
@@ -267,6 +268,8 @@ public class KubernetesClientImpl extends BaseClient implements NamespacedKubern
         new DynamicResourceAllocationAPIGroupClient());
     adapters.registerClient(V1Alpha2DynamicResourceAllocationAPIGroupDSL.class,
         new V1Alpha2DynamicResourceAllocationAPIGroupClient());
+    adapters.registerClient(V1beta1DynamicResourceAllocationAPIGroupDSL.class,
+        new V1beta1DynamicResourceAllocationAPIGroupClient());
     adapters.registerClient(V1DynamicresourceAllocationAPIGroupDSL.class,
         new V1DynamicResourceAllocationAPIGroupClient());
     adapters.registerClient(CertificatesAPIGroupDSL.class, new CertificatesAPIGroupClient());

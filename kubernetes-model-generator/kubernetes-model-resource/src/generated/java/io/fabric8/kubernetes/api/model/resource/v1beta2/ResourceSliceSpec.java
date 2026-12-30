@@ -124,7 +124,7 @@ public class ResourceSliceSpec implements Editable<ResourceSliceSpecBuilder>, Ku
     }
 
     /**
-     * AllNodes indicates that all nodes have access to the resources in the pool.<br><p> <br><p> Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
+     * allNodes indicates that all nodes have access to the resources in the pool.<br><p> <br><p> Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
      */
     @JsonProperty("allNodes")
     public Boolean getAllNodes() {
@@ -132,7 +132,7 @@ public class ResourceSliceSpec implements Editable<ResourceSliceSpecBuilder>, Ku
     }
 
     /**
-     * AllNodes indicates that all nodes have access to the resources in the pool.<br><p> <br><p> Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
+     * allNodes indicates that all nodes have access to the resources in the pool.<br><p> <br><p> Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
      */
     @JsonProperty("allNodes")
     public void setAllNodes(Boolean allNodes) {
@@ -140,7 +140,7 @@ public class ResourceSliceSpec implements Editable<ResourceSliceSpecBuilder>, Ku
     }
 
     /**
-     * Devices lists some or all of the devices in this pool.<br><p> <br><p> Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.<br><p> <br><p> Only one of Devices and SharedCounters can be set in a ResourceSlice.
+     * devices lists some or all of the devices in this pool.<br><p> <br><p> Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.<br><p> <br><p> Only one of Devices and SharedCounters can be set in a ResourceSlice.
      */
     @JsonProperty("devices")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -149,7 +149,7 @@ public class ResourceSliceSpec implements Editable<ResourceSliceSpecBuilder>, Ku
     }
 
     /**
-     * Devices lists some or all of the devices in this pool.<br><p> <br><p> Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.<br><p> <br><p> Only one of Devices and SharedCounters can be set in a ResourceSlice.
+     * devices lists some or all of the devices in this pool.<br><p> <br><p> Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.<br><p> <br><p> Only one of Devices and SharedCounters can be set in a ResourceSlice.
      */
     @JsonProperty("devices")
     public void setDevices(List<Device> devices) {
@@ -157,7 +157,7 @@ public class ResourceSliceSpec implements Editable<ResourceSliceSpecBuilder>, Ku
     }
 
     /**
-     * Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.<br><p> <br><p> Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
+     * driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.<br><p> <br><p> Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
      */
     @JsonProperty("driver")
     public String getDriver() {
@@ -165,7 +165,7 @@ public class ResourceSliceSpec implements Editable<ResourceSliceSpecBuilder>, Ku
     }
 
     /**
-     * Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.<br><p> <br><p> Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
+     * driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.<br><p> <br><p> Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
      */
     @JsonProperty("driver")
     public void setDriver(String driver) {
@@ -173,7 +173,7 @@ public class ResourceSliceSpec implements Editable<ResourceSliceSpecBuilder>, Ku
     }
 
     /**
-     * NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.<br><p> <br><p> This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.<br><p> <br><p> Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set. This field is immutable.
+     * nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.<br><p> <br><p> This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.<br><p> <br><p> Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set. This field is immutable.
      */
     @JsonProperty("nodeName")
     public String getNodeName() {
@@ -181,7 +181,7 @@ public class ResourceSliceSpec implements Editable<ResourceSliceSpecBuilder>, Ku
     }
 
     /**
-     * NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.<br><p> <br><p> This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.<br><p> <br><p> Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set. This field is immutable.
+     * nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.<br><p> <br><p> This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.<br><p> <br><p> Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set. This field is immutable.
      */
     @JsonProperty("nodeName")
     public void setNodeName(String nodeName) {
@@ -205,7 +205,7 @@ public class ResourceSliceSpec implements Editable<ResourceSliceSpecBuilder>, Ku
     }
 
     /**
-     * PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.<br><p> <br><p> When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
+     * partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.<br><p> <br><p> When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
      */
     @JsonProperty("partitionTypeAttribute")
     public String getPartitionTypeAttribute() {
@@ -213,7 +213,7 @@ public class ResourceSliceSpec implements Editable<ResourceSliceSpecBuilder>, Ku
     }
 
     /**
-     * PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.<br><p> <br><p> When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
+     * partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.<br><p> <br><p> When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
      */
     @JsonProperty("partitionTypeAttribute")
     public void setPartitionTypeAttribute(String partitionTypeAttribute) {
@@ -221,7 +221,7 @@ public class ResourceSliceSpec implements Editable<ResourceSliceSpecBuilder>, Ku
     }
 
     /**
-     * PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.<br><p> <br><p> Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
+     * perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.<br><p> <br><p> Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
      */
     @JsonProperty("perDeviceNodeSelection")
     public Boolean getPerDeviceNodeSelection() {
@@ -229,7 +229,7 @@ public class ResourceSliceSpec implements Editable<ResourceSliceSpecBuilder>, Ku
     }
 
     /**
-     * PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.<br><p> <br><p> Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
+     * perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.<br><p> <br><p> Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
      */
     @JsonProperty("perDeviceNodeSelection")
     public void setPerDeviceNodeSelection(Boolean perDeviceNodeSelection) {
@@ -253,7 +253,7 @@ public class ResourceSliceSpec implements Editable<ResourceSliceSpecBuilder>, Ku
     }
 
     /**
-     * SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.<br><p> <br><p> The names of the counter sets must be unique in the ResourcePool.<br><p> <br><p> Only one of Devices and SharedCounters can be set in a ResourceSlice.<br><p> <br><p> The maximum number of counter sets is 8.
+     * sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.<br><p> <br><p> The names of the counter sets must be unique in the ResourcePool.<br><p> <br><p> Only one of Devices and SharedCounters can be set in a ResourceSlice.<br><p> <br><p> The maximum number of counter sets is 8.
      */
     @JsonProperty("sharedCounters")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -262,7 +262,7 @@ public class ResourceSliceSpec implements Editable<ResourceSliceSpecBuilder>, Ku
     }
 
     /**
-     * SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.<br><p> <br><p> The names of the counter sets must be unique in the ResourcePool.<br><p> <br><p> Only one of Devices and SharedCounters can be set in a ResourceSlice.<br><p> <br><p> The maximum number of counter sets is 8.
+     * sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.<br><p> <br><p> The names of the counter sets must be unique in the ResourcePool.<br><p> <br><p> Only one of Devices and SharedCounters can be set in a ResourceSlice.<br><p> <br><p> The maximum number of counter sets is 8.
      */
     @JsonProperty("sharedCounters")
     public void setSharedCounters(List<CounterSet> sharedCounters) {
@@ -270,7 +270,7 @@ public class ResourceSliceSpec implements Editable<ResourceSliceSpecBuilder>, Ku
     }
 
     /**
-     * SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:<br><p> <br><p> - "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This<br><p>   value cannot be specified unless "NodeUnprepareResources" is also listed<br><p>   (or "&#42;" is specified).<br><p> - "NodeUnprepareResources": NodeUnprepareResources gRPC calls are skipped. - "&#42;": All node-local resource operations are skipped.<br><p> <br><p> Other values may be added in the future. The kubelet must ignore unknown values.
+     * skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:<br><p> <br><p> - "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This<br><p>   value cannot be specified unless "NodeUnprepareResources" is also listed<br><p>   (or "&#42;" is specified).<br><p> - "NodeUnprepareResources": NodeUnprepareResources gRPC calls are skipped. - "&#42;": All node-local resource operations are skipped.<br><p> <br><p> Other values may be added in the future. The kubelet must ignore unknown values.
      */
     @JsonProperty("skipNodeOperations")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -279,7 +279,7 @@ public class ResourceSliceSpec implements Editable<ResourceSliceSpecBuilder>, Ku
     }
 
     /**
-     * SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:<br><p> <br><p> - "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This<br><p>   value cannot be specified unless "NodeUnprepareResources" is also listed<br><p>   (or "&#42;" is specified).<br><p> - "NodeUnprepareResources": NodeUnprepareResources gRPC calls are skipped. - "&#42;": All node-local resource operations are skipped.<br><p> <br><p> Other values may be added in the future. The kubelet must ignore unknown values.
+     * skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:<br><p> <br><p> - "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This<br><p>   value cannot be specified unless "NodeUnprepareResources" is also listed<br><p>   (or "&#42;" is specified).<br><p> - "NodeUnprepareResources": NodeUnprepareResources gRPC calls are skipped. - "&#42;": All node-local resource operations are skipped.<br><p> <br><p> Other values may be added in the future. The kubelet must ignore unknown values.
      */
     @JsonProperty("skipNodeOperations")
     public void setSkipNodeOperations(List<String> skipNodeOperations) {

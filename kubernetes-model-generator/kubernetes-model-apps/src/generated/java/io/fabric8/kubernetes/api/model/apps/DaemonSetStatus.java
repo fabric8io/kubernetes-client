@@ -121,7 +121,7 @@ public class DaemonSetStatus implements Editable<DaemonSetStatusBuilder>, Kubern
     }
 
     /**
-     * Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+     * collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
      */
     @JsonProperty("collisionCount")
     public Integer getCollisionCount() {
@@ -129,7 +129,7 @@ public class DaemonSetStatus implements Editable<DaemonSetStatusBuilder>, Kubern
     }
 
     /**
-     * Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+     * collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
      */
     @JsonProperty("collisionCount")
     public void setCollisionCount(Integer collisionCount) {
@@ -137,7 +137,7 @@ public class DaemonSetStatus implements Editable<DaemonSetStatusBuilder>, Kubern
     }
 
     /**
-     * Represents the latest available observations of a DaemonSet's current state.
+     * conditions lists the latest available observations of a DaemonSet's current state.
      */
     @JsonProperty("conditions")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -146,7 +146,7 @@ public class DaemonSetStatus implements Editable<DaemonSetStatusBuilder>, Kubern
     }
 
     /**
-     * Represents the latest available observations of a DaemonSet's current state.
+     * conditions lists the latest available observations of a DaemonSet's current state.
      */
     @JsonProperty("conditions")
     public void setConditions(List<DaemonSetCondition> conditions) {
@@ -154,7 +154,7 @@ public class DaemonSetStatus implements Editable<DaemonSetStatusBuilder>, Kubern
     }
 
     /**
-     * The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+     * currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
      */
     @JsonProperty("currentNumberScheduled")
     public Integer getCurrentNumberScheduled() {
@@ -162,7 +162,7 @@ public class DaemonSetStatus implements Editable<DaemonSetStatusBuilder>, Kubern
     }
 
     /**
-     * The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+     * currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
      */
     @JsonProperty("currentNumberScheduled")
     public void setCurrentNumberScheduled(Integer currentNumberScheduled) {
@@ -170,7 +170,7 @@ public class DaemonSetStatus implements Editable<DaemonSetStatusBuilder>, Kubern
     }
 
     /**
-     * The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+     * desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
      */
     @JsonProperty("desiredNumberScheduled")
     public Integer getDesiredNumberScheduled() {
@@ -178,7 +178,7 @@ public class DaemonSetStatus implements Editable<DaemonSetStatusBuilder>, Kubern
     }
 
     /**
-     * The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+     * desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
      */
     @JsonProperty("desiredNumberScheduled")
     public void setDesiredNumberScheduled(Integer desiredNumberScheduled) {
@@ -186,7 +186,7 @@ public class DaemonSetStatus implements Editable<DaemonSetStatusBuilder>, Kubern
     }
 
     /**
-     * The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
+     * numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
      */
     @JsonProperty("numberAvailable")
     public Integer getNumberAvailable() {
@@ -194,7 +194,7 @@ public class DaemonSetStatus implements Editable<DaemonSetStatusBuilder>, Kubern
     }
 
     /**
-     * The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
+     * numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
      */
     @JsonProperty("numberAvailable")
     public void setNumberAvailable(Integer numberAvailable) {
@@ -202,7 +202,7 @@ public class DaemonSetStatus implements Editable<DaemonSetStatusBuilder>, Kubern
     }
 
     /**
-     * The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+     * numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
      */
     @JsonProperty("numberMisscheduled")
     public Integer getNumberMisscheduled() {
@@ -210,7 +210,7 @@ public class DaemonSetStatus implements Editable<DaemonSetStatusBuilder>, Kubern
     }
 
     /**
-     * The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+     * numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
      */
     @JsonProperty("numberMisscheduled")
     public void setNumberMisscheduled(Integer numberMisscheduled) {
@@ -234,7 +234,7 @@ public class DaemonSetStatus implements Editable<DaemonSetStatusBuilder>, Kubern
     }
 
     /**
-     * The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
+     * numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
      */
     @JsonProperty("numberUnavailable")
     public Integer getNumberUnavailable() {
@@ -242,7 +242,7 @@ public class DaemonSetStatus implements Editable<DaemonSetStatusBuilder>, Kubern
     }
 
     /**
-     * The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
+     * numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
      */
     @JsonProperty("numberUnavailable")
     public void setNumberUnavailable(Integer numberUnavailable) {
@@ -250,7 +250,7 @@ public class DaemonSetStatus implements Editable<DaemonSetStatusBuilder>, Kubern
     }
 
     /**
-     * The most recent generation observed by the daemon set controller.
+     * observedGeneration is the most recent generation observed by the daemon set controller.
      */
     @JsonProperty("observedGeneration")
     public Long getObservedGeneration() {
@@ -258,7 +258,7 @@ public class DaemonSetStatus implements Editable<DaemonSetStatusBuilder>, Kubern
     }
 
     /**
-     * The most recent generation observed by the daemon set controller.
+     * observedGeneration is the most recent generation observed by the daemon set controller.
      */
     @JsonProperty("observedGeneration")
     public void setObservedGeneration(Long observedGeneration) {
@@ -266,7 +266,7 @@ public class DaemonSetStatus implements Editable<DaemonSetStatusBuilder>, Kubern
     }
 
     /**
-     * The total number of nodes that are running updated daemon pod
+     * updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
      */
     @JsonProperty("updatedNumberScheduled")
     public Integer getUpdatedNumberScheduled() {
@@ -274,7 +274,7 @@ public class DaemonSetStatus implements Editable<DaemonSetStatusBuilder>, Kubern
     }
 
     /**
-     * The total number of nodes that are running updated daemon pod
+     * updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
      */
     @JsonProperty("updatedNumberScheduled")
     public void setUpdatedNumberScheduled(Integer updatedNumberScheduled) {

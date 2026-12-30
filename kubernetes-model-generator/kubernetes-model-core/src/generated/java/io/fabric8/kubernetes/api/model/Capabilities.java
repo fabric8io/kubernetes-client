@@ -61,7 +61,7 @@ public class Capabilities implements Editable<CapabilitiesBuilder>, KubernetesRe
     }
 
     /**
-     * Added capabilities
+     * add lists the capabilities to add to the container.
      */
     @JsonProperty("add")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -70,7 +70,7 @@ public class Capabilities implements Editable<CapabilitiesBuilder>, KubernetesRe
     }
 
     /**
-     * Added capabilities
+     * add lists the capabilities to add to the container.
      */
     @JsonProperty("add")
     public void setAdd(List<String> add) {
@@ -78,7 +78,7 @@ public class Capabilities implements Editable<CapabilitiesBuilder>, KubernetesRe
     }
 
     /**
-     * Removed capabilities
+     * drop lists the capabilities to remove from the container.
      */
     @JsonProperty("drop")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -87,7 +87,7 @@ public class Capabilities implements Editable<CapabilitiesBuilder>, KubernetesRe
     }
 
     /**
-     * Removed capabilities
+     * drop lists the capabilities to remove from the container.
      */
     @JsonProperty("drop")
     public void setDrop(List<String> drop) {

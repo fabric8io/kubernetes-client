@@ -56,7 +56,7 @@ public class NamespaceSpec implements Editable<NamespaceSpecBuilder>, Kubernetes
     }
 
     /**
-     * Finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
+     * finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
      */
     @JsonProperty("finalizers")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -65,7 +65,7 @@ public class NamespaceSpec implements Editable<NamespaceSpecBuilder>, Kubernetes
     }
 
     /**
-     * Finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
+     * finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
      */
     @JsonProperty("finalizers")
     public void setFinalizers(List<String> finalizers) {

@@ -728,10 +728,6 @@ public class PodSecurityContextFluent<A extends io.fabric8.kubernetes.api.model.
     return new SeccompProfileNested(null);
   }
   
-  public A withNewSeccompProfile(String localhostProfile,String type) {
-    return (A) this.withSeccompProfile(new SeccompProfile(localhostProfile, type));
-  }
-  
   public SeccompProfileNested<A> withNewSeccompProfileLike(SeccompProfile item) {
     return new SeccompProfileNested(item);
   }

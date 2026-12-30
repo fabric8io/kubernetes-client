@@ -14,6 +14,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Predicate;
 
 /**
@@ -25,6 +26,7 @@ public class DeviceClassSpecFluent<A extends io.fabric8.kubernetes.api.model.res
   private Map<String,Object> additionalProperties;
   private ArrayList<DeviceClassConfigurationBuilder> config = new ArrayList<DeviceClassConfigurationBuilder>();
   private String extendedResourceName;
+  private ExtendedResourceRequestBuilder extendedResourceRequest;
   private ArrayList<DeviceSelectorBuilder> selectors = new ArrayList<DeviceSelectorBuilder>();
 
   public DeviceClassSpecFluent() {
@@ -156,6 +158,10 @@ public class DeviceClassSpecFluent<A extends io.fabric8.kubernetes.api.model.res
     return this.config.get(index).build();
   }
   
+  public ExtendedResourceRequest buildExtendedResourceRequest() {
+    return this.extendedResourceRequest != null ? this.extendedResourceRequest.build() : null;
+  }
+  
   public DeviceClassConfiguration buildFirstConfig() {
     return this.config.get(0).build();
   }
@@ -203,6 +209,7 @@ public class DeviceClassSpecFluent<A extends io.fabric8.kubernetes.api.model.res
     if (instance != null) {
         this.withConfig(instance.getConfig());
         this.withExtendedResourceName(instance.getExtendedResourceName());
+        this.withExtendedResourceRequest(instance.getExtendedResourceRequest());
         this.withSelectors(instance.getSelectors());
         this.withAdditionalProperties(instance.getAdditionalProperties());
     }
@@ -213,6 +220,10 @@ public class DeviceClassSpecFluent<A extends io.fabric8.kubernetes.api.model.res
       throw new RuntimeException(String.format("Can't edit %s. Index exceeds size.", "config"));
     }
     return this.setNewConfigLike(index, this.buildConfig(index));
+  }
+  
+  public ExtendedResourceRequestNested<A> editExtendedResourceRequest() {
+    return this.withNewExtendedResourceRequestLike(Optional.ofNullable(this.buildExtendedResourceRequest()).orElse(null));
   }
   
   public ConfigNested<A> editFirstConfig() {
@@ -273,6 +284,14 @@ public class DeviceClassSpecFluent<A extends io.fabric8.kubernetes.api.model.res
     return this.setNewSelectorLike(index, this.buildSelector(index));
   }
   
+  public ExtendedResourceRequestNested<A> editOrNewExtendedResourceRequest() {
+    return this.withNewExtendedResourceRequestLike(Optional.ofNullable(this.buildExtendedResourceRequest()).orElse(new ExtendedResourceRequestBuilder().build()));
+  }
+  
+  public ExtendedResourceRequestNested<A> editOrNewExtendedResourceRequestLike(ExtendedResourceRequest item) {
+    return this.withNewExtendedResourceRequestLike(Optional.ofNullable(this.buildExtendedResourceRequest()).orElse(item));
+  }
+  
   public SelectorsNested<A> editSelector(int index) {
     if (selectors.size() <= index) {
       throw new RuntimeException(String.format("Can't edit %s. Index exceeds size.", "selectors"));
@@ -295,6 +314,9 @@ public class DeviceClassSpecFluent<A extends io.fabric8.kubernetes.api.model.res
       return false;
     }
     if (!(Objects.equals(extendedResourceName, that.extendedResourceName))) {
+      return false;
+    }
+    if (!(Objects.equals(extendedResourceRequest, that.extendedResourceRequest))) {
       return false;
     }
     if (!(Objects.equals(selectors, that.selectors))) {
@@ -326,6 +348,10 @@ public class DeviceClassSpecFluent<A extends io.fabric8.kubernetes.api.model.res
     return this.extendedResourceName != null;
   }
   
+  public boolean hasExtendedResourceRequest() {
+    return this.extendedResourceRequest != null;
+  }
+  
   public boolean hasMatchingConfig(Predicate<DeviceClassConfigurationBuilder> predicate) {
       for (DeviceClassConfigurationBuilder item : config) {
         if (predicate.test(item)) {
@@ -349,7 +375,7 @@ public class DeviceClassSpecFluent<A extends io.fabric8.kubernetes.api.model.res
   }
   
   public int hashCode() {
-    return Objects.hash(config, extendedResourceName, selectors, additionalProperties);
+    return Objects.hash(config, extendedResourceName, extendedResourceRequest, selectors, additionalProperties);
   }
   
   public A removeAllFromConfig(Collection<DeviceClassConfiguration> items) {
@@ -507,6 +533,11 @@ public class DeviceClassSpecFluent<A extends io.fabric8.kubernetes.api.model.res
         sb.append(extendedResourceName);
         sb.append(",");
     }
+    if (!(extendedResourceRequest == null)) {
+        sb.append("extendedResourceRequest:");
+        sb.append(extendedResourceRequest);
+        sb.append(",");
+    }
     if (!(selectors == null) && !(selectors.isEmpty())) {
         sb.append("selectors:");
         sb.append(selectors);
@@ -562,6 +593,26 @@ public class DeviceClassSpecFluent<A extends io.fabric8.kubernetes.api.model.res
     return (A) this;
   }
   
+  public A withExtendedResourceRequest(ExtendedResourceRequest extendedResourceRequest) {
+    this._visitables.remove("extendedResourceRequest");
+    if (extendedResourceRequest != null) {
+        this.extendedResourceRequest = new ExtendedResourceRequestBuilder(extendedResourceRequest);
+        this._visitables.get("extendedResourceRequest").add(this.extendedResourceRequest);
+    } else {
+        this.extendedResourceRequest = null;
+        this._visitables.get("extendedResourceRequest").remove(this.extendedResourceRequest);
+    }
+    return (A) this;
+  }
+  
+  public ExtendedResourceRequestNested<A> withNewExtendedResourceRequest() {
+    return new ExtendedResourceRequestNested(null);
+  }
+  
+  public ExtendedResourceRequestNested<A> withNewExtendedResourceRequestLike(ExtendedResourceRequest item) {
+    return new ExtendedResourceRequestNested(item);
+  }
+  
   public A withSelectors(List<DeviceSelector> selectors) {
     if (this.selectors != null) {
       this._visitables.get("selectors").clear();
@@ -604,6 +655,23 @@ public class DeviceClassSpecFluent<A extends io.fabric8.kubernetes.api.model.res
     }
     
     public N endConfig() {
+      return and();
+    }
+    
+  }
+  public class ExtendedResourceRequestNested<N> extends ExtendedResourceRequestFluent<ExtendedResourceRequestNested<N>> implements Nested<N>{
+  
+    ExtendedResourceRequestBuilder builder;
+  
+    ExtendedResourceRequestNested(ExtendedResourceRequest item) {
+      this.builder = new ExtendedResourceRequestBuilder(this, item);
+    }
+  
+    public N and() {
+      return (N) DeviceClassSpecFluent.this.withExtendedResourceRequest(builder.build());
+    }
+    
+    public N endExtendedResourceRequest() {
       return and();
     }
     

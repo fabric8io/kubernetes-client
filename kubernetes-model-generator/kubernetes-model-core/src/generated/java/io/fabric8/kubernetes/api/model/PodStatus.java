@@ -30,11 +30,11 @@ import tools.jackson.databind.annotation.JsonDeserialize;
     "containerStatuses",
     "ephemeralContainerStatuses",
     "extendedResourceClaimStatus",
+    "extraNodeAllocatableResources",
     "hostIP",
     "hostIPs",
     "initContainerStatuses",
     "message",
-    "nodeAllocatableResourceClaimStatuses",
     "nominatedNodeName",
     "observedGeneration",
     "phase",
@@ -46,7 +46,7 @@ import tools.jackson.databind.annotation.JsonDeserialize;
     "resourceClaimStatuses",
     "resources",
     "startTime",
-    "volumeHealth"
+    "volumeStatuses"
 })
 @ToString
 @EqualsAndHashCode
@@ -73,6 +73,9 @@ public class PodStatus implements Editable<PodStatusBuilder>, KubernetesResource
     private List<ContainerStatus> ephemeralContainerStatuses = new ArrayList<>();
     @JsonProperty("extendedResourceClaimStatus")
     private PodExtendedResourceClaimStatus extendedResourceClaimStatus;
+    @JsonProperty("extraNodeAllocatableResources")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private List<ExtraNodeAllocatableResource> extraNodeAllocatableResources = new ArrayList<>();
     @JsonProperty("hostIP")
     private String hostIP;
     @JsonProperty("hostIPs")
@@ -83,9 +86,6 @@ public class PodStatus implements Editable<PodStatusBuilder>, KubernetesResource
     private List<ContainerStatus> initContainerStatuses = new ArrayList<>();
     @JsonProperty("message")
     private String message;
-    @JsonProperty("nodeAllocatableResourceClaimStatuses")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private List<NodeAllocatableResourceClaimStatus> nodeAllocatableResourceClaimStatuses = new ArrayList<>();
     @JsonProperty("nominatedNodeName")
     private String nominatedNodeName;
     @JsonProperty("observedGeneration")
@@ -110,9 +110,9 @@ public class PodStatus implements Editable<PodStatusBuilder>, KubernetesResource
     private ResourceRequirements resources;
     @JsonProperty("startTime")
     private String startTime;
-    @JsonProperty("volumeHealth")
+    @JsonProperty("volumeStatuses")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private List<PodVolumeHealth> volumeHealth = new ArrayList<>();
+    private List<PodVolumeStatus> volumeStatuses = new ArrayList<>();
     @JsonIgnore
     private Map<String, Object> additionalProperties = new LinkedHashMap<String, Object>();
 
@@ -122,18 +122,18 @@ public class PodStatus implements Editable<PodStatusBuilder>, KubernetesResource
     public PodStatus() {
     }
 
-    public PodStatus(Map<String, Quantity> allocatedResources, List<PodCondition> conditions, List<ContainerStatus> containerStatuses, List<ContainerStatus> ephemeralContainerStatuses, PodExtendedResourceClaimStatus extendedResourceClaimStatus, String hostIP, List<HostIP> hostIPs, List<ContainerStatus> initContainerStatuses, String message, List<NodeAllocatableResourceClaimStatus> nodeAllocatableResourceClaimStatuses, String nominatedNodeName, Long observedGeneration, String phase, String podIP, List<PodIP> podIPs, String qosClass, String reason, String resize, List<PodResourceClaimStatus> resourceClaimStatuses, ResourceRequirements resources, String startTime, List<PodVolumeHealth> volumeHealth) {
+    public PodStatus(Map<String, Quantity> allocatedResources, List<PodCondition> conditions, List<ContainerStatus> containerStatuses, List<ContainerStatus> ephemeralContainerStatuses, PodExtendedResourceClaimStatus extendedResourceClaimStatus, List<ExtraNodeAllocatableResource> extraNodeAllocatableResources, String hostIP, List<HostIP> hostIPs, List<ContainerStatus> initContainerStatuses, String message, String nominatedNodeName, Long observedGeneration, String phase, String podIP, List<PodIP> podIPs, String qosClass, String reason, String resize, List<PodResourceClaimStatus> resourceClaimStatuses, ResourceRequirements resources, String startTime, List<PodVolumeStatus> volumeStatuses) {
         super();
         this.allocatedResources = allocatedResources;
         this.conditions = conditions;
         this.containerStatuses = containerStatuses;
         this.ephemeralContainerStatuses = ephemeralContainerStatuses;
         this.extendedResourceClaimStatus = extendedResourceClaimStatus;
+        this.extraNodeAllocatableResources = extraNodeAllocatableResources;
         this.hostIP = hostIP;
         this.hostIPs = hostIPs;
         this.initContainerStatuses = initContainerStatuses;
         this.message = message;
-        this.nodeAllocatableResourceClaimStatuses = nodeAllocatableResourceClaimStatuses;
         this.nominatedNodeName = nominatedNodeName;
         this.observedGeneration = observedGeneration;
         this.phase = phase;
@@ -145,11 +145,11 @@ public class PodStatus implements Editable<PodStatusBuilder>, KubernetesResource
         this.resourceClaimStatuses = resourceClaimStatuses;
         this.resources = resources;
         this.startTime = startTime;
-        this.volumeHealth = volumeHealth;
+        this.volumeStatuses = volumeStatuses;
     }
 
     /**
-     * AllocatedResources is the total requests allocated for this pod by the node. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod.
+     * AllocatedResources is the total requests allocated for this pod by the node, including pod.spec.overhead. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod, plus pod.spec.overhead if specified.
      */
     @JsonProperty("allocatedResources")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -158,7 +158,7 @@ public class PodStatus implements Editable<PodStatusBuilder>, KubernetesResource
     }
 
     /**
-     * AllocatedResources is the total requests allocated for this pod by the node. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod.
+     * AllocatedResources is the total requests allocated for this pod by the node, including pod.spec.overhead. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod, plus pod.spec.overhead if specified.
      */
     @JsonProperty("allocatedResources")
     public void setAllocatedResources(Map<String, Quantity> allocatedResources) {
@@ -233,6 +233,23 @@ public class PodStatus implements Editable<PodStatusBuilder>, KubernetesResource
     }
 
     /**
+     * extraNodeAllocatableResources lists node allocatable resources that the pod and its containers use in addition to their spec, for example for the devices allocated to the pod's DRA claims. The scheduler sets them before it binds the pod. Allowed are the resources that v1.Node reports in `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources), such as "cpu", "memory", "ephemeral-storage", and "hugepages-&lt;size&gt;".<br><p> <br><p> The list has one pod entry, with an empty containerName, and at most one entry for each init or regular container. The pod's total footprint is its spec plus the pod entry, so the pod entry must cover what the container entries add to the peak of the spec, across the init, sidecar, and regular containers. For resources that the pod level resources (`spec.resources`) set, that value is the footprint and must already include the extra resources.
+     */
+    @JsonProperty("extraNodeAllocatableResources")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    public List<ExtraNodeAllocatableResource> getExtraNodeAllocatableResources() {
+        return extraNodeAllocatableResources;
+    }
+
+    /**
+     * extraNodeAllocatableResources lists node allocatable resources that the pod and its containers use in addition to their spec, for example for the devices allocated to the pod's DRA claims. The scheduler sets them before it binds the pod. Allowed are the resources that v1.Node reports in `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources), such as "cpu", "memory", "ephemeral-storage", and "hugepages-&lt;size&gt;".<br><p> <br><p> The list has one pod entry, with an empty containerName, and at most one entry for each init or regular container. The pod's total footprint is its spec plus the pod entry, so the pod entry must cover what the container entries add to the peak of the spec, across the init, sidecar, and regular containers. For resources that the pod level resources (`spec.resources`) set, that value is the footprint and must already include the extra resources.
+     */
+    @JsonProperty("extraNodeAllocatableResources")
+    public void setExtraNodeAllocatableResources(List<ExtraNodeAllocatableResource> extraNodeAllocatableResources) {
+        this.extraNodeAllocatableResources = extraNodeAllocatableResources;
+    }
+
+    /**
      * hostIP holds the IP address of the host to which the pod is assigned. Empty if the pod has not started yet. A pod can be assigned to a node that has a problem in kubelet which in turns mean that HostIP will not be updated even if there is a node is assigned to pod
      */
     @JsonProperty("hostIP")
@@ -296,23 +313,6 @@ public class PodStatus implements Editable<PodStatusBuilder>, KubernetesResource
     @JsonProperty("message")
     public void setMessage(String message) {
         this.message = message;
-    }
-
-    /**
-     * NodeAllocatableResourceClaimStatuses contains the status of node-allocatable resources that were allocated for this pod through DRA claims. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages.
-     */
-    @JsonProperty("nodeAllocatableResourceClaimStatuses")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    public List<NodeAllocatableResourceClaimStatus> getNodeAllocatableResourceClaimStatuses() {
-        return nodeAllocatableResourceClaimStatuses;
-    }
-
-    /**
-     * NodeAllocatableResourceClaimStatuses contains the status of node-allocatable resources that were allocated for this pod through DRA claims. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages.
-     */
-    @JsonProperty("nodeAllocatableResourceClaimStatuses")
-    public void setNodeAllocatableResourceClaimStatuses(List<NodeAllocatableResourceClaimStatus> nodeAllocatableResourceClaimStatuses) {
-        this.nodeAllocatableResourceClaimStatuses = nodeAllocatableResourceClaimStatuses;
     }
 
     /**
@@ -429,7 +429,7 @@ public class PodStatus implements Editable<PodStatusBuilder>, KubernetesResource
     }
 
     /**
-     * Status of resources resize desired for pod's containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to "Proposed" Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
+     * Status of resources resize desired for pod's containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to "Proposed"<br><p> <br><p> Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
      */
     @JsonProperty("resize")
     public String getResize() {
@@ -437,7 +437,7 @@ public class PodStatus implements Editable<PodStatusBuilder>, KubernetesResource
     }
 
     /**
-     * Status of resources resize desired for pod's containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to "Proposed" Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
+     * Status of resources resize desired for pod's containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to "Proposed"<br><p> <br><p> Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
      */
     @JsonProperty("resize")
     public void setResize(String resize) {
@@ -494,20 +494,20 @@ public class PodStatus implements Editable<PodStatusBuilder>, KubernetesResource
     }
 
     /**
-     * volumeHealth contains node-reported health for each volume the pod is using. Populated by the kubelet on the pod's node.
+     * VolumeStatuses contains the status of individual volumes used by this pod. This is an alpha field and requires enabling the CSIVolumeHealth or DynamicNodeLocalEphemeralVolumes feature gate.
      */
-    @JsonProperty("volumeHealth")
+    @JsonProperty("volumeStatuses")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    public List<PodVolumeHealth> getVolumeHealth() {
-        return volumeHealth;
+    public List<PodVolumeStatus> getVolumeStatuses() {
+        return volumeStatuses;
     }
 
     /**
-     * volumeHealth contains node-reported health for each volume the pod is using. Populated by the kubelet on the pod's node.
+     * VolumeStatuses contains the status of individual volumes used by this pod. This is an alpha field and requires enabling the CSIVolumeHealth or DynamicNodeLocalEphemeralVolumes feature gate.
      */
-    @JsonProperty("volumeHealth")
-    public void setVolumeHealth(List<PodVolumeHealth> volumeHealth) {
-        this.volumeHealth = volumeHealth;
+    @JsonProperty("volumeStatuses")
+    public void setVolumeStatuses(List<PodVolumeStatus> volumeStatuses) {
+        this.volumeStatuses = volumeStatuses;
     }
 
     @JsonIgnore

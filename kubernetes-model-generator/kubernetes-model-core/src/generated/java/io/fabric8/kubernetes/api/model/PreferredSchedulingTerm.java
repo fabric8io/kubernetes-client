@@ -73,7 +73,7 @@ public class PreferredSchedulingTerm implements Editable<PreferredSchedulingTerm
     }
 
     /**
-     * Weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
+     * weight is the weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
      */
     @JsonProperty("weight")
     public Integer getWeight() {
@@ -81,7 +81,7 @@ public class PreferredSchedulingTerm implements Editable<PreferredSchedulingTerm
     }
 
     /**
-     * Weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
+     * weight is the weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
      */
     @JsonProperty("weight")
     public void setWeight(Integer weight) {

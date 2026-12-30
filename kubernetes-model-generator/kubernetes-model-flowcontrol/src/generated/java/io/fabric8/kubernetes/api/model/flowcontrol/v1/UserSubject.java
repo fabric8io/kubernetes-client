@@ -82,7 +82,7 @@ public class UserSubject implements Editable<UserSubjectBuilder>, KubernetesReso
     }
 
     /**
-     * `name` is the username that matches, or "&#42;" to match all usernames. Required.
+     * name is the username that matches, or "&#42;" to match all usernames. Required.
      */
     @JsonProperty("name")
     public String getName() {
@@ -90,7 +90,7 @@ public class UserSubject implements Editable<UserSubjectBuilder>, KubernetesReso
     }
 
     /**
-     * `name` is the username that matches, or "&#42;" to match all usernames. Required.
+     * name is the username that matches, or "&#42;" to match all usernames. Required.
      */
     @JsonProperty("name")
     public void setName(String name) {

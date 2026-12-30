@@ -57,7 +57,7 @@ public class ContainerStateWaiting implements Editable<ContainerStateWaitingBuil
     }
 
     /**
-     * Message regarding why the container is not yet running.
+     * message regarding why the container is not yet running.
      */
     @JsonProperty("message")
     public String getMessage() {
@@ -65,7 +65,7 @@ public class ContainerStateWaiting implements Editable<ContainerStateWaitingBuil
     }
 
     /**
-     * Message regarding why the container is not yet running.
+     * message regarding why the container is not yet running.
      */
     @JsonProperty("message")
     public void setMessage(String message) {
@@ -73,7 +73,7 @@ public class ContainerStateWaiting implements Editable<ContainerStateWaitingBuil
     }
 
     /**
-     * (brief) reason the container is not yet running.
+     * reason the container is not yet running.
      */
     @JsonProperty("reason")
     public String getReason() {
@@ -81,7 +81,7 @@ public class ContainerStateWaiting implements Editable<ContainerStateWaitingBuil
     }
 
     /**
-     * (brief) reason the container is not yet running.
+     * reason the container is not yet running.
      */
     @JsonProperty("reason")
     public void setReason(String reason) {

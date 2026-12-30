@@ -53,7 +53,7 @@ public class ImageVolumeStatus implements Editable<ImageVolumeStatusBuilder>, Ku
     }
 
     /**
-     * ImageRef is the digest of the image used for this volume. It should have a value that's similar to the pod's status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
+     * imageRef is the digest of the image used for this volume. It should have a value that's similar to the pod's status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
      */
     @JsonProperty("imageRef")
     public String getImageRef() {
@@ -61,7 +61,7 @@ public class ImageVolumeStatus implements Editable<ImageVolumeStatusBuilder>, Ku
     }
 
     /**
-     * ImageRef is the digest of the image used for this volume. It should have a value that's similar to the pod's status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
+     * imageRef is the digest of the image used for this volume. It should have a value that's similar to the pod's status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
      */
     @JsonProperty("imageRef")
     public void setImageRef(String imageRef) {

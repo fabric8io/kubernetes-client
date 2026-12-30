@@ -22,6 +22,7 @@ import java.util.function.Predicate;
 public class SubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.api.model.authorization.v1.SubjectAccessReviewSpecFluent<A>> extends BaseFluent<A>{
 
   private Map<String,Object> additionalProperties;
+  private AuthorizationOptionsBuilder authorizationOptions;
   private Map<String,List<String>> extra;
   private List<String> groups = new ArrayList<String>();
   private NonResourceAttributesBuilder nonResourceAttributes;
@@ -104,6 +105,10 @@ public class SubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.api.m
     return (A) this;
   }
   
+  public AuthorizationOptions buildAuthorizationOptions() {
+    return this.authorizationOptions != null ? this.authorizationOptions.build() : null;
+  }
+  
   public NonResourceAttributes buildNonResourceAttributes() {
     return this.nonResourceAttributes != null ? this.nonResourceAttributes.build() : null;
   }
@@ -115,6 +120,7 @@ public class SubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.api.m
   protected void copyInstance(SubjectAccessReviewSpec instance) {
     instance = instance != null ? instance : new SubjectAccessReviewSpec();
     if (instance != null) {
+        this.withAuthorizationOptions(instance.getAuthorizationOptions());
         this.withExtra(instance.getExtra());
         this.withGroups(instance.getGroups());
         this.withNonResourceAttributes(instance.getNonResourceAttributes());
@@ -125,8 +131,20 @@ public class SubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.api.m
     }
   }
   
+  public AuthorizationOptionsNested<A> editAuthorizationOptions() {
+    return this.withNewAuthorizationOptionsLike(Optional.ofNullable(this.buildAuthorizationOptions()).orElse(null));
+  }
+  
   public NonResourceAttributesNested<A> editNonResourceAttributes() {
     return this.withNewNonResourceAttributesLike(Optional.ofNullable(this.buildNonResourceAttributes()).orElse(null));
+  }
+  
+  public AuthorizationOptionsNested<A> editOrNewAuthorizationOptions() {
+    return this.withNewAuthorizationOptionsLike(Optional.ofNullable(this.buildAuthorizationOptions()).orElse(new AuthorizationOptionsBuilder().build()));
+  }
+  
+  public AuthorizationOptionsNested<A> editOrNewAuthorizationOptionsLike(AuthorizationOptions item) {
+    return this.withNewAuthorizationOptionsLike(Optional.ofNullable(this.buildAuthorizationOptions()).orElse(item));
   }
   
   public NonResourceAttributesNested<A> editOrNewNonResourceAttributes() {
@@ -160,6 +178,9 @@ public class SubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.api.m
       return false;
     }
     SubjectAccessReviewSpecFluent that = (SubjectAccessReviewSpecFluent) o;
+    if (!(Objects.equals(authorizationOptions, that.authorizationOptions))) {
+      return false;
+    }
     if (!(Objects.equals(extra, that.extra))) {
       return false;
     }
@@ -229,6 +250,10 @@ public class SubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.api.m
     return this.additionalProperties != null;
   }
   
+  public boolean hasAuthorizationOptions() {
+    return this.authorizationOptions != null;
+  }
+  
   public boolean hasExtra() {
     return this.extra != null;
   }
@@ -263,7 +288,7 @@ public class SubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.api.m
   }
   
   public int hashCode() {
-    return Objects.hash(extra, groups, nonResourceAttributes, resourceAttributes, uid, user, additionalProperties);
+    return Objects.hash(authorizationOptions, extra, groups, nonResourceAttributes, resourceAttributes, uid, user, additionalProperties);
   }
   
   public A removeAllFromGroups(Collection<String> items) {
@@ -345,6 +370,11 @@ public class SubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.api.m
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("{");
+    if (!(authorizationOptions == null)) {
+        sb.append("authorizationOptions:");
+        sb.append(authorizationOptions);
+        sb.append(",");
+    }
     if (!(extra == null) && !(extra.isEmpty())) {
         sb.append("extra:");
         sb.append(extra);
@@ -392,6 +422,18 @@ public class SubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.api.m
     return (A) this;
   }
   
+  public A withAuthorizationOptions(AuthorizationOptions authorizationOptions) {
+    this._visitables.remove("authorizationOptions");
+    if (authorizationOptions != null) {
+        this.authorizationOptions = new AuthorizationOptionsBuilder(authorizationOptions);
+        this._visitables.get("authorizationOptions").add(this.authorizationOptions);
+    } else {
+        this.authorizationOptions = null;
+        this._visitables.get("authorizationOptions").remove(this.authorizationOptions);
+    }
+    return (A) this;
+  }
+  
   public <K,V>A withExtra(Map<String,List<String>> extra) {
     if (extra == null) {
       this.extra = null;
@@ -424,6 +466,14 @@ public class SubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.api.m
       }
     }
     return (A) this;
+  }
+  
+  public AuthorizationOptionsNested<A> withNewAuthorizationOptions() {
+    return new AuthorizationOptionsNested(null);
+  }
+  
+  public AuthorizationOptionsNested<A> withNewAuthorizationOptionsLike(AuthorizationOptions item) {
+    return new AuthorizationOptionsNested(item);
   }
   
   public NonResourceAttributesNested<A> withNewNonResourceAttributes() {
@@ -478,6 +528,23 @@ public class SubjectAccessReviewSpecFluent<A extends io.fabric8.kubernetes.api.m
   public A withUser(String user) {
     this.user = user;
     return (A) this;
+  }
+  public class AuthorizationOptionsNested<N> extends AuthorizationOptionsFluent<AuthorizationOptionsNested<N>> implements Nested<N>{
+  
+    AuthorizationOptionsBuilder builder;
+  
+    AuthorizationOptionsNested(AuthorizationOptions item) {
+      this.builder = new AuthorizationOptionsBuilder(this, item);
+    }
+  
+    public N and() {
+      return (N) SubjectAccessReviewSpecFluent.this.withAuthorizationOptions(builder.build());
+    }
+    
+    public N endAuthorizationOptions() {
+      return and();
+    }
+    
   }
   public class NonResourceAttributesNested<N> extends NonResourceAttributesFluent<NonResourceAttributesNested<N>> implements Nested<N>{
   

@@ -25,7 +25,7 @@ public class SubjectAccessReviewStatusBuilder extends SubjectAccessReviewStatusF
   }
 
   public SubjectAccessReviewStatus build() {
-    SubjectAccessReviewStatus buildable = new SubjectAccessReviewStatus(fluent.getAllowed(), fluent.getDenied(), fluent.getEvaluationError(), fluent.getReason());
+    SubjectAccessReviewStatus buildable = new SubjectAccessReviewStatus(fluent.getAllowed(), fluent.buildConditionalDecision(), fluent.getDenied(), fluent.getEvaluationError(), fluent.getReason());
     buildable.setAdditionalProperties(fluent.getAdditionalProperties());
     return buildable;
   }

@@ -1,10 +1,10 @@
 package io.fabric8.kubernetes.api.model.batch.v1;
 
 import io.fabric8.kubernetes.api.builder.BaseFluent;
-import io.fabric8.kubernetes.api.model.scheduling.v1alpha3.WorkloadPodGroupDisruptionMode;
-import io.fabric8.kubernetes.api.model.scheduling.v1alpha3.WorkloadPodGroupResourceClaim;
-import io.fabric8.kubernetes.api.model.scheduling.v1alpha3.WorkloadPodGroupSchedulingConstraints;
-import io.fabric8.kubernetes.api.model.scheduling.v1alpha3.WorkloadPodGroupSchedulingPolicy;
+import io.fabric8.kubernetes.api.model.scheduling.v1.WorkloadPodGroupDisruptionMode;
+import io.fabric8.kubernetes.api.model.scheduling.v1.WorkloadPodGroupResourceClaim;
+import io.fabric8.kubernetes.api.model.scheduling.v1.WorkloadPodGroupSchedulingConstraints;
+import io.fabric8.kubernetes.api.model.scheduling.v1.WorkloadPodGroupSchedulingPolicy;
 import java.lang.Object;
 import java.lang.String;
 import java.lang.StringBuilder;

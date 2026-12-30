@@ -77,7 +77,7 @@ public class ContainerStateTerminated implements Editable<ContainerStateTerminat
     }
 
     /**
-     * Container's ID in the format '&lt;type&gt;://&lt;container_id&gt;'
+     * containerID is the container's ID in the format '&lt;type&gt;://&lt;container_id&gt;'
      */
     @JsonProperty("containerID")
     public String getContainerID() {
@@ -85,7 +85,7 @@ public class ContainerStateTerminated implements Editable<ContainerStateTerminat
     }
 
     /**
-     * Container's ID in the format '&lt;type&gt;://&lt;container_id&gt;'
+     * containerID is the container's ID in the format '&lt;type&gt;://&lt;container_id&gt;'
      */
     @JsonProperty("containerID")
     public void setContainerID(String containerID) {
@@ -93,7 +93,7 @@ public class ContainerStateTerminated implements Editable<ContainerStateTerminat
     }
 
     /**
-     * Exit status from the last termination of the container
+     * exitCode is the exit status from the last termination of the container
      */
     @JsonProperty("exitCode")
     public Integer getExitCode() {
@@ -101,7 +101,7 @@ public class ContainerStateTerminated implements Editable<ContainerStateTerminat
     }
 
     /**
-     * Exit status from the last termination of the container
+     * exitCode is the exit status from the last termination of the container
      */
     @JsonProperty("exitCode")
     public void setExitCode(Integer exitCode) {
@@ -125,7 +125,7 @@ public class ContainerStateTerminated implements Editable<ContainerStateTerminat
     }
 
     /**
-     * Message regarding the last termination of the container
+     * message regarding the last termination of the container
      */
     @JsonProperty("message")
     public String getMessage() {
@@ -133,7 +133,7 @@ public class ContainerStateTerminated implements Editable<ContainerStateTerminat
     }
 
     /**
-     * Message regarding the last termination of the container
+     * message regarding the last termination of the container
      */
     @JsonProperty("message")
     public void setMessage(String message) {
@@ -141,7 +141,7 @@ public class ContainerStateTerminated implements Editable<ContainerStateTerminat
     }
 
     /**
-     * (brief) reason from the last termination of the container
+     * reason from the last termination of the container
      */
     @JsonProperty("reason")
     public String getReason() {
@@ -149,7 +149,7 @@ public class ContainerStateTerminated implements Editable<ContainerStateTerminat
     }
 
     /**
-     * (brief) reason from the last termination of the container
+     * reason from the last termination of the container
      */
     @JsonProperty("reason")
     public void setReason(String reason) {
@@ -157,7 +157,7 @@ public class ContainerStateTerminated implements Editable<ContainerStateTerminat
     }
 
     /**
-     * Signal from the last termination of the container
+     * signal from the last termination of the container
      */
     @JsonProperty("signal")
     public Integer getSignal() {
@@ -165,7 +165,7 @@ public class ContainerStateTerminated implements Editable<ContainerStateTerminat
     }
 
     /**
-     * Signal from the last termination of the container
+     * signal from the last termination of the container
      */
     @JsonProperty("signal")
     public void setSignal(Integer signal) {

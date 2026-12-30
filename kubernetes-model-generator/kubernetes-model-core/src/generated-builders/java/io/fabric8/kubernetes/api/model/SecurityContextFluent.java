@@ -23,6 +23,7 @@ public class SecurityContextFluent<A extends io.fabric8.kubernetes.api.model.Sec
   private Boolean allowPrivilegeEscalation;
   private AppArmorProfileBuilder appArmorProfile;
   private CapabilitiesBuilder capabilities;
+  private CgroupOptionsBuilder cgroupOptions;
   private Boolean privileged;
   private String procMount;
   private Boolean readOnlyRootFilesystem;
@@ -68,6 +69,10 @@ public class SecurityContextFluent<A extends io.fabric8.kubernetes.api.model.Sec
     return this.capabilities != null ? this.capabilities.build() : null;
   }
   
+  public CgroupOptions buildCgroupOptions() {
+    return this.cgroupOptions != null ? this.cgroupOptions.build() : null;
+  }
+  
   public SELinuxOptions buildSeLinuxOptions() {
     return this.seLinuxOptions != null ? this.seLinuxOptions.build() : null;
   }
@@ -86,6 +91,7 @@ public class SecurityContextFluent<A extends io.fabric8.kubernetes.api.model.Sec
         this.withAllowPrivilegeEscalation(instance.getAllowPrivilegeEscalation());
         this.withAppArmorProfile(instance.getAppArmorProfile());
         this.withCapabilities(instance.getCapabilities());
+        this.withCgroupOptions(instance.getCgroupOptions());
         this.withPrivileged(instance.getPrivileged());
         this.withProcMount(instance.getProcMount());
         this.withReadOnlyRootFilesystem(instance.getReadOnlyRootFilesystem());
@@ -107,6 +113,10 @@ public class SecurityContextFluent<A extends io.fabric8.kubernetes.api.model.Sec
     return this.withNewCapabilitiesLike(Optional.ofNullable(this.buildCapabilities()).orElse(null));
   }
   
+  public CgroupOptionsNested<A> editCgroupOptions() {
+    return this.withNewCgroupOptionsLike(Optional.ofNullable(this.buildCgroupOptions()).orElse(null));
+  }
+  
   public AppArmorProfileNested<A> editOrNewAppArmorProfile() {
     return this.withNewAppArmorProfileLike(Optional.ofNullable(this.buildAppArmorProfile()).orElse(new AppArmorProfileBuilder().build()));
   }
@@ -121,6 +131,14 @@ public class SecurityContextFluent<A extends io.fabric8.kubernetes.api.model.Sec
   
   public CapabilitiesNested<A> editOrNewCapabilitiesLike(Capabilities item) {
     return this.withNewCapabilitiesLike(Optional.ofNullable(this.buildCapabilities()).orElse(item));
+  }
+  
+  public CgroupOptionsNested<A> editOrNewCgroupOptions() {
+    return this.withNewCgroupOptionsLike(Optional.ofNullable(this.buildCgroupOptions()).orElse(new CgroupOptionsBuilder().build()));
+  }
+  
+  public CgroupOptionsNested<A> editOrNewCgroupOptionsLike(CgroupOptions item) {
+    return this.withNewCgroupOptionsLike(Optional.ofNullable(this.buildCgroupOptions()).orElse(item));
   }
   
   public SeLinuxOptionsNested<A> editOrNewSeLinuxOptions() {
@@ -177,6 +195,9 @@ public class SecurityContextFluent<A extends io.fabric8.kubernetes.api.model.Sec
       return false;
     }
     if (!(Objects.equals(capabilities, that.capabilities))) {
+      return false;
+    }
+    if (!(Objects.equals(cgroupOptions, that.cgroupOptions))) {
       return false;
     }
     if (!(Objects.equals(privileged, that.privileged))) {
@@ -260,6 +281,10 @@ public class SecurityContextFluent<A extends io.fabric8.kubernetes.api.model.Sec
     return this.capabilities != null;
   }
   
+  public boolean hasCgroupOptions() {
+    return this.cgroupOptions != null;
+  }
+  
   public boolean hasPrivileged() {
     return this.privileged != null;
   }
@@ -297,7 +322,7 @@ public class SecurityContextFluent<A extends io.fabric8.kubernetes.api.model.Sec
   }
   
   public int hashCode() {
-    return Objects.hash(allowPrivilegeEscalation, appArmorProfile, capabilities, privileged, procMount, readOnlyRootFilesystem, runAsGroup, runAsNonRoot, runAsUser, seLinuxOptions, seccompProfile, windowsOptions, additionalProperties);
+    return Objects.hash(allowPrivilegeEscalation, appArmorProfile, capabilities, cgroupOptions, privileged, procMount, readOnlyRootFilesystem, runAsGroup, runAsNonRoot, runAsUser, seLinuxOptions, seccompProfile, windowsOptions, additionalProperties);
   }
   
   public A removeFromAdditionalProperties(String key) {
@@ -340,6 +365,11 @@ public class SecurityContextFluent<A extends io.fabric8.kubernetes.api.model.Sec
     if (!(capabilities == null)) {
         sb.append("capabilities:");
         sb.append(capabilities);
+        sb.append(",");
+    }
+    if (!(cgroupOptions == null)) {
+        sb.append("cgroupOptions:");
+        sb.append(cgroupOptions);
         sb.append(",");
     }
     if (!(privileged == null)) {
@@ -437,6 +467,18 @@ public class SecurityContextFluent<A extends io.fabric8.kubernetes.api.model.Sec
     return (A) this;
   }
   
+  public A withCgroupOptions(CgroupOptions cgroupOptions) {
+    this._visitables.remove("cgroupOptions");
+    if (cgroupOptions != null) {
+        this.cgroupOptions = new CgroupOptionsBuilder(cgroupOptions);
+        this._visitables.get("cgroupOptions").add(this.cgroupOptions);
+    } else {
+        this.cgroupOptions = null;
+        this._visitables.get("cgroupOptions").remove(this.cgroupOptions);
+    }
+    return (A) this;
+  }
+  
   public AppArmorProfileNested<A> withNewAppArmorProfile() {
     return new AppArmorProfileNested(null);
   }
@@ -457,6 +499,18 @@ public class SecurityContextFluent<A extends io.fabric8.kubernetes.api.model.Sec
     return new CapabilitiesNested(item);
   }
   
+  public CgroupOptionsNested<A> withNewCgroupOptions() {
+    return new CgroupOptionsNested(null);
+  }
+  
+  public A withNewCgroupOptions(String mountMode) {
+    return (A) this.withCgroupOptions(new CgroupOptions(mountMode));
+  }
+  
+  public CgroupOptionsNested<A> withNewCgroupOptionsLike(CgroupOptions item) {
+    return new CgroupOptionsNested(item);
+  }
+  
   public SeLinuxOptionsNested<A> withNewSeLinuxOptions() {
     return new SeLinuxOptionsNested(null);
   }
@@ -471,10 +525,6 @@ public class SecurityContextFluent<A extends io.fabric8.kubernetes.api.model.Sec
   
   public SeccompProfileNested<A> withNewSeccompProfile() {
     return new SeccompProfileNested(null);
-  }
-  
-  public A withNewSeccompProfile(String localhostProfile,String type) {
-    return (A) this.withSeccompProfile(new SeccompProfile(localhostProfile, type));
   }
   
   public SeccompProfileNested<A> withNewSeccompProfileLike(SeccompProfile item) {
@@ -600,6 +650,23 @@ public class SecurityContextFluent<A extends io.fabric8.kubernetes.api.model.Sec
     }
     
     public N endCapabilities() {
+      return and();
+    }
+    
+  }
+  public class CgroupOptionsNested<N> extends CgroupOptionsFluent<CgroupOptionsNested<N>> implements Nested<N>{
+  
+    CgroupOptionsBuilder builder;
+  
+    CgroupOptionsNested(CgroupOptions item) {
+      this.builder = new CgroupOptionsBuilder(this, item);
+    }
+  
+    public N and() {
+      return (N) SecurityContextFluent.this.withCgroupOptions(builder.build());
+    }
+    
+    public N endCgroupOptions() {
       return and();
     }
     

@@ -184,7 +184,7 @@ public class CompositePodGroupTemplate implements Editable<CompositePodGroupTemp
     }
 
     /**
-     * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+     * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
      */
     @JsonProperty("preemptionPolicy")
     public String getPreemptionPolicy() {
@@ -192,7 +192,7 @@ public class CompositePodGroupTemplate implements Editable<CompositePodGroupTemp
     }
 
     /**
-     * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+     * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
      */
     @JsonProperty("preemptionPolicy")
     public void setPreemptionPolicy(String preemptionPolicy) {
@@ -200,7 +200,7 @@ public class CompositePodGroupTemplate implements Editable<CompositePodGroupTemp
     }
 
     /**
-     * priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
+     * priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. The higher the value, the higher the priority. This field is immutable.
      */
     @JsonProperty("priority")
     public Integer getPriority() {
@@ -208,7 +208,7 @@ public class CompositePodGroupTemplate implements Editable<CompositePodGroupTemp
     }
 
     /**
-     * priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
+     * priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. The higher the value, the higher the priority. This field is immutable.
      */
     @JsonProperty("priority")
     public void setPriority(Integer priority) {
@@ -216,7 +216,7 @@ public class CompositePodGroupTemplate implements Editable<CompositePodGroupTemp
     }
 
     /**
-     * priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. If no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, composite pod groups created from this template will have the priority set to zero. This field is immutable.
+     * priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. This field is immutable.
      */
     @JsonProperty("priorityClassName")
     public String getPriorityClassName() {
@@ -224,7 +224,7 @@ public class CompositePodGroupTemplate implements Editable<CompositePodGroupTemp
     }
 
     /**
-     * priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. If no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, composite pod groups created from this template will have the priority set to zero. This field is immutable.
+     * priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. This field is immutable.
      */
     @JsonProperty("priorityClassName")
     public void setPriorityClassName(String priorityClassName) {

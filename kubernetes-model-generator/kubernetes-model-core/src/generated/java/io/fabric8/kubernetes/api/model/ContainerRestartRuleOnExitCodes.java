@@ -60,7 +60,7 @@ public class ContainerRestartRuleOnExitCodes implements Editable<ContainerRestar
     }
 
     /**
-     * Represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the<br><p>   set of specified values.<br><p> - NotIn: the requirement is satisfied if the container exit code is<br><p>   not in the set of specified values.
+     * operator represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the<br><p>   set of specified values.<br><p> - NotIn: the requirement is satisfied if the container exit code is<br><p>   not in the set of specified values.
      */
     @JsonProperty("operator")
     public String getOperator() {
@@ -68,7 +68,7 @@ public class ContainerRestartRuleOnExitCodes implements Editable<ContainerRestar
     }
 
     /**
-     * Represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the<br><p>   set of specified values.<br><p> - NotIn: the requirement is satisfied if the container exit code is<br><p>   not in the set of specified values.
+     * operator represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the<br><p>   set of specified values.<br><p> - NotIn: the requirement is satisfied if the container exit code is<br><p>   not in the set of specified values.
      */
     @JsonProperty("operator")
     public void setOperator(String operator) {
@@ -76,7 +76,7 @@ public class ContainerRestartRuleOnExitCodes implements Editable<ContainerRestar
     }
 
     /**
-     * Specifies the set of values to check for container exit codes. At most 255 elements are allowed.
+     * values specifies the set of values to check for container exit codes. At most 255 elements are allowed.
      */
     @JsonProperty("values")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -85,7 +85,7 @@ public class ContainerRestartRuleOnExitCodes implements Editable<ContainerRestar
     }
 
     /**
-     * Specifies the set of values to check for container exit codes. At most 255 elements are allowed.
+     * values specifies the set of values to check for container exit codes. At most 255 elements are allowed.
      */
     @JsonProperty("values")
     public void setValues(List<Integer> values) {

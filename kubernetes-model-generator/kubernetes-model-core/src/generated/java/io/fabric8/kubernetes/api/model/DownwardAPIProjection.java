@@ -56,7 +56,7 @@ public class DownwardAPIProjection implements Editable<DownwardAPIProjectionBuil
     }
 
     /**
-     * Items is a list of DownwardAPIVolume file
+     * items is a list of DownwardAPIVolume file
      */
     @JsonProperty("items")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -65,7 +65,7 @@ public class DownwardAPIProjection implements Editable<DownwardAPIProjectionBuil
     }
 
     /**
-     * Items is a list of DownwardAPIVolume file
+     * items is a list of DownwardAPIVolume file
      */
     @JsonProperty("items")
     public void setItems(List<DownwardAPIVolumeFile> items) {

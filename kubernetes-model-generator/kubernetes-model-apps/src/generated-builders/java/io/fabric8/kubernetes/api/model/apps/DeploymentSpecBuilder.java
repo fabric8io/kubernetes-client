@@ -25,7 +25,7 @@ public class DeploymentSpecBuilder extends DeploymentSpecFluent<DeploymentSpecBu
   }
 
   public DeploymentSpec build() {
-    DeploymentSpec buildable = new DeploymentSpec(fluent.getMinReadySeconds(), fluent.getPaused(), fluent.getProgressDeadlineSeconds(), fluent.getReplicas(), fluent.getRevisionHistoryLimit(), fluent.buildSelector(), fluent.buildStrategy(), fluent.buildTemplate());
+    DeploymentSpec buildable = new DeploymentSpec(fluent.getMinReadySeconds(), fluent.getPaused(), fluent.getProgressDeadlineSeconds(), fluent.getReplicas(), fluent.getRevisionHistoryLimit(), fluent.buildScheduling(), fluent.buildSelector(), fluent.buildStrategy(), fluent.buildTemplate());
     buildable.setAdditionalProperties(fluent.getAdditionalProperties());
     return buildable;
   }

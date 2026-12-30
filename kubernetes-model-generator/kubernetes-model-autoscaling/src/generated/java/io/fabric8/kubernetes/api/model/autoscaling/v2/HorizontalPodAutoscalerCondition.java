@@ -166,7 +166,7 @@ public class HorizontalPodAutoscalerCondition implements Editable<HorizontalPodA
     }
 
     /**
-     * status is the status of the condition (True, False, Unknown)
+     * status is the status of the condition, should be one of True, False, Unknown
      */
     @JsonProperty("status")
     public String getStatus() {
@@ -174,7 +174,7 @@ public class HorizontalPodAutoscalerCondition implements Editable<HorizontalPodA
     }
 
     /**
-     * status is the status of the condition (True, False, Unknown)
+     * status is the status of the condition, should be one of True, False, Unknown
      */
     @JsonProperty("status")
     public void setStatus(String status) {

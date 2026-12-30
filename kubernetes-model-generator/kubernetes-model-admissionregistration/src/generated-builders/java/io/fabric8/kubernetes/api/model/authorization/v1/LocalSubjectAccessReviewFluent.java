@@ -5,7 +5,6 @@ import io.fabric8.kubernetes.api.builder.Nested;
 import io.fabric8.kubernetes.api.model.ObjectMeta;
 import io.fabric8.kubernetes.api.model.ObjectMetaBuilder;
 import io.fabric8.kubernetes.api.model.ObjectMetaFluent;
-import java.lang.Boolean;
 import java.lang.Object;
 import java.lang.String;
 import java.lang.StringBuilder;
@@ -296,10 +295,6 @@ public class LocalSubjectAccessReviewFluent<A extends io.fabric8.kubernetes.api.
   
   public StatusNested<A> withNewStatus() {
     return new StatusNested(null);
-  }
-  
-  public A withNewStatus(Boolean allowed,Boolean denied,String evaluationError,String reason) {
-    return (A) this.withStatus(new SubjectAccessReviewStatus(allowed, denied, evaluationError, reason));
   }
   
   public StatusNested<A> withNewStatusLike(SubjectAccessReviewStatus item) {

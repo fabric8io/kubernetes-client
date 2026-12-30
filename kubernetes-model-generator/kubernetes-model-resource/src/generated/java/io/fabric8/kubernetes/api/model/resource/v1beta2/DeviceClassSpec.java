@@ -42,6 +42,7 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 @JsonPropertyOrder({
     "config",
     "extendedResourceName",
+    "extendedResourceRequest",
     "selectors"
 })
 @ToString
@@ -74,6 +75,8 @@ public class DeviceClassSpec implements Editable<DeviceClassSpecBuilder>, Kubern
     private List<DeviceClassConfiguration> config = new ArrayList<>();
     @JsonProperty("extendedResourceName")
     private String extendedResourceName;
+    @JsonProperty("extendedResourceRequest")
+    private ExtendedResourceRequest extendedResourceRequest;
     @JsonProperty("selectors")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private List<DeviceSelector> selectors = new ArrayList<>();
@@ -86,15 +89,16 @@ public class DeviceClassSpec implements Editable<DeviceClassSpecBuilder>, Kubern
     public DeviceClassSpec() {
     }
 
-    public DeviceClassSpec(List<DeviceClassConfiguration> config, String extendedResourceName, List<DeviceSelector> selectors) {
+    public DeviceClassSpec(List<DeviceClassConfiguration> config, String extendedResourceName, ExtendedResourceRequest extendedResourceRequest, List<DeviceSelector> selectors) {
         super();
         this.config = config;
         this.extendedResourceName = extendedResourceName;
+        this.extendedResourceRequest = extendedResourceRequest;
         this.selectors = selectors;
     }
 
     /**
-     * Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.<br><p> <br><p> They are passed to the driver, but are not considered while allocating the claim.
+     * config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.<br><p> <br><p> They are passed to the driver, but are not considered while allocating the claim.
      */
     @JsonProperty("config")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -103,7 +107,7 @@ public class DeviceClassSpec implements Editable<DeviceClassSpecBuilder>, Kubern
     }
 
     /**
-     * Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.<br><p> <br><p> They are passed to the driver, but are not considered while allocating the claim.
+     * config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.<br><p> <br><p> They are passed to the driver, but are not considered while allocating the claim.
      */
     @JsonProperty("config")
     public void setConfig(List<DeviceClassConfiguration> config) {
@@ -111,7 +115,7 @@ public class DeviceClassSpec implements Editable<DeviceClassSpecBuilder>, Kubern
     }
 
     /**
-     * ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+     * extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
      */
     @JsonProperty("extendedResourceName")
     public String getExtendedResourceName() {
@@ -119,7 +123,7 @@ public class DeviceClassSpec implements Editable<DeviceClassSpecBuilder>, Kubern
     }
 
     /**
-     * ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+     * extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
      */
     @JsonProperty("extendedResourceName")
     public void setExtendedResourceName(String extendedResourceName) {
@@ -127,7 +131,23 @@ public class DeviceClassSpec implements Editable<DeviceClassSpecBuilder>, Kubern
     }
 
     /**
-     * Each selector must be satisfied by a device which is claimed via this class.
+     * DeviceClassSpec is used in a [DeviceClass] to define what can be allocated and how to configure it.
+     */
+    @JsonProperty("extendedResourceRequest")
+    public ExtendedResourceRequest getExtendedResourceRequest() {
+        return extendedResourceRequest;
+    }
+
+    /**
+     * DeviceClassSpec is used in a [DeviceClass] to define what can be allocated and how to configure it.
+     */
+    @JsonProperty("extendedResourceRequest")
+    public void setExtendedResourceRequest(ExtendedResourceRequest extendedResourceRequest) {
+        this.extendedResourceRequest = extendedResourceRequest;
+    }
+
+    /**
+     * selectors must be satisfied by a device which is claimed via this class.
      */
     @JsonProperty("selectors")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -136,7 +156,7 @@ public class DeviceClassSpec implements Editable<DeviceClassSpecBuilder>, Kubern
     }
 
     /**
-     * Each selector must be satisfied by a device which is claimed via this class.
+     * selectors must be satisfied by a device which is claimed via this class.
      */
     @JsonProperty("selectors")
     public void setSelectors(List<DeviceSelector> selectors) {

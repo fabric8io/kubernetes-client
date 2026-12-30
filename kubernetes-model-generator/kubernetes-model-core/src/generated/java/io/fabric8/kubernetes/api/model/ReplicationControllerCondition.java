@@ -85,7 +85,7 @@ public class ReplicationControllerCondition implements Editable<ReplicationContr
     }
 
     /**
-     * A human readable message indicating details about the transition.
+     * message is a human readable message indicating details about the transition.
      */
     @JsonProperty("message")
     public String getMessage() {
@@ -93,7 +93,7 @@ public class ReplicationControllerCondition implements Editable<ReplicationContr
     }
 
     /**
-     * A human readable message indicating details about the transition.
+     * message is a human readable message indicating details about the transition.
      */
     @JsonProperty("message")
     public void setMessage(String message) {
@@ -101,7 +101,7 @@ public class ReplicationControllerCondition implements Editable<ReplicationContr
     }
 
     /**
-     * The reason for the condition's last transition.
+     * reason is the reason for the condition's last transition.
      */
     @JsonProperty("reason")
     public String getReason() {
@@ -109,7 +109,7 @@ public class ReplicationControllerCondition implements Editable<ReplicationContr
     }
 
     /**
-     * The reason for the condition's last transition.
+     * reason is the reason for the condition's last transition.
      */
     @JsonProperty("reason")
     public void setReason(String reason) {
@@ -117,7 +117,7 @@ public class ReplicationControllerCondition implements Editable<ReplicationContr
     }
 
     /**
-     * Status of the condition, one of True, False, Unknown.
+     * status of the condition, one of True, False, Unknown.
      */
     @JsonProperty("status")
     public String getStatus() {
@@ -125,7 +125,7 @@ public class ReplicationControllerCondition implements Editable<ReplicationContr
     }
 
     /**
-     * Status of the condition, one of True, False, Unknown.
+     * status of the condition, one of True, False, Unknown.
      */
     @JsonProperty("status")
     public void setStatus(String status) {
@@ -133,7 +133,7 @@ public class ReplicationControllerCondition implements Editable<ReplicationContr
     }
 
     /**
-     * Type of replication controller condition.
+     * type is the type of replication controller condition.
      */
     @JsonProperty("type")
     public String getType() {
@@ -141,7 +141,7 @@ public class ReplicationControllerCondition implements Editable<ReplicationContr
     }
 
     /**
-     * Type of replication controller condition.
+     * type is the type of replication controller condition.
      */
     @JsonProperty("type")
     public void setType(String type) {

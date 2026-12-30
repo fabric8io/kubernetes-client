@@ -2,6 +2,7 @@ package io.fabric8.kubernetes.api.model.resource.v1beta2;
 
 import io.fabric8.kubernetes.api.builder.BaseFluent;
 import io.fabric8.kubernetes.api.builder.Nested;
+import java.lang.Boolean;
 import java.lang.Object;
 import java.lang.String;
 import java.lang.StringBuilder;
@@ -202,8 +203,8 @@ public class DeviceTaintRuleSpecFluent<A extends io.fabric8.kubernetes.api.model
     return new DeviceSelectorNested(null);
   }
   
-  public A withNewDeviceSelector(String device,String driver,String pool) {
-    return (A) this.withDeviceSelector(new DeviceTaintSelector(device, driver, pool));
+  public A withNewDeviceSelector(Boolean all,String device,String driver,String pool) {
+    return (A) this.withDeviceSelector(new DeviceTaintSelector(all, device, driver, pool));
   }
   
   public DeviceSelectorNested<A> withNewDeviceSelectorLike(DeviceTaintSelector item) {

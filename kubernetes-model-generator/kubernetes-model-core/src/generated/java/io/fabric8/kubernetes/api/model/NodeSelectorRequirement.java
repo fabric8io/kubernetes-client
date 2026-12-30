@@ -64,7 +64,7 @@ public class NodeSelectorRequirement implements Editable<NodeSelectorRequirement
     }
 
     /**
-     * The label key that the selector applies to.
+     * key is the label key that the selector applies to.
      */
     @JsonProperty("key")
     public String getKey() {
@@ -72,7 +72,7 @@ public class NodeSelectorRequirement implements Editable<NodeSelectorRequirement
     }
 
     /**
-     * The label key that the selector applies to.
+     * key is the label key that the selector applies to.
      */
     @JsonProperty("key")
     public void setKey(String key) {
@@ -80,7 +80,7 @@ public class NodeSelectorRequirement implements Editable<NodeSelectorRequirement
     }
 
     /**
-     * Represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
+     * operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
      */
     @JsonProperty("operator")
     public String getOperator() {
@@ -88,7 +88,7 @@ public class NodeSelectorRequirement implements Editable<NodeSelectorRequirement
     }
 
     /**
-     * Represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
+     * operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
      */
     @JsonProperty("operator")
     public void setOperator(String operator) {
@@ -96,7 +96,7 @@ public class NodeSelectorRequirement implements Editable<NodeSelectorRequirement
     }
 
     /**
-     * An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.
+     * values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.
      */
     @JsonProperty("values")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -105,7 +105,7 @@ public class NodeSelectorRequirement implements Editable<NodeSelectorRequirement
     }
 
     /**
-     * An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.
+     * values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.
      */
     @JsonProperty("values")
     public void setValues(List<String> values) {

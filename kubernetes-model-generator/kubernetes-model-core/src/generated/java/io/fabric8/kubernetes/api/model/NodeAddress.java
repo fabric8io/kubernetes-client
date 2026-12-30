@@ -57,7 +57,7 @@ public class NodeAddress implements Editable<NodeAddressBuilder>, KubernetesReso
     }
 
     /**
-     * The node address.
+     * address is the node address.
      */
     @JsonProperty("address")
     public String getAddress() {
@@ -65,7 +65,7 @@ public class NodeAddress implements Editable<NodeAddressBuilder>, KubernetesReso
     }
 
     /**
-     * The node address.
+     * address is the node address.
      */
     @JsonProperty("address")
     public void setAddress(String address) {
@@ -73,7 +73,7 @@ public class NodeAddress implements Editable<NodeAddressBuilder>, KubernetesReso
     }
 
     /**
-     * Node address type, one of Hostname, ExternalIP or InternalIP.
+     * type is the node address type, one of Hostname, ExternalIP or InternalIP.
      */
     @JsonProperty("type")
     public String getType() {
@@ -81,7 +81,7 @@ public class NodeAddress implements Editable<NodeAddressBuilder>, KubernetesReso
     }
 
     /**
-     * Node address type, one of Hostname, ExternalIP or InternalIP.
+     * type is the node address type, one of Hostname, ExternalIP or InternalIP.
      */
     @JsonProperty("type")
     public void setType(String type) {

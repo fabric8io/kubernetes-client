@@ -134,7 +134,7 @@ public class JobCondition implements Editable<JobConditionBuilder>, KubernetesRe
     }
 
     /**
-     * Human readable message indicating details about last transition.
+     * message is human readable message indicating details about last transition.
      */
     @JsonProperty("message")
     public String getMessage() {
@@ -142,7 +142,7 @@ public class JobCondition implements Editable<JobConditionBuilder>, KubernetesRe
     }
 
     /**
-     * Human readable message indicating details about last transition.
+     * message is human readable message indicating details about last transition.
      */
     @JsonProperty("message")
     public void setMessage(String message) {
@@ -150,7 +150,7 @@ public class JobCondition implements Editable<JobConditionBuilder>, KubernetesRe
     }
 
     /**
-     * (brief) reason for the condition's last transition.
+     * reason is the brief reason for the condition's last transition.
      */
     @JsonProperty("reason")
     public String getReason() {
@@ -158,7 +158,7 @@ public class JobCondition implements Editable<JobConditionBuilder>, KubernetesRe
     }
 
     /**
-     * (brief) reason for the condition's last transition.
+     * reason is the brief reason for the condition's last transition.
      */
     @JsonProperty("reason")
     public void setReason(String reason) {
@@ -166,7 +166,7 @@ public class JobCondition implements Editable<JobConditionBuilder>, KubernetesRe
     }
 
     /**
-     * Status of the condition, one of True, False, Unknown.
+     * status is the status of the condition, one of True, False, Unknown.
      */
     @JsonProperty("status")
     public String getStatus() {
@@ -174,7 +174,7 @@ public class JobCondition implements Editable<JobConditionBuilder>, KubernetesRe
     }
 
     /**
-     * Status of the condition, one of True, False, Unknown.
+     * status is the status of the condition, one of True, False, Unknown.
      */
     @JsonProperty("status")
     public void setStatus(String status) {
@@ -182,7 +182,7 @@ public class JobCondition implements Editable<JobConditionBuilder>, KubernetesRe
     }
 
     /**
-     * Type of job condition, Complete or Failed.
+     * type is the type of job condition, Complete or Failed.
      */
     @JsonProperty("type")
     public String getType() {
@@ -190,7 +190,7 @@ public class JobCondition implements Editable<JobConditionBuilder>, KubernetesRe
     }
 
     /**
-     * Type of job condition, Complete or Failed.
+     * type is the type of job condition, Complete or Failed.
      */
     @JsonProperty("type")
     public void setType(String type) {

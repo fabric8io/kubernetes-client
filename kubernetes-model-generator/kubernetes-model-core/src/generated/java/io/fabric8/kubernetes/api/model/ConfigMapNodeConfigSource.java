@@ -69,7 +69,7 @@ public class ConfigMapNodeConfigSource implements Editable<ConfigMapNodeConfigSo
     }
 
     /**
-     * KubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
+     * kubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
      */
     @JsonProperty("kubeletConfigKey")
     public String getKubeletConfigKey() {
@@ -77,7 +77,7 @@ public class ConfigMapNodeConfigSource implements Editable<ConfigMapNodeConfigSo
     }
 
     /**
-     * KubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
+     * kubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
      */
     @JsonProperty("kubeletConfigKey")
     public void setKubeletConfigKey(String kubeletConfigKey) {
@@ -85,7 +85,7 @@ public class ConfigMapNodeConfigSource implements Editable<ConfigMapNodeConfigSo
     }
 
     /**
-     * Name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
+     * name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
      */
     @JsonProperty("name")
     public String getName() {
@@ -93,7 +93,7 @@ public class ConfigMapNodeConfigSource implements Editable<ConfigMapNodeConfigSo
     }
 
     /**
-     * Name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
+     * name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -101,7 +101,7 @@ public class ConfigMapNodeConfigSource implements Editable<ConfigMapNodeConfigSo
     }
 
     /**
-     * Namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
+     * namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
      */
     @JsonProperty("namespace")
     public String getNamespace() {
@@ -109,7 +109,7 @@ public class ConfigMapNodeConfigSource implements Editable<ConfigMapNodeConfigSo
     }
 
     /**
-     * Namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
+     * namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
      */
     @JsonProperty("namespace")
     public void setNamespace(String namespace) {
@@ -117,7 +117,7 @@ public class ConfigMapNodeConfigSource implements Editable<ConfigMapNodeConfigSo
     }
 
     /**
-     * ResourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+     * resourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
      */
     @JsonProperty("resourceVersion")
     public String getResourceVersion() {
@@ -125,7 +125,7 @@ public class ConfigMapNodeConfigSource implements Editable<ConfigMapNodeConfigSo
     }
 
     /**
-     * ResourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+     * resourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
      */
     @JsonProperty("resourceVersion")
     public void setResourceVersion(String resourceVersion) {
@@ -133,7 +133,7 @@ public class ConfigMapNodeConfigSource implements Editable<ConfigMapNodeConfigSo
     }
 
     /**
-     * UID is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+     * uid is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
      */
     @JsonProperty("uid")
     public String getUid() {
@@ -141,7 +141,7 @@ public class ConfigMapNodeConfigSource implements Editable<ConfigMapNodeConfigSo
     }
 
     /**
-     * UID is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+     * uid is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
      */
     @JsonProperty("uid")
     public void setUid(String uid) {

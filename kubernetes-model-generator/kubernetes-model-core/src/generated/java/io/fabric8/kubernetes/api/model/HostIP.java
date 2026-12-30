@@ -53,7 +53,7 @@ public class HostIP implements Editable<HostIPBuilder>, KubernetesResource
     }
 
     /**
-     * IP is the IP address assigned to the host
+     * ip is the IP address assigned to the host
      */
     @JsonProperty("ip")
     public String getIp() {
@@ -61,7 +61,7 @@ public class HostIP implements Editable<HostIPBuilder>, KubernetesResource
     }
 
     /**
-     * IP is the IP address assigned to the host
+     * ip is the IP address assigned to the host
      */
     @JsonProperty("ip")
     public void setIp(String ip) {

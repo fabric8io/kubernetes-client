@@ -1,6 +1,7 @@
 package io.fabric8.kubernetes.api.model.resource.v1beta2;
 
 import io.fabric8.kubernetes.api.builder.BaseFluent;
+import java.lang.Boolean;
 import java.lang.Object;
 import java.lang.String;
 import java.lang.StringBuilder;
@@ -16,6 +17,7 @@ import java.util.Objects;
 public class DeviceTaintSelectorFluent<A extends io.fabric8.kubernetes.api.model.resource.v1beta2.DeviceTaintSelectorFluent<A>> extends BaseFluent<A>{
 
   private Map<String,Object> additionalProperties;
+  private Boolean all;
   private String device;
   private String driver;
   private String pool;
@@ -50,6 +52,7 @@ public class DeviceTaintSelectorFluent<A extends io.fabric8.kubernetes.api.model
   protected void copyInstance(DeviceTaintSelector instance) {
     instance = instance != null ? instance : new DeviceTaintSelector();
     if (instance != null) {
+        this.withAll(instance.getAll());
         this.withDevice(instance.getDevice());
         this.withDriver(instance.getDriver());
         this.withPool(instance.getPool());
@@ -68,6 +71,9 @@ public class DeviceTaintSelectorFluent<A extends io.fabric8.kubernetes.api.model
       return false;
     }
     DeviceTaintSelectorFluent that = (DeviceTaintSelectorFluent) o;
+    if (!(Objects.equals(all, that.all))) {
+      return false;
+    }
     if (!(Objects.equals(device, that.device))) {
       return false;
     }
@@ -87,6 +93,10 @@ public class DeviceTaintSelectorFluent<A extends io.fabric8.kubernetes.api.model
     return this.additionalProperties;
   }
   
+  public Boolean getAll() {
+    return this.all;
+  }
+  
   public String getDevice() {
     return this.device;
   }
@@ -103,6 +113,10 @@ public class DeviceTaintSelectorFluent<A extends io.fabric8.kubernetes.api.model
     return this.additionalProperties != null;
   }
   
+  public boolean hasAll() {
+    return this.all != null;
+  }
+  
   public boolean hasDevice() {
     return this.device != null;
   }
@@ -116,7 +130,7 @@ public class DeviceTaintSelectorFluent<A extends io.fabric8.kubernetes.api.model
   }
   
   public int hashCode() {
-    return Objects.hash(device, driver, pool, additionalProperties);
+    return Objects.hash(all, device, driver, pool, additionalProperties);
   }
   
   public A removeFromAdditionalProperties(String key) {
@@ -146,6 +160,11 @@ public class DeviceTaintSelectorFluent<A extends io.fabric8.kubernetes.api.model
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("{");
+    if (!(all == null)) {
+        sb.append("all:");
+        sb.append(all);
+        sb.append(",");
+    }
     if (!(device == null)) {
         sb.append("device:");
         sb.append(device);
@@ -175,6 +194,15 @@ public class DeviceTaintSelectorFluent<A extends io.fabric8.kubernetes.api.model
     } else {
       this.additionalProperties = new LinkedHashMap(additionalProperties);
     }
+    return (A) this;
+  }
+  
+  public A withAll() {
+    return withAll(true);
+  }
+  
+  public A withAll(Boolean all) {
+    this.all = all;
     return (A) this;
   }
   

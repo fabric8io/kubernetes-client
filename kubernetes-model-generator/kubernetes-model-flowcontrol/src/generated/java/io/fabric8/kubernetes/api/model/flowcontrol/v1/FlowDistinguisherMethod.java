@@ -82,7 +82,7 @@ public class FlowDistinguisherMethod implements Editable<FlowDistinguisherMethod
     }
 
     /**
-     * `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+     * type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
      */
     @JsonProperty("type")
     public String getType() {
@@ -90,7 +90,7 @@ public class FlowDistinguisherMethod implements Editable<FlowDistinguisherMethod
     }
 
     /**
-     * `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+     * type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
      */
     @JsonProperty("type")
     public void setType(String type) {

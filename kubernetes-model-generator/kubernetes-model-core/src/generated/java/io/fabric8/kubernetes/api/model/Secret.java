@@ -99,7 +99,7 @@ public class Secret implements Editable<SecretBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * Data contains the secret data. Each key must consist of alphanumeric characters, '-', '_' or '.'. The serialized form of the secret data is a base64 encoded string, representing the arbitrary (possibly non-string) data value here. Described in https://tools.ietf.org/html/rfc4648#section-4
+     * data contains the secret data. Each key must consist of alphanumeric characters, '-', '_' or '.'. The serialized form of the secret data is a base64 encoded string, representing the arbitrary (possibly non-string) data value here. Described in https://tools.ietf.org/html/rfc4648#section-4
      */
     @JsonProperty("data")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -108,7 +108,7 @@ public class Secret implements Editable<SecretBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * Data contains the secret data. Each key must consist of alphanumeric characters, '-', '_' or '.'. The serialized form of the secret data is a base64 encoded string, representing the arbitrary (possibly non-string) data value here. Described in https://tools.ietf.org/html/rfc4648#section-4
+     * data contains the secret data. Each key must consist of alphanumeric characters, '-', '_' or '.'. The serialized form of the secret data is a base64 encoded string, representing the arbitrary (possibly non-string) data value here. Described in https://tools.ietf.org/html/rfc4648#section-4
      */
     @JsonProperty("data")
     public void setData(Map<String, String> data) {
@@ -116,7 +116,7 @@ public class Secret implements Editable<SecretBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * Immutable, if set to true, ensures that data stored in the Secret cannot be updated (only object metadata can be modified). If not set to true, the field can be modified at any time. Defaulted to nil.
+     * immutable if set to true, ensures that data stored in the Secret cannot be updated (only object metadata can be modified). If not set to true, the field can be modified at any time. Defaulted to nil.
      */
     @JsonProperty("immutable")
     public Boolean getImmutable() {
@@ -124,7 +124,7 @@ public class Secret implements Editable<SecretBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * Immutable, if set to true, ensures that data stored in the Secret cannot be updated (only object metadata can be modified). If not set to true, the field can be modified at any time. Defaulted to nil.
+     * immutable if set to true, ensures that data stored in the Secret cannot be updated (only object metadata can be modified). If not set to true, the field can be modified at any time. Defaulted to nil.
      */
     @JsonProperty("immutable")
     public void setImmutable(Boolean immutable) {
@@ -181,7 +181,7 @@ public class Secret implements Editable<SecretBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * Used to facilitate programmatic handling of secret data. More info: https://kubernetes.io/docs/concepts/configuration/secret/#secret-types
+     * type is used to facilitate programmatic handling of secret data. More info: https://kubernetes.io/docs/concepts/configuration/secret/#secret-types
      */
     @JsonProperty("type")
     public String getType() {
@@ -189,7 +189,7 @@ public class Secret implements Editable<SecretBuilder>, HasMetadata, Namespaced
     }
 
     /**
-     * Used to facilitate programmatic handling of secret data. More info: https://kubernetes.io/docs/concepts/configuration/secret/#secret-types
+     * type is used to facilitate programmatic handling of secret data. More info: https://kubernetes.io/docs/concepts/configuration/secret/#secret-types
      */
     @JsonProperty("type")
     public void setType(String type) {

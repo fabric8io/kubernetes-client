@@ -65,7 +65,7 @@ public class Taint implements Editable<TaintBuilder>, KubernetesResource
     }
 
     /**
-     * Required. The effect of the taint on pods that do not tolerate the taint. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
+     * effect is the effect of the taint on pods that do not tolerate the taint. Required. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
      */
     @JsonProperty("effect")
     public String getEffect() {
@@ -73,7 +73,7 @@ public class Taint implements Editable<TaintBuilder>, KubernetesResource
     }
 
     /**
-     * Required. The effect of the taint on pods that do not tolerate the taint. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
+     * effect is the effect of the taint on pods that do not tolerate the taint. Required. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
      */
     @JsonProperty("effect")
     public void setEffect(String effect) {
@@ -81,7 +81,7 @@ public class Taint implements Editable<TaintBuilder>, KubernetesResource
     }
 
     /**
-     * Required. The taint key to be applied to a node.
+     * key is the taint key to be applied to a node. Required. The taint key to be applied to a node.
      */
     @JsonProperty("key")
     public String getKey() {
@@ -89,7 +89,7 @@ public class Taint implements Editable<TaintBuilder>, KubernetesResource
     }
 
     /**
-     * Required. The taint key to be applied to a node.
+     * key is the taint key to be applied to a node. Required. The taint key to be applied to a node.
      */
     @JsonProperty("key")
     public void setKey(String key) {
@@ -113,7 +113,7 @@ public class Taint implements Editable<TaintBuilder>, KubernetesResource
     }
 
     /**
-     * The taint value corresponding to the taint key.
+     * value is the taint value corresponding to the taint key.
      */
     @JsonProperty("value")
     public String getValue() {
@@ -121,7 +121,7 @@ public class Taint implements Editable<TaintBuilder>, KubernetesResource
     }
 
     /**
-     * The taint value corresponding to the taint key.
+     * value is the taint value corresponding to the taint key.
      */
     @JsonProperty("value")
     public void setValue(String value) {

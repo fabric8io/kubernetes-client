@@ -18,7 +18,7 @@ import lombok.experimental.Accessors;
 import tools.jackson.databind.annotation.JsonDeserialize;
 
 /**
- * EndpointAddress is a tuple that describes single IP address. Deprecated: This API is deprecated in v1.33+.
+ * EndpointAddress is a tuple that describes single IP address.
  */
 @JsonDeserialize(using = tools.jackson.databind.ValueDeserializer.None.class)
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -113,7 +113,7 @@ public class EndpointAddress implements Editable<EndpointAddressBuilder>, Kubern
     }
 
     /**
-     * EndpointAddress is a tuple that describes single IP address. Deprecated: This API is deprecated in v1.33+.
+     * EndpointAddress is a tuple that describes single IP address.
      */
     @JsonProperty("targetRef")
     public ObjectReference getTargetRef() {
@@ -121,7 +121,7 @@ public class EndpointAddress implements Editable<EndpointAddressBuilder>, Kubern
     }
 
     /**
-     * EndpointAddress is a tuple that describes single IP address. Deprecated: This API is deprecated in v1.33+.
+     * EndpointAddress is a tuple that describes single IP address.
      */
     @JsonProperty("targetRef")
     public void setTargetRef(ObjectReference targetRef) {

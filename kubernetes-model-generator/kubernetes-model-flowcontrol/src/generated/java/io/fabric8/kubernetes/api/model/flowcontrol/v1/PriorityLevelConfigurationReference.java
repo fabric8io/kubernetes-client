@@ -82,7 +82,7 @@ public class PriorityLevelConfigurationReference implements Editable<PriorityLev
     }
 
     /**
-     * `name` is the name of the priority level configuration being referenced Required.
+     * name is the name of the priority level configuration being referenced Required.
      */
     @JsonProperty("name")
     public String getName() {
@@ -90,7 +90,7 @@ public class PriorityLevelConfigurationReference implements Editable<PriorityLev
     }
 
     /**
-     * `name` is the name of the priority level configuration being referenced Required.
+     * name is the name of the priority level configuration being referenced Required.
      */
     @JsonProperty("name")
     public void setName(String name) {

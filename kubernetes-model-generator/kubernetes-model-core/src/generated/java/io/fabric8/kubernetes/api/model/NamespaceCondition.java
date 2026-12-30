@@ -85,7 +85,7 @@ public class NamespaceCondition implements Editable<NamespaceConditionBuilder>, 
     }
 
     /**
-     * Human-readable message indicating details about last transition.
+     * message is a human-readable message indicating details about last transition.
      */
     @JsonProperty("message")
     public String getMessage() {
@@ -93,7 +93,7 @@ public class NamespaceCondition implements Editable<NamespaceConditionBuilder>, 
     }
 
     /**
-     * Human-readable message indicating details about last transition.
+     * message is a human-readable message indicating details about last transition.
      */
     @JsonProperty("message")
     public void setMessage(String message) {
@@ -101,7 +101,7 @@ public class NamespaceCondition implements Editable<NamespaceConditionBuilder>, 
     }
 
     /**
-     * Unique, one-word, CamelCase reason for the condition's last transition.
+     * reason is the unique, one-word, CamelCase reason for the condition's last transition.
      */
     @JsonProperty("reason")
     public String getReason() {
@@ -109,7 +109,7 @@ public class NamespaceCondition implements Editable<NamespaceConditionBuilder>, 
     }
 
     /**
-     * Unique, one-word, CamelCase reason for the condition's last transition.
+     * reason is the unique, one-word, CamelCase reason for the condition's last transition.
      */
     @JsonProperty("reason")
     public void setReason(String reason) {
@@ -117,7 +117,7 @@ public class NamespaceCondition implements Editable<NamespaceConditionBuilder>, 
     }
 
     /**
-     * Status of the condition, one of True, False, Unknown.
+     * status of the condition, one of True, False, Unknown.
      */
     @JsonProperty("status")
     public String getStatus() {
@@ -125,7 +125,7 @@ public class NamespaceCondition implements Editable<NamespaceConditionBuilder>, 
     }
 
     /**
-     * Status of the condition, one of True, False, Unknown.
+     * status of the condition, one of True, False, Unknown.
      */
     @JsonProperty("status")
     public void setStatus(String status) {
@@ -133,7 +133,7 @@ public class NamespaceCondition implements Editable<NamespaceConditionBuilder>, 
     }
 
     /**
-     * Type of namespace controller condition.
+     * type of namespace controller condition.
      */
     @JsonProperty("type")
     public String getType() {
@@ -141,7 +141,7 @@ public class NamespaceCondition implements Editable<NamespaceConditionBuilder>, 
     }
 
     /**
-     * Type of namespace controller condition.
+     * type of namespace controller condition.
      */
     @JsonProperty("type")
     public void setType(String type) {

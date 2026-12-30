@@ -61,7 +61,7 @@ public class NodeSelectorTerm implements Editable<NodeSelectorTermBuilder>, Kube
     }
 
     /**
-     * A list of node selector requirements by node's labels.
+     * matchExpressions is a list of node selector requirements by node's labels.
      */
     @JsonProperty("matchExpressions")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -70,7 +70,7 @@ public class NodeSelectorTerm implements Editable<NodeSelectorTermBuilder>, Kube
     }
 
     /**
-     * A list of node selector requirements by node's labels.
+     * matchExpressions is a list of node selector requirements by node's labels.
      */
     @JsonProperty("matchExpressions")
     public void setMatchExpressions(List<NodeSelectorRequirement> matchExpressions) {
@@ -78,7 +78,7 @@ public class NodeSelectorTerm implements Editable<NodeSelectorTermBuilder>, Kube
     }
 
     /**
-     * A list of node selector requirements by node's fields.
+     * matchFields is a list of node selector requirements by node's fields.
      */
     @JsonProperty("matchFields")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -87,7 +87,7 @@ public class NodeSelectorTerm implements Editable<NodeSelectorTermBuilder>, Kube
     }
 
     /**
-     * A list of node selector requirements by node's fields.
+     * matchFields is a list of node selector requirements by node's fields.
      */
     @JsonProperty("matchFields")
     public void setMatchFields(List<NodeSelectorRequirement> matchFields) {

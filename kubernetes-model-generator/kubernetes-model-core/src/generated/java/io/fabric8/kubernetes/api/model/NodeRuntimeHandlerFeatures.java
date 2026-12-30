@@ -23,6 +23,7 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 @JsonDeserialize(using = tools.jackson.databind.ValueDeserializer.None.class)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
+    "cgroupNamespaces",
     "recursiveReadOnlyMounts",
     "userNamespaces"
 })
@@ -37,6 +38,8 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 public class NodeRuntimeHandlerFeatures implements Editable<NodeRuntimeHandlerFeaturesBuilder>, KubernetesResource
 {
 
+    @JsonProperty("cgroupNamespaces")
+    private Boolean cgroupNamespaces;
     @JsonProperty("recursiveReadOnlyMounts")
     private Boolean recursiveReadOnlyMounts;
     @JsonProperty("userNamespaces")
@@ -50,14 +53,31 @@ public class NodeRuntimeHandlerFeatures implements Editable<NodeRuntimeHandlerFe
     public NodeRuntimeHandlerFeatures() {
     }
 
-    public NodeRuntimeHandlerFeatures(Boolean recursiveReadOnlyMounts, Boolean userNamespaces) {
+    public NodeRuntimeHandlerFeatures(Boolean cgroupNamespaces, Boolean recursiveReadOnlyMounts, Boolean userNamespaces) {
         super();
+        this.cgroupNamespaces = cgroupNamespaces;
         this.recursiveReadOnlyMounts = recursiveReadOnlyMounts;
         this.userNamespaces = userNamespaces;
     }
 
     /**
-     * RecursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
+     * cgroupNamespaces is set to true if the runtime handler supports specifying whether to use the host cgroup namespace for privileged and non-privileged containers.
+     */
+    @JsonProperty("cgroupNamespaces")
+    public Boolean getCgroupNamespaces() {
+        return cgroupNamespaces;
+    }
+
+    /**
+     * cgroupNamespaces is set to true if the runtime handler supports specifying whether to use the host cgroup namespace for privileged and non-privileged containers.
+     */
+    @JsonProperty("cgroupNamespaces")
+    public void setCgroupNamespaces(Boolean cgroupNamespaces) {
+        this.cgroupNamespaces = cgroupNamespaces;
+    }
+
+    /**
+     * recursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
      */
     @JsonProperty("recursiveReadOnlyMounts")
     public Boolean getRecursiveReadOnlyMounts() {
@@ -65,7 +85,7 @@ public class NodeRuntimeHandlerFeatures implements Editable<NodeRuntimeHandlerFe
     }
 
     /**
-     * RecursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
+     * recursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
      */
     @JsonProperty("recursiveReadOnlyMounts")
     public void setRecursiveReadOnlyMounts(Boolean recursiveReadOnlyMounts) {
@@ -73,7 +93,7 @@ public class NodeRuntimeHandlerFeatures implements Editable<NodeRuntimeHandlerFe
     }
 
     /**
-     * UserNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
+     * userNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
      */
     @JsonProperty("userNamespaces")
     public Boolean getUserNamespaces() {
@@ -81,7 +101,7 @@ public class NodeRuntimeHandlerFeatures implements Editable<NodeRuntimeHandlerFe
     }
 
     /**
-     * UserNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
+     * userNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
      */
     @JsonProperty("userNamespaces")
     public void setUserNamespaces(Boolean userNamespaces) {

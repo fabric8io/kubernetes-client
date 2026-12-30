@@ -105,7 +105,7 @@ public class Probe implements Editable<ProbeBuilder>, KubernetesResource
     }
 
     /**
-     * Minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1.
+     * failureThreshold is the minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1.
      */
     @JsonProperty("failureThreshold")
     public Integer getFailureThreshold() {
@@ -113,7 +113,7 @@ public class Probe implements Editable<ProbeBuilder>, KubernetesResource
     }
 
     /**
-     * Minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1.
+     * failureThreshold is the minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1.
      */
     @JsonProperty("failureThreshold")
     public void setFailureThreshold(Integer failureThreshold) {
@@ -153,7 +153,7 @@ public class Probe implements Editable<ProbeBuilder>, KubernetesResource
     }
 
     /**
-     * Number of seconds after the container has started before liveness probes are initiated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+     * initialDelaySeconds is the number of seconds after the container has started before liveness probes are initiated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
      */
     @JsonProperty("initialDelaySeconds")
     public Integer getInitialDelaySeconds() {
@@ -161,7 +161,7 @@ public class Probe implements Editable<ProbeBuilder>, KubernetesResource
     }
 
     /**
-     * Number of seconds after the container has started before liveness probes are initiated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+     * initialDelaySeconds is the number of seconds after the container has started before liveness probes are initiated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
      */
     @JsonProperty("initialDelaySeconds")
     public void setInitialDelaySeconds(Integer initialDelaySeconds) {
@@ -169,7 +169,7 @@ public class Probe implements Editable<ProbeBuilder>, KubernetesResource
     }
 
     /**
-     * How often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1.
+     * periodSeconds is how often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1.
      */
     @JsonProperty("periodSeconds")
     public Integer getPeriodSeconds() {
@@ -177,7 +177,7 @@ public class Probe implements Editable<ProbeBuilder>, KubernetesResource
     }
 
     /**
-     * How often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1.
+     * periodSeconds is how often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1.
      */
     @JsonProperty("periodSeconds")
     public void setPeriodSeconds(Integer periodSeconds) {
@@ -185,7 +185,7 @@ public class Probe implements Editable<ProbeBuilder>, KubernetesResource
     }
 
     /**
-     * Minimum consecutive successes for the probe to be considered successful after having failed. Defaults to 1. Must be 1 for liveness and startup. Minimum value is 1.
+     * successThreshold is the minimum consecutive successes for the probe to be considered successful after having failed. Defaults to 1. Must be 1 for liveness and startup. Minimum value is 1.
      */
     @JsonProperty("successThreshold")
     public Integer getSuccessThreshold() {
@@ -193,7 +193,7 @@ public class Probe implements Editable<ProbeBuilder>, KubernetesResource
     }
 
     /**
-     * Minimum consecutive successes for the probe to be considered successful after having failed. Defaults to 1. Must be 1 for liveness and startup. Minimum value is 1.
+     * successThreshold is the minimum consecutive successes for the probe to be considered successful after having failed. Defaults to 1. Must be 1 for liveness and startup. Minimum value is 1.
      */
     @JsonProperty("successThreshold")
     public void setSuccessThreshold(Integer successThreshold) {
@@ -217,7 +217,7 @@ public class Probe implements Editable<ProbeBuilder>, KubernetesResource
     }
 
     /**
-     * Optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod's terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset.
+     * terminationGracePeriodSeconds is the optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod's terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset.
      */
     @JsonProperty("terminationGracePeriodSeconds")
     public Long getTerminationGracePeriodSeconds() {
@@ -225,7 +225,7 @@ public class Probe implements Editable<ProbeBuilder>, KubernetesResource
     }
 
     /**
-     * Optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod's terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset.
+     * terminationGracePeriodSeconds is the optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod's terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset.
      */
     @JsonProperty("terminationGracePeriodSeconds")
     public void setTerminationGracePeriodSeconds(Long terminationGracePeriodSeconds) {
@@ -233,7 +233,7 @@ public class Probe implements Editable<ProbeBuilder>, KubernetesResource
     }
 
     /**
-     * Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+     * timeoutSeconds is the number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
      */
     @JsonProperty("timeoutSeconds")
     public Integer getTimeoutSeconds() {
@@ -241,7 +241,7 @@ public class Probe implements Editable<ProbeBuilder>, KubernetesResource
     }
 
     /**
-     * Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+     * timeoutSeconds is the number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
      */
     @JsonProperty("timeoutSeconds")
     public void setTimeoutSeconds(Integer timeoutSeconds) {

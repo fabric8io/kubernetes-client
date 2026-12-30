@@ -38,16 +38,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kubernetes: [v1.36.0,v1.35.4,v1.34.7,v1.33.11,v1.32.13]
+        kubernetes: [v1.38.0,v1.37.4,v1.36.8,v1.35.12,v1.34.13]
         httpclient: [jdk,jetty,okhttp,vertx-4]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Enable the containerd CRI plugin
+        if: startsWith(matrix.kubernetes, 'v1.38.')
+        run: |
+          sudo sed -Ei '/^[[:space:]]*disabled_plugins[[:space:]]*=/ { s/"cri"[[:space:]]*,[[:space:]]*//g; s/,[[:space:]]*"cri"//g; s/"cri"//g; }' /etc/containerd/config.toml
+          sudo systemctl restart containerd
       - name: Setup Minikube-Kubernetes
         uses: manusa/actions-setup-minikube@001b9f30165b2a875b835ec5183ced75b94bc269 # v2.19.0
         with:
-          minikube version: v1.38.1
+          minikube version: v1.39.0
           kubernetes version: ${{ matrix.kubernetes }}
+          # Minikube's Docker runtime is incompatible with Kubernetes 1.38 (minikube#24017).
+          container runtime: ${{ startsWith(matrix.kubernetes, 'v1.38.') && 'containerd' || 'docker' }}
           github token: ${{ secrets.GITHUB_TOKEN }}
           start args: '--force'
       - name: Setup Java 17

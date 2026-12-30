@@ -95,7 +95,7 @@ public class DeviceClaim implements Editable<DeviceClaimBuilder>, KubernetesReso
     }
 
     /**
-     * This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+     * config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
      */
     @JsonProperty("config")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -104,7 +104,7 @@ public class DeviceClaim implements Editable<DeviceClaimBuilder>, KubernetesReso
     }
 
     /**
-     * This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+     * config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
      */
     @JsonProperty("config")
     public void setConfig(List<DeviceClaimConfiguration> config) {
@@ -112,7 +112,7 @@ public class DeviceClaim implements Editable<DeviceClaimBuilder>, KubernetesReso
     }
 
     /**
-     * These constraints must be satisfied by the set of devices that get allocated for the claim.
+     * constraints must be satisfied by the set of devices that get allocated for the claim.
      */
     @JsonProperty("constraints")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -121,7 +121,7 @@ public class DeviceClaim implements Editable<DeviceClaimBuilder>, KubernetesReso
     }
 
     /**
-     * These constraints must be satisfied by the set of devices that get allocated for the claim.
+     * constraints must be satisfied by the set of devices that get allocated for the claim.
      */
     @JsonProperty("constraints")
     public void setConstraints(List<DeviceConstraint> constraints) {
@@ -129,7 +129,7 @@ public class DeviceClaim implements Editable<DeviceClaimBuilder>, KubernetesReso
     }
 
     /**
-     * Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+     * requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
      */
     @JsonProperty("requests")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -138,7 +138,7 @@ public class DeviceClaim implements Editable<DeviceClaimBuilder>, KubernetesReso
     }
 
     /**
-     * Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+     * requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
      */
     @JsonProperty("requests")
     public void setRequests(List<DeviceRequest> requests) {

@@ -69,7 +69,7 @@ public class VolumeMountStatus implements Editable<VolumeMountStatusBuilder>, Ku
     }
 
     /**
-     * MountPath corresponds to the original VolumeMount.
+     * mountPath corresponds to the original VolumeMount.
      */
     @JsonProperty("mountPath")
     public String getMountPath() {
@@ -77,7 +77,7 @@ public class VolumeMountStatus implements Editable<VolumeMountStatusBuilder>, Ku
     }
 
     /**
-     * MountPath corresponds to the original VolumeMount.
+     * mountPath corresponds to the original VolumeMount.
      */
     @JsonProperty("mountPath")
     public void setMountPath(String mountPath) {
@@ -85,7 +85,7 @@ public class VolumeMountStatus implements Editable<VolumeMountStatusBuilder>, Ku
     }
 
     /**
-     * Name corresponds to the name of the original VolumeMount.
+     * name corresponds to the name of the original VolumeMount.
      */
     @JsonProperty("name")
     public String getName() {
@@ -93,7 +93,7 @@ public class VolumeMountStatus implements Editable<VolumeMountStatusBuilder>, Ku
     }
 
     /**
-     * Name corresponds to the name of the original VolumeMount.
+     * name corresponds to the name of the original VolumeMount.
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -101,7 +101,7 @@ public class VolumeMountStatus implements Editable<VolumeMountStatusBuilder>, Ku
     }
 
     /**
-     * ReadOnly corresponds to the original VolumeMount.
+     * readOnly corresponds to the original VolumeMount.
      */
     @JsonProperty("readOnly")
     public Boolean getReadOnly() {
@@ -109,7 +109,7 @@ public class VolumeMountStatus implements Editable<VolumeMountStatusBuilder>, Ku
     }
 
     /**
-     * ReadOnly corresponds to the original VolumeMount.
+     * readOnly corresponds to the original VolumeMount.
      */
     @JsonProperty("readOnly")
     public void setReadOnly(Boolean readOnly) {
@@ -117,7 +117,7 @@ public class VolumeMountStatus implements Editable<VolumeMountStatusBuilder>, Ku
     }
 
     /**
-     * RecursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
+     * recursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
      */
     @JsonProperty("recursiveReadOnly")
     public String getRecursiveReadOnly() {
@@ -125,7 +125,7 @@ public class VolumeMountStatus implements Editable<VolumeMountStatusBuilder>, Ku
     }
 
     /**
-     * RecursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
+     * recursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
      */
     @JsonProperty("recursiveReadOnly")
     public void setRecursiveReadOnly(String recursiveReadOnly) {

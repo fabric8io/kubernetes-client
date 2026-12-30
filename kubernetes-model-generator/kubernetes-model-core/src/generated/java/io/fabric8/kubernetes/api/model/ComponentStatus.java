@@ -22,7 +22,7 @@ import lombok.experimental.Accessors;
 import tools.jackson.databind.annotation.JsonDeserialize;
 
 /**
- * ComponentStatus (and ComponentStatusList) holds the cluster validation info. Deprecated: This API is deprecated in v1.19+
+ * ComponentStatus (and ComponentStatusList) holds the cluster validation info.
  */
 @JsonDeserialize(using = tools.jackson.databind.ValueDeserializer.None.class)
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -121,7 +121,7 @@ public class ComponentStatus implements Editable<ComponentStatusBuilder>, HasMet
     }
 
     /**
-     * ComponentStatus (and ComponentStatusList) holds the cluster validation info. Deprecated: This API is deprecated in v1.19+
+     * ComponentStatus (and ComponentStatusList) holds the cluster validation info.
      */
     @JsonProperty("metadata")
     public ObjectMeta getMetadata() {
@@ -129,7 +129,7 @@ public class ComponentStatus implements Editable<ComponentStatusBuilder>, HasMet
     }
 
     /**
-     * ComponentStatus (and ComponentStatusList) holds the cluster validation info. Deprecated: This API is deprecated in v1.19+
+     * ComponentStatus (and ComponentStatusList) holds the cluster validation info.
      */
     @JsonProperty("metadata")
     public void setMetadata(ObjectMeta metadata) {

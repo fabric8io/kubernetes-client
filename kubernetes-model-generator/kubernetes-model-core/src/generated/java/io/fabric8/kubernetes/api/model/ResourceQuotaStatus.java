@@ -59,7 +59,7 @@ public class ResourceQuotaStatus implements Editable<ResourceQuotaStatusBuilder>
     }
 
     /**
-     * Hard is the set of enforced hard limits for each named resource. More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+     * hard is the set of enforced hard limits for each named resource. More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
      */
     @JsonProperty("hard")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -68,7 +68,7 @@ public class ResourceQuotaStatus implements Editable<ResourceQuotaStatusBuilder>
     }
 
     /**
-     * Hard is the set of enforced hard limits for each named resource. More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+     * hard is the set of enforced hard limits for each named resource. More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
      */
     @JsonProperty("hard")
     public void setHard(Map<String, Quantity> hard) {
@@ -76,7 +76,7 @@ public class ResourceQuotaStatus implements Editable<ResourceQuotaStatusBuilder>
     }
 
     /**
-     * Used is the current observed total usage of the resource in the namespace.
+     * used is the current observed total usage of the resource in the namespace.
      */
     @JsonProperty("used")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -85,7 +85,7 @@ public class ResourceQuotaStatus implements Editable<ResourceQuotaStatusBuilder>
     }
 
     /**
-     * Used is the current observed total usage of the resource in the namespace.
+     * used is the current observed total usage of the resource in the namespace.
      */
     @JsonProperty("used")
     public void setUsed(Map<String, Quantity> used) {

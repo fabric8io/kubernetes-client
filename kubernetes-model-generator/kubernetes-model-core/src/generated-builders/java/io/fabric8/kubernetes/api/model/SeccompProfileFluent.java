@@ -1,6 +1,7 @@
 package io.fabric8.kubernetes.api.model;
 
 import io.fabric8.kubernetes.api.builder.BaseFluent;
+import io.fabric8.kubernetes.api.builder.Nested;
 import java.lang.Object;
 import java.lang.String;
 import java.lang.StringBuilder;
@@ -8,6 +9,7 @@ import java.lang.SuppressWarnings;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * Generated
@@ -17,6 +19,7 @@ public class SeccompProfileFluent<A extends io.fabric8.kubernetes.api.model.Secc
 
   private Map<String,Object> additionalProperties;
   private String localhostProfile;
+  private SecurityProfileOCIBuilder oci;
   private String type;
 
   public SeccompProfileFluent() {
@@ -46,13 +49,30 @@ public class SeccompProfileFluent<A extends io.fabric8.kubernetes.api.model.Secc
     return (A) this;
   }
   
+  public SecurityProfileOCI buildOci() {
+    return this.oci != null ? this.oci.build() : null;
+  }
+  
   protected void copyInstance(SeccompProfile instance) {
     instance = instance != null ? instance : new SeccompProfile();
     if (instance != null) {
         this.withLocalhostProfile(instance.getLocalhostProfile());
+        this.withOci(instance.getOci());
         this.withType(instance.getType());
         this.withAdditionalProperties(instance.getAdditionalProperties());
     }
+  }
+  
+  public OciNested<A> editOci() {
+    return this.withNewOciLike(Optional.ofNullable(this.buildOci()).orElse(null));
+  }
+  
+  public OciNested<A> editOrNewOci() {
+    return this.withNewOciLike(Optional.ofNullable(this.buildOci()).orElse(new SecurityProfileOCIBuilder().build()));
+  }
+  
+  public OciNested<A> editOrNewOciLike(SecurityProfileOCI item) {
+    return this.withNewOciLike(Optional.ofNullable(this.buildOci()).orElse(item));
   }
   
   public boolean equals(Object o) {
@@ -67,6 +87,9 @@ public class SeccompProfileFluent<A extends io.fabric8.kubernetes.api.model.Secc
     }
     SeccompProfileFluent that = (SeccompProfileFluent) o;
     if (!(Objects.equals(localhostProfile, that.localhostProfile))) {
+      return false;
+    }
+    if (!(Objects.equals(oci, that.oci))) {
       return false;
     }
     if (!(Objects.equals(type, that.type))) {
@@ -98,12 +121,16 @@ public class SeccompProfileFluent<A extends io.fabric8.kubernetes.api.model.Secc
     return this.localhostProfile != null;
   }
   
+  public boolean hasOci() {
+    return this.oci != null;
+  }
+  
   public boolean hasType() {
     return this.type != null;
   }
   
   public int hashCode() {
-    return Objects.hash(localhostProfile, type, additionalProperties);
+    return Objects.hash(localhostProfile, oci, type, additionalProperties);
   }
   
   public A removeFromAdditionalProperties(String key) {
@@ -138,6 +165,11 @@ public class SeccompProfileFluent<A extends io.fabric8.kubernetes.api.model.Secc
         sb.append(localhostProfile);
         sb.append(",");
     }
+    if (!(oci == null)) {
+        sb.append("oci:");
+        sb.append(oci);
+        sb.append(",");
+    }
     if (!(type == null)) {
         sb.append("type:");
         sb.append(type);
@@ -165,9 +197,45 @@ public class SeccompProfileFluent<A extends io.fabric8.kubernetes.api.model.Secc
     return (A) this;
   }
   
+  public OciNested<A> withNewOci() {
+    return new OciNested(null);
+  }
+  
+  public OciNested<A> withNewOciLike(SecurityProfileOCI item) {
+    return new OciNested(item);
+  }
+  
+  public A withOci(SecurityProfileOCI oci) {
+    this._visitables.remove("oci");
+    if (oci != null) {
+        this.oci = new SecurityProfileOCIBuilder(oci);
+        this._visitables.get("oci").add(this.oci);
+    } else {
+        this.oci = null;
+        this._visitables.get("oci").remove(this.oci);
+    }
+    return (A) this;
+  }
+  
   public A withType(String type) {
     this.type = type;
     return (A) this;
   }
+  public class OciNested<N> extends SecurityProfileOCIFluent<OciNested<N>> implements Nested<N>{
   
+    SecurityProfileOCIBuilder builder;
+  
+    OciNested(SecurityProfileOCI item) {
+      this.builder = new SecurityProfileOCIBuilder(this, item);
+    }
+  
+    public N and() {
+      return (N) SeccompProfileFluent.this.withOci(builder.build());
+    }
+    
+    public N endOci() {
+      return and();
+    }
+    
+  }
 }

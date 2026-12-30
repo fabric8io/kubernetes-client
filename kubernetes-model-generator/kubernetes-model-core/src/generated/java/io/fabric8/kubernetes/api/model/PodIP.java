@@ -53,7 +53,7 @@ public class PodIP implements Editable<PodIPBuilder>, KubernetesResource
     }
 
     /**
-     * IP is the IP address assigned to the pod
+     * ip is the IP address assigned to the pod
      */
     @JsonProperty("ip")
     public String getIp() {
@@ -61,7 +61,7 @@ public class PodIP implements Editable<PodIPBuilder>, KubernetesResource
     }
 
     /**
-     * IP is the IP address assigned to the pod
+     * ip is the IP address assigned to the pod
      */
     @JsonProperty("ip")
     public void setIp(String ip) {

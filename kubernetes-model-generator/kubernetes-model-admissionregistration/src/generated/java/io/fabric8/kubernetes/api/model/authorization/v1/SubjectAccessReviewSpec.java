@@ -40,6 +40,7 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 @JsonDeserialize(using = tools.jackson.databind.ValueDeserializer.None.class)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
+    "authorizationOptions",
     "extra",
     "groups",
     "nonResourceAttributes",
@@ -72,6 +73,8 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 public class SubjectAccessReviewSpec implements Editable<SubjectAccessReviewSpecBuilder>, KubernetesResource
 {
 
+    @JsonProperty("authorizationOptions")
+    private AuthorizationOptions authorizationOptions;
     @JsonProperty("extra")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private Map<String, List<String>> extra = new LinkedHashMap<>();
@@ -95,14 +98,31 @@ public class SubjectAccessReviewSpec implements Editable<SubjectAccessReviewSpec
     public SubjectAccessReviewSpec() {
     }
 
-    public SubjectAccessReviewSpec(Map<String, List<String>> extra, List<String> groups, NonResourceAttributes nonResourceAttributes, ResourceAttributes resourceAttributes, String uid, String user) {
+    public SubjectAccessReviewSpec(AuthorizationOptions authorizationOptions, Map<String, List<String>> extra, List<String> groups, NonResourceAttributes nonResourceAttributes, ResourceAttributes resourceAttributes, String uid, String user) {
         super();
+        this.authorizationOptions = authorizationOptions;
         this.extra = extra;
         this.groups = groups;
         this.nonResourceAttributes = nonResourceAttributes;
         this.resourceAttributes = resourceAttributes;
         this.uid = uid;
         this.user = user;
+    }
+
+    /**
+     * SubjectAccessReviewSpec is a description of the access request.  Exactly one of resourceAttributes and nonResourceAttributes must be set
+     */
+    @JsonProperty("authorizationOptions")
+    public AuthorizationOptions getAuthorizationOptions() {
+        return authorizationOptions;
+    }
+
+    /**
+     * SubjectAccessReviewSpec is a description of the access request.  Exactly one of resourceAttributes and nonResourceAttributes must be set
+     */
+    @JsonProperty("authorizationOptions")
+    public void setAuthorizationOptions(AuthorizationOptions authorizationOptions) {
+        this.authorizationOptions = authorizationOptions;
     }
 
     /**

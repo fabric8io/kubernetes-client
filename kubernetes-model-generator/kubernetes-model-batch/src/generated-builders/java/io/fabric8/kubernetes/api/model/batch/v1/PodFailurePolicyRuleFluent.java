@@ -25,6 +25,7 @@ public class PodFailurePolicyRuleFluent<A extends io.fabric8.kubernetes.api.mode
 
   private String action;
   private Map<String,Object> additionalProperties;
+  private String name;
   private PodFailurePolicyOnExitCodesRequirementBuilder onExitCodes;
   private ArrayList<PodFailurePolicyOnPodConditionsPatternBuilder> onPodConditions = new ArrayList<PodFailurePolicyOnPodConditionsPatternBuilder>();
 
@@ -139,6 +140,7 @@ public class PodFailurePolicyRuleFluent<A extends io.fabric8.kubernetes.api.mode
     instance = instance != null ? instance : new PodFailurePolicyRule();
     if (instance != null) {
         this.withAction(instance.getAction());
+        this.withName(instance.getName());
         this.withOnExitCodes(instance.getOnExitCodes());
         this.withOnPodConditions(instance.getOnPodConditions());
         this.withAdditionalProperties(instance.getAdditionalProperties());
@@ -207,6 +209,9 @@ public class PodFailurePolicyRuleFluent<A extends io.fabric8.kubernetes.api.mode
     if (!(Objects.equals(action, that.action))) {
       return false;
     }
+    if (!(Objects.equals(name, that.name))) {
+      return false;
+    }
     if (!(Objects.equals(onExitCodes, that.onExitCodes))) {
       return false;
     }
@@ -227,6 +232,10 @@ public class PodFailurePolicyRuleFluent<A extends io.fabric8.kubernetes.api.mode
     return this.additionalProperties;
   }
   
+  public String getName() {
+    return this.name;
+  }
+  
   public boolean hasAction() {
     return this.action != null;
   }
@@ -244,6 +253,10 @@ public class PodFailurePolicyRuleFluent<A extends io.fabric8.kubernetes.api.mode
       return false;
   }
   
+  public boolean hasName() {
+    return this.name != null;
+  }
+  
   public boolean hasOnExitCodes() {
     return this.onExitCodes != null;
   }
@@ -253,7 +266,7 @@ public class PodFailurePolicyRuleFluent<A extends io.fabric8.kubernetes.api.mode
   }
   
   public int hashCode() {
-    return Objects.hash(action, onExitCodes, onPodConditions, additionalProperties);
+    return Objects.hash(action, name, onExitCodes, onPodConditions, additionalProperties);
   }
   
   public A removeAllFromOnPodConditions(Collection<PodFailurePolicyOnPodConditionsPattern> items) {
@@ -347,6 +360,11 @@ public class PodFailurePolicyRuleFluent<A extends io.fabric8.kubernetes.api.mode
         sb.append(action);
         sb.append(",");
     }
+    if (!(name == null)) {
+        sb.append("name:");
+        sb.append(name);
+        sb.append(",");
+    }
     if (!(onExitCodes == null)) {
         sb.append("onExitCodes:");
         sb.append(onExitCodes);
@@ -376,6 +394,11 @@ public class PodFailurePolicyRuleFluent<A extends io.fabric8.kubernetes.api.mode
     } else {
       this.additionalProperties = new LinkedHashMap(additionalProperties);
     }
+    return (A) this;
+  }
+  
+  public A withName(String name) {
+    this.name = name;
     return (A) this;
   }
   

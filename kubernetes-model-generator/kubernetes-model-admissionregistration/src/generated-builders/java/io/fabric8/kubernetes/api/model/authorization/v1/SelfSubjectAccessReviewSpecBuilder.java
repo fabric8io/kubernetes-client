@@ -25,7 +25,7 @@ public class SelfSubjectAccessReviewSpecBuilder extends SelfSubjectAccessReviewS
   }
 
   public SelfSubjectAccessReviewSpec build() {
-    SelfSubjectAccessReviewSpec buildable = new SelfSubjectAccessReviewSpec(fluent.buildNonResourceAttributes(), fluent.buildResourceAttributes());
+    SelfSubjectAccessReviewSpec buildable = new SelfSubjectAccessReviewSpec(fluent.buildAuthorizationOptions(), fluent.buildNonResourceAttributes(), fluent.buildResourceAttributes());
     buildable.setAdditionalProperties(fluent.getAdditionalProperties());
     return buildable;
   }

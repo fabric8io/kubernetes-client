@@ -64,7 +64,7 @@ public class ScopedResourceSelectorRequirement implements Editable<ScopedResourc
     }
 
     /**
-     * Represents a scope's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
+     * operator represents a scope's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
      */
     @JsonProperty("operator")
     public String getOperator() {
@@ -72,7 +72,7 @@ public class ScopedResourceSelectorRequirement implements Editable<ScopedResourc
     }
 
     /**
-     * Represents a scope's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
+     * operator represents a scope's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
      */
     @JsonProperty("operator")
     public void setOperator(String operator) {
@@ -80,7 +80,7 @@ public class ScopedResourceSelectorRequirement implements Editable<ScopedResourc
     }
 
     /**
-     * The name of the scope that the selector applies to.
+     * scopeName is the name of the scope that the selector applies to.
      */
     @JsonProperty("scopeName")
     public String getScopeName() {
@@ -88,7 +88,7 @@ public class ScopedResourceSelectorRequirement implements Editable<ScopedResourc
     }
 
     /**
-     * The name of the scope that the selector applies to.
+     * scopeName is the name of the scope that the selector applies to.
      */
     @JsonProperty("scopeName")
     public void setScopeName(String scopeName) {
@@ -96,7 +96,7 @@ public class ScopedResourceSelectorRequirement implements Editable<ScopedResourc
     }
 
     /**
-     * An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
+     * values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
      */
     @JsonProperty("values")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -105,7 +105,7 @@ public class ScopedResourceSelectorRequirement implements Editable<ScopedResourc
     }
 
     /**
-     * An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
+     * values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
      */
     @JsonProperty("values")
     public void setValues(List<String> values) {

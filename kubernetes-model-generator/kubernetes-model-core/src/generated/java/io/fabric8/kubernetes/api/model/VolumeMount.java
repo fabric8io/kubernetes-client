@@ -101,7 +101,7 @@ public class VolumeMount implements Editable<VolumeMountBuilder>, KubernetesReso
     }
 
     /**
-     * Path within the container at which the volume should be mounted.
+     * mountPath is the path within the container at which the volume should be mounted.
      */
     @JsonProperty("mountPath")
     public String getMountPath() {
@@ -109,7 +109,7 @@ public class VolumeMount implements Editable<VolumeMountBuilder>, KubernetesReso
     }
 
     /**
-     * Path within the container at which the volume should be mounted.
+     * mountPath is the path within the container at which the volume should be mounted.
      */
     @JsonProperty("mountPath")
     public void setMountPath(String mountPath) {
@@ -133,7 +133,7 @@ public class VolumeMount implements Editable<VolumeMountBuilder>, KubernetesReso
     }
 
     /**
-     * This must match the Name of a Volume.
+     * name must match the Name of a Volume.
      */
     @JsonProperty("name")
     public String getName() {
@@ -141,7 +141,7 @@ public class VolumeMount implements Editable<VolumeMountBuilder>, KubernetesReso
     }
 
     /**
-     * This must match the Name of a Volume.
+     * name must match the Name of a Volume.
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -149,7 +149,7 @@ public class VolumeMount implements Editable<VolumeMountBuilder>, KubernetesReso
     }
 
     /**
-     * Mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
+     * readOnly mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
      */
     @JsonProperty("readOnly")
     public Boolean getReadOnly() {
@@ -157,7 +157,7 @@ public class VolumeMount implements Editable<VolumeMountBuilder>, KubernetesReso
     }
 
     /**
-     * Mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
+     * readOnly mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
      */
     @JsonProperty("readOnly")
     public void setReadOnly(Boolean readOnly) {
@@ -165,7 +165,7 @@ public class VolumeMount implements Editable<VolumeMountBuilder>, KubernetesReso
     }
 
     /**
-     * RecursiveReadOnly specifies whether read-only mounts should be handled recursively.<br><p> <br><p> If ReadOnly is false, this field has no meaning and must be unspecified.<br><p> <br><p> If ReadOnly is true, and this field is set to Disabled, the mount is not made recursively read-only.  If this field is set to IfPossible, the mount is made recursively read-only, if it is supported by the container runtime.  If this field is set to Enabled, the mount is made recursively read-only if it is supported by the container runtime, otherwise the pod will not be started and an error will be generated to indicate the reason.<br><p> <br><p> If this field is set to IfPossible or Enabled, MountPropagation must be set to None (or be unspecified, which defaults to None).<br><p> <br><p> If this field is not specified, it is treated as an equivalent of Disabled.
+     * recursiveReadOnly specifies whether read-only mounts should be handled recursively.<br><p> <br><p> If ReadOnly is false, this field has no meaning and must be unspecified.<br><p> <br><p> If ReadOnly is true, and this field is set to Disabled, the mount is not made recursively read-only.  If this field is set to IfPossible, the mount is made recursively read-only, if it is supported by the container runtime.  If this field is set to Enabled, the mount is made recursively read-only if it is supported by the container runtime, otherwise the pod will not be started and an error will be generated to indicate the reason.<br><p> <br><p> If this field is set to IfPossible or Enabled, MountPropagation must be set to None (or be unspecified, which defaults to None).<br><p> <br><p> If this field is not specified, it is treated as an equivalent of Disabled.
      */
     @JsonProperty("recursiveReadOnly")
     public String getRecursiveReadOnly() {
@@ -173,7 +173,7 @@ public class VolumeMount implements Editable<VolumeMountBuilder>, KubernetesReso
     }
 
     /**
-     * RecursiveReadOnly specifies whether read-only mounts should be handled recursively.<br><p> <br><p> If ReadOnly is false, this field has no meaning and must be unspecified.<br><p> <br><p> If ReadOnly is true, and this field is set to Disabled, the mount is not made recursively read-only.  If this field is set to IfPossible, the mount is made recursively read-only, if it is supported by the container runtime.  If this field is set to Enabled, the mount is made recursively read-only if it is supported by the container runtime, otherwise the pod will not be started and an error will be generated to indicate the reason.<br><p> <br><p> If this field is set to IfPossible or Enabled, MountPropagation must be set to None (or be unspecified, which defaults to None).<br><p> <br><p> If this field is not specified, it is treated as an equivalent of Disabled.
+     * recursiveReadOnly specifies whether read-only mounts should be handled recursively.<br><p> <br><p> If ReadOnly is false, this field has no meaning and must be unspecified.<br><p> <br><p> If ReadOnly is true, and this field is set to Disabled, the mount is not made recursively read-only.  If this field is set to IfPossible, the mount is made recursively read-only, if it is supported by the container runtime.  If this field is set to Enabled, the mount is made recursively read-only if it is supported by the container runtime, otherwise the pod will not be started and an error will be generated to indicate the reason.<br><p> <br><p> If this field is set to IfPossible or Enabled, MountPropagation must be set to None (or be unspecified, which defaults to None).<br><p> <br><p> If this field is not specified, it is treated as an equivalent of Disabled.
      */
     @JsonProperty("recursiveReadOnly")
     public void setRecursiveReadOnly(String recursiveReadOnly) {
@@ -181,7 +181,7 @@ public class VolumeMount implements Editable<VolumeMountBuilder>, KubernetesReso
     }
 
     /**
-     * Path within the volume from which the container's volume should be mounted. Defaults to "" (volume's root).
+     * subPath is the path within the volume from which the container's volume should be mounted. Defaults to "" (volume's root).
      */
     @JsonProperty("subPath")
     public String getSubPath() {
@@ -189,7 +189,7 @@ public class VolumeMount implements Editable<VolumeMountBuilder>, KubernetesReso
     }
 
     /**
-     * Path within the volume from which the container's volume should be mounted. Defaults to "" (volume's root).
+     * subPath is the path within the volume from which the container's volume should be mounted. Defaults to "" (volume's root).
      */
     @JsonProperty("subPath")
     public void setSubPath(String subPath) {
@@ -197,7 +197,7 @@ public class VolumeMount implements Editable<VolumeMountBuilder>, KubernetesReso
     }
 
     /**
-     * Expanded path within the volume from which the container's volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container's environment. Defaults to "" (volume's root). SubPathExpr and SubPath are mutually exclusive.
+     * subPathExpr is the expanded path within the volume from which the container's volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container's environment. Defaults to "" (volume's root). SubPathExpr and SubPath are mutually exclusive.
      */
     @JsonProperty("subPathExpr")
     public String getSubPathExpr() {
@@ -205,7 +205,7 @@ public class VolumeMount implements Editable<VolumeMountBuilder>, KubernetesReso
     }
 
     /**
-     * Expanded path within the volume from which the container's volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container's environment. Defaults to "" (volume's root). SubPathExpr and SubPath are mutually exclusive.
+     * subPathExpr is the expanded path within the volume from which the container's volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container's environment. Defaults to "" (volume's root). SubPathExpr and SubPath are mutually exclusive.
      */
     @JsonProperty("subPathExpr")
     public void setSubPathExpr(String subPathExpr) {

@@ -38,6 +38,7 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 @JsonDeserialize(using = tools.jackson.databind.ValueDeserializer.None.class)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
+    "authorizationOptions",
     "nonResourceAttributes",
     "resourceAttributes"
 })
@@ -66,6 +67,8 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 public class SelfSubjectAccessReviewSpec implements Editable<SelfSubjectAccessReviewSpecBuilder>, KubernetesResource
 {
 
+    @JsonProperty("authorizationOptions")
+    private AuthorizationOptions authorizationOptions;
     @JsonProperty("nonResourceAttributes")
     private NonResourceAttributes nonResourceAttributes;
     @JsonProperty("resourceAttributes")
@@ -79,10 +82,27 @@ public class SelfSubjectAccessReviewSpec implements Editable<SelfSubjectAccessRe
     public SelfSubjectAccessReviewSpec() {
     }
 
-    public SelfSubjectAccessReviewSpec(NonResourceAttributes nonResourceAttributes, ResourceAttributes resourceAttributes) {
+    public SelfSubjectAccessReviewSpec(AuthorizationOptions authorizationOptions, NonResourceAttributes nonResourceAttributes, ResourceAttributes resourceAttributes) {
         super();
+        this.authorizationOptions = authorizationOptions;
         this.nonResourceAttributes = nonResourceAttributes;
         this.resourceAttributes = resourceAttributes;
+    }
+
+    /**
+     * SelfSubjectAccessReviewSpec is a description of the access request.  Exactly one of resourceAttributes and nonResourceAttributes must be set
+     */
+    @JsonProperty("authorizationOptions")
+    public AuthorizationOptions getAuthorizationOptions() {
+        return authorizationOptions;
+    }
+
+    /**
+     * SelfSubjectAccessReviewSpec is a description of the access request.  Exactly one of resourceAttributes and nonResourceAttributes must be set
+     */
+    @JsonProperty("authorizationOptions")
+    public void setAuthorizationOptions(AuthorizationOptions authorizationOptions) {
+        this.authorizationOptions = authorizationOptions;
     }
 
     /**

@@ -105,7 +105,7 @@ public class NodeCondition implements Editable<NodeConditionBuilder>, Kubernetes
     }
 
     /**
-     * Human readable message indicating details about last transition.
+     * message is a human readable message indicating details about last transition.
      */
     @JsonProperty("message")
     public String getMessage() {
@@ -113,7 +113,7 @@ public class NodeCondition implements Editable<NodeConditionBuilder>, Kubernetes
     }
 
     /**
-     * Human readable message indicating details about last transition.
+     * message is a human readable message indicating details about last transition.
      */
     @JsonProperty("message")
     public void setMessage(String message) {
@@ -121,7 +121,7 @@ public class NodeCondition implements Editable<NodeConditionBuilder>, Kubernetes
     }
 
     /**
-     * (brief) reason for the condition's last transition.
+     * reason is the (brief) reason for the condition's last transition.
      */
     @JsonProperty("reason")
     public String getReason() {
@@ -129,7 +129,7 @@ public class NodeCondition implements Editable<NodeConditionBuilder>, Kubernetes
     }
 
     /**
-     * (brief) reason for the condition's last transition.
+     * reason is the (brief) reason for the condition's last transition.
      */
     @JsonProperty("reason")
     public void setReason(String reason) {
@@ -137,7 +137,7 @@ public class NodeCondition implements Editable<NodeConditionBuilder>, Kubernetes
     }
 
     /**
-     * Status of the condition, one of True, False, Unknown.
+     * status is the status of the condition, one of True, False, Unknown.
      */
     @JsonProperty("status")
     public String getStatus() {
@@ -145,7 +145,7 @@ public class NodeCondition implements Editable<NodeConditionBuilder>, Kubernetes
     }
 
     /**
-     * Status of the condition, one of True, False, Unknown.
+     * status is the status of the condition, one of True, False, Unknown.
      */
     @JsonProperty("status")
     public void setStatus(String status) {
@@ -153,7 +153,7 @@ public class NodeCondition implements Editable<NodeConditionBuilder>, Kubernetes
     }
 
     /**
-     * Type of node condition.
+     * type is the type of node condition.
      */
     @JsonProperty("type")
     public String getType() {
@@ -161,7 +161,7 @@ public class NodeCondition implements Editable<NodeConditionBuilder>, Kubernetes
     }
 
     /**
-     * Type of node condition.
+     * type is the type of node condition.
      */
     @JsonProperty("type")
     public void setType(String type) {

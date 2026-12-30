@@ -97,7 +97,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * The Architecture reported by the node
+     * architecture reported by the node.
      */
     @JsonProperty("architecture")
     public String getArchitecture() {
@@ -105,7 +105,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * The Architecture reported by the node
+     * architecture reported by the node.
      */
     @JsonProperty("architecture")
     public void setArchitecture(String architecture) {
@@ -113,7 +113,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * Boot ID reported by the node.
+     * bootID reported by the node.
      */
     @JsonProperty("bootID")
     public String getBootID() {
@@ -121,7 +121,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * Boot ID reported by the node.
+     * bootID reported by the node.
      */
     @JsonProperty("bootID")
     public void setBootID(String bootID) {
@@ -129,7 +129,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * ContainerRuntime Version reported by the node through runtime remote API (e.g. containerd://1.4.2).
+     * containerRuntimeVersion reported by the node through runtime remote API (e.g. containerd://1.4.2).
      */
     @JsonProperty("containerRuntimeVersion")
     public String getContainerRuntimeVersion() {
@@ -137,7 +137,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * ContainerRuntime Version reported by the node through runtime remote API (e.g. containerd://1.4.2).
+     * containerRuntimeVersion reported by the node through runtime remote API (e.g. containerd://1.4.2).
      */
     @JsonProperty("containerRuntimeVersion")
     public void setContainerRuntimeVersion(String containerRuntimeVersion) {
@@ -145,7 +145,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * Kernel Version reported by the node from 'uname -r' (e.g. 3.16.0-0.bpo.4-amd64).
+     * kernelVersion is kernel Version reported by the node from 'uname -r' (e.g. 3.16.0-0.bpo.4-amd64).
      */
     @JsonProperty("kernelVersion")
     public String getKernelVersion() {
@@ -153,7 +153,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * Kernel Version reported by the node from 'uname -r' (e.g. 3.16.0-0.bpo.4-amd64).
+     * kernelVersion is kernel Version reported by the node from 'uname -r' (e.g. 3.16.0-0.bpo.4-amd64).
      */
     @JsonProperty("kernelVersion")
     public void setKernelVersion(String kernelVersion) {
@@ -161,7 +161,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * Deprecated: KubeProxy Version reported by the node.
+     * kubeProxyVersion reported by the node, deprecated.
      */
     @JsonProperty("kubeProxyVersion")
     public String getKubeProxyVersion() {
@@ -169,7 +169,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * Deprecated: KubeProxy Version reported by the node.
+     * kubeProxyVersion reported by the node, deprecated.
      */
     @JsonProperty("kubeProxyVersion")
     public void setKubeProxyVersion(String kubeProxyVersion) {
@@ -177,7 +177,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * Kubelet Version reported by the node.
+     * kubeletVersion reported by the node.
      */
     @JsonProperty("kubeletVersion")
     public String getKubeletVersion() {
@@ -185,7 +185,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * Kubelet Version reported by the node.
+     * kubeletVersion reported by the node.
      */
     @JsonProperty("kubeletVersion")
     public void setKubeletVersion(String kubeletVersion) {
@@ -193,7 +193,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * MachineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
+     * machineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
      */
     @JsonProperty("machineID")
     public String getMachineID() {
@@ -201,7 +201,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * MachineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
+     * machineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
      */
     @JsonProperty("machineID")
     public void setMachineID(String machineID) {
@@ -209,7 +209,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * The Operating System reported by the node
+     * operatingSystem reported by the node.
      */
     @JsonProperty("operatingSystem")
     public String getOperatingSystem() {
@@ -217,7 +217,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * The Operating System reported by the node
+     * operatingSystem reported by the node.
      */
     @JsonProperty("operatingSystem")
     public void setOperatingSystem(String operatingSystem) {
@@ -225,7 +225,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * OS Image reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
+     * osImage reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
      */
     @JsonProperty("osImage")
     public String getOsImage() {
@@ -233,7 +233,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * OS Image reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
+     * osImage reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
      */
     @JsonProperty("osImage")
     public void setOsImage(String osImage) {
@@ -241,7 +241,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * Whether the node is running in a user namespace.
+     * runningInUserNamespace indicates whether the node is running in a user namespace.
      */
     @JsonProperty("runningInUserNamespace")
     public Boolean getRunningInUserNamespace() {
@@ -249,7 +249,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * Whether the node is running in a user namespace.
+     * runningInUserNamespace indicates whether the node is running in a user namespace.
      */
     @JsonProperty("runningInUserNamespace")
     public void setRunningInUserNamespace(Boolean runningInUserNamespace) {
@@ -273,7 +273,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * SystemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
+     * systemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
      */
     @JsonProperty("systemUUID")
     public String getSystemUUID() {
@@ -281,7 +281,7 @@ public class NodeSystemInfo implements Editable<NodeSystemInfoBuilder>, Kubernet
     }
 
     /**
-     * SystemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
+     * systemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
      */
     @JsonProperty("systemUUID")
     public void setSystemUUID(String systemUUID) {

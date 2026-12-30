@@ -94,7 +94,7 @@ public class DeviceTaint implements Editable<DeviceTaintBuilder>, KubernetesReso
     }
 
     /**
-     * The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.<br><p> <br><p> Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
+     * effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.<br><p> <br><p> Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
      */
     @JsonProperty("effect")
     public String getEffect() {
@@ -102,7 +102,7 @@ public class DeviceTaint implements Editable<DeviceTaintBuilder>, KubernetesReso
     }
 
     /**
-     * The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.<br><p> <br><p> Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
+     * effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.<br><p> <br><p> Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
      */
     @JsonProperty("effect")
     public void setEffect(String effect) {
@@ -110,7 +110,7 @@ public class DeviceTaint implements Editable<DeviceTaintBuilder>, KubernetesReso
     }
 
     /**
-     * The taint key to be applied to a device. Must be a label name.
+     * key is the taint key to be applied to a device. Must be a label name.
      */
     @JsonProperty("key")
     public String getKey() {
@@ -118,7 +118,7 @@ public class DeviceTaint implements Editable<DeviceTaintBuilder>, KubernetesReso
     }
 
     /**
-     * The taint key to be applied to a device. Must be a label name.
+     * key is the taint key to be applied to a device. Must be a label name.
      */
     @JsonProperty("key")
     public void setKey(String key) {
@@ -142,7 +142,7 @@ public class DeviceTaint implements Editable<DeviceTaintBuilder>, KubernetesReso
     }
 
     /**
-     * The taint value corresponding to the taint key. Must be a label value.
+     * value is the taint value corresponding to the taint key. Must be a label value.
      */
     @JsonProperty("value")
     public String getValue() {
@@ -150,7 +150,7 @@ public class DeviceTaint implements Editable<DeviceTaintBuilder>, KubernetesReso
     }
 
     /**
-     * The taint value corresponding to the taint key. Must be a label value.
+     * value is the taint value corresponding to the taint key. Must be a label value.
      */
     @JsonProperty("value")
     public void setValue(String value) {

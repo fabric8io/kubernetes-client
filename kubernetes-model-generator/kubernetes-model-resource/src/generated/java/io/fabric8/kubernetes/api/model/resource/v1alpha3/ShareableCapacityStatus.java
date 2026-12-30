@@ -127,7 +127,7 @@ public class ShareableCapacityStatus implements Editable<ShareableCapacityStatus
     }
 
     /**
-     * Name is the capacity name.
+     * name is the capacity name.
      */
     @JsonProperty("name")
     public String getName() {
@@ -135,7 +135,7 @@ public class ShareableCapacityStatus implements Editable<ShareableCapacityStatus
     }
 
     /**
-     * Name is the capacity name.
+     * name is the capacity name.
      */
     @JsonProperty("name")
     public void setName(String name) {

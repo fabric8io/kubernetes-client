@@ -102,7 +102,7 @@ public class StatefulSetUpdateStrategy implements Editable<StatefulSetUpdateStra
     }
 
     /**
-     * Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+     * type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
      */
     @JsonProperty("type")
     public String getType() {
@@ -110,7 +110,7 @@ public class StatefulSetUpdateStrategy implements Editable<StatefulSetUpdateStra
     }
 
     /**
-     * Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+     * type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
      */
     @JsonProperty("type")
     public void setType(String type) {

@@ -49,6 +49,7 @@ public class PodSpecFluent<A extends io.fabric8.kubernetes.api.model.PodSpecFlue
   private Map<String,String> nodeSelector;
   private PodOSBuilder os;
   private Map<String,Quantity> overhead;
+  private String podNetwork;
   private String preemptionPolicy;
   private Integer priority;
   private String priorityClassName;
@@ -1075,6 +1076,7 @@ public class PodSpecFluent<A extends io.fabric8.kubernetes.api.model.PodSpecFlue
         this.withNodeSelector(instance.getNodeSelector());
         this.withOs(instance.getOs());
         this.withOverhead(instance.getOverhead());
+        this.withPodNetwork(instance.getPodNetwork());
         this.withPreemptionPolicy(instance.getPreemptionPolicy());
         this.withPriority(instance.getPriority());
         this.withPriorityClassName(instance.getPriorityClassName());
@@ -1681,6 +1683,9 @@ public class PodSpecFluent<A extends io.fabric8.kubernetes.api.model.PodSpecFlue
     if (!(Objects.equals(overhead, that.overhead))) {
       return false;
     }
+    if (!(Objects.equals(podNetwork, that.podNetwork))) {
+      return false;
+    }
     if (!(Objects.equals(preemptionPolicy, that.preemptionPolicy))) {
       return false;
     }
@@ -1804,6 +1809,10 @@ public class PodSpecFluent<A extends io.fabric8.kubernetes.api.model.PodSpecFlue
   
   public Map<String,Quantity> getOverhead() {
     return this.overhead;
+  }
+  
+  public String getPodNetwork() {
+    return this.podNetwork;
   }
   
   public String getPreemptionPolicy() {
@@ -2054,6 +2063,10 @@ public class PodSpecFluent<A extends io.fabric8.kubernetes.api.model.PodSpecFlue
     return this.overhead != null;
   }
   
+  public boolean hasPodNetwork() {
+    return this.podNetwork != null;
+  }
+  
   public boolean hasPreemptionPolicy() {
     return this.preemptionPolicy != null;
   }
@@ -2139,7 +2152,7 @@ public class PodSpecFluent<A extends io.fabric8.kubernetes.api.model.PodSpecFlue
   }
   
   public int hashCode() {
-    return Objects.hash(activeDeadlineSeconds, affinity, automountServiceAccountToken, containers, dnsConfig, dnsPolicy, enableServiceLinks, ephemeralContainers, evictionResponders, hostAliases, hostIPC, hostNetwork, hostPID, hostUsers, hostname, hostnameOverride, imagePullSecrets, initContainers, nodeName, nodeSelector, os, overhead, preemptionPolicy, priority, priorityClassName, readinessGates, resourceClaims, resources, restartPolicy, runtimeClassName, schedulerName, schedulingGates, schedulingGroup, securityContext, serviceAccount, serviceAccountName, setHostnameAsFQDN, shareProcessNamespace, subdomain, terminationGracePeriodSeconds, tolerations, topologySpreadConstraints, volumes, additionalProperties);
+    return Objects.hash(activeDeadlineSeconds, affinity, automountServiceAccountToken, containers, dnsConfig, dnsPolicy, enableServiceLinks, ephemeralContainers, evictionResponders, hostAliases, hostIPC, hostNetwork, hostPID, hostUsers, hostname, hostnameOverride, imagePullSecrets, initContainers, nodeName, nodeSelector, os, overhead, podNetwork, preemptionPolicy, priority, priorityClassName, readinessGates, resourceClaims, resources, restartPolicy, runtimeClassName, schedulerName, schedulingGates, schedulingGroup, securityContext, serviceAccount, serviceAccountName, setHostnameAsFQDN, shareProcessNamespace, subdomain, terminationGracePeriodSeconds, tolerations, topologySpreadConstraints, volumes, additionalProperties);
   }
   
   public A removeAllFromContainers(Collection<Container> items) {
@@ -3035,6 +3048,11 @@ public class PodSpecFluent<A extends io.fabric8.kubernetes.api.model.PodSpecFlue
         sb.append(overhead);
         sb.append(",");
     }
+    if (!(podNetwork == null)) {
+        sb.append("podNetwork:");
+        sb.append(podNetwork);
+        sb.append(",");
+    }
     if (!(preemptionPolicy == null)) {
         sb.append("preemptionPolicy:");
         sb.append(preemptionPolicy);
@@ -3511,6 +3529,11 @@ public class PodSpecFluent<A extends io.fabric8.kubernetes.api.model.PodSpecFlue
     } else {
       this.overhead = new LinkedHashMap(overhead);
     }
+    return (A) this;
+  }
+  
+  public A withPodNetwork(String podNetwork) {
+    this.podNetwork = podNetwork;
     return (A) this;
   }
   

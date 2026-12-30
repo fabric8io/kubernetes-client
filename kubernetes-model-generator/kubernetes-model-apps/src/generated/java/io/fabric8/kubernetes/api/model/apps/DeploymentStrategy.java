@@ -102,7 +102,7 @@ public class DeploymentStrategy implements Editable<DeploymentStrategyBuilder>, 
     }
 
     /**
-     * Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+     * type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
      */
     @JsonProperty("type")
     public String getType() {
@@ -110,7 +110,7 @@ public class DeploymentStrategy implements Editable<DeploymentStrategyBuilder>, 
     }
 
     /**
-     * Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+     * type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
      */
     @JsonProperty("type")
     public void setType(String type) {

@@ -77,7 +77,7 @@ public class GRPCAction implements Editable<GRPCActionBuilder>, KubernetesResour
     }
 
     /**
-     * Port number of the gRPC service. Number must be in the range 1 to 65535.
+     * port is the number of the gRPC service. Number must be in the range 1 to 65535.
      */
     @JsonProperty("port")
     public Integer getPort() {
@@ -85,7 +85,7 @@ public class GRPCAction implements Editable<GRPCActionBuilder>, KubernetesResour
     }
 
     /**
-     * Port number of the gRPC service. Number must be in the range 1 to 65535.
+     * port is the number of the gRPC service. Number must be in the range 1 to 65535.
      */
     @JsonProperty("port")
     public void setPort(Integer port) {
@@ -93,7 +93,7 @@ public class GRPCAction implements Editable<GRPCActionBuilder>, KubernetesResour
     }
 
     /**
-     * Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).<br><p> <br><p> If this is not specified, the default behavior is defined by gRPC.
+     * service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).<br><p> <br><p> If this is not specified, the default behavior is defined by gRPC.
      */
     @JsonProperty("service")
     public String getService() {
@@ -101,7 +101,7 @@ public class GRPCAction implements Editable<GRPCActionBuilder>, KubernetesResour
     }
 
     /**
-     * Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).<br><p> <br><p> If this is not specified, the default behavior is defined by gRPC.
+     * service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).<br><p> <br><p> If this is not specified, the default behavior is defined by gRPC.
      */
     @JsonProperty("service")
     public void setService(String service) {

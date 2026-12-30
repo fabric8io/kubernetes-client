@@ -86,7 +86,7 @@ public class ServiceAccountSubject implements Editable<ServiceAccountSubjectBuil
     }
 
     /**
-     * `name` is the name of matching ServiceAccount objects, or "&#42;" to match regardless of name. Required.
+     * name is the name of matching ServiceAccount objects, or "&#42;" to match regardless of name. Required.
      */
     @JsonProperty("name")
     public String getName() {
@@ -94,7 +94,7 @@ public class ServiceAccountSubject implements Editable<ServiceAccountSubjectBuil
     }
 
     /**
-     * `name` is the name of matching ServiceAccount objects, or "&#42;" to match regardless of name. Required.
+     * name is the name of matching ServiceAccount objects, or "&#42;" to match regardless of name. Required.
      */
     @JsonProperty("name")
     public void setName(String name) {
@@ -102,7 +102,7 @@ public class ServiceAccountSubject implements Editable<ServiceAccountSubjectBuil
     }
 
     /**
-     * `namespace` is the namespace of matching ServiceAccount objects. Required.
+     * namespace is the namespace of matching ServiceAccount objects. Required.
      */
     @JsonProperty("namespace")
     public String getNamespace() {
@@ -110,7 +110,7 @@ public class ServiceAccountSubject implements Editable<ServiceAccountSubjectBuil
     }
 
     /**
-     * `namespace` is the namespace of matching ServiceAccount objects. Required.
+     * namespace is the namespace of matching ServiceAccount objects. Required.
      */
     @JsonProperty("namespace")
     public void setNamespace(String namespace) {

@@ -61,7 +61,7 @@ public class ResourceHealth implements Editable<ResourceHealthBuilder>, Kubernet
     }
 
     /**
-     * Health of the resource. can be one of:<br><p>  - Healthy: operates as normal<br><p>  - Unhealthy: reported unhealthy. We consider this a temporary health issue<br><p>               since we do not have a mechanism today to distinguish<br><p>               temporary and permanent issues.<br><p>  - Unknown: The status cannot be determined.<br><p>             For example, Device Plugin got unregistered and hasn't been re-registered since.<br><p> <br><p> In future we may want to introduce the PermanentlyUnhealthy Status.
+     * health of the resource. can be one of:<br><p>  - Healthy: operates as normal<br><p>  - Unhealthy: reported unhealthy. We consider this a temporary health issue<br><p>               since we do not have a mechanism today to distinguish<br><p>               temporary and permanent issues.<br><p>  - Unknown: The status cannot be determined.<br><p>             For example, Device Plugin got unregistered and hasn't been re-registered since.<br><p> <br><p> In future we may want to introduce the PermanentlyUnhealthy Status.
      */
     @JsonProperty("health")
     public String getHealth() {
@@ -69,7 +69,7 @@ public class ResourceHealth implements Editable<ResourceHealthBuilder>, Kubernet
     }
 
     /**
-     * Health of the resource. can be one of:<br><p>  - Healthy: operates as normal<br><p>  - Unhealthy: reported unhealthy. We consider this a temporary health issue<br><p>               since we do not have a mechanism today to distinguish<br><p>               temporary and permanent issues.<br><p>  - Unknown: The status cannot be determined.<br><p>             For example, Device Plugin got unregistered and hasn't been re-registered since.<br><p> <br><p> In future we may want to introduce the PermanentlyUnhealthy Status.
+     * health of the resource. can be one of:<br><p>  - Healthy: operates as normal<br><p>  - Unhealthy: reported unhealthy. We consider this a temporary health issue<br><p>               since we do not have a mechanism today to distinguish<br><p>               temporary and permanent issues.<br><p>  - Unknown: The status cannot be determined.<br><p>             For example, Device Plugin got unregistered and hasn't been re-registered since.<br><p> <br><p> In future we may want to introduce the PermanentlyUnhealthy Status.
      */
     @JsonProperty("health")
     public void setHealth(String health) {
@@ -77,7 +77,7 @@ public class ResourceHealth implements Editable<ResourceHealthBuilder>, Kubernet
     }
 
     /**
-     * Message provides human-readable context for Health (e.g. "ECC error count exceeded threshold"). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
+     * message provides human-readable context for Health (e.g. "ECC error count exceeded threshold"). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
      */
     @JsonProperty("message")
     public String getMessage() {
@@ -85,7 +85,7 @@ public class ResourceHealth implements Editable<ResourceHealthBuilder>, Kubernet
     }
 
     /**
-     * Message provides human-readable context for Health (e.g. "ECC error count exceeded threshold"). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
+     * message provides human-readable context for Health (e.g. "ECC error count exceeded threshold"). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
      */
     @JsonProperty("message")
     public void setMessage(String message) {
@@ -93,7 +93,7 @@ public class ResourceHealth implements Editable<ResourceHealthBuilder>, Kubernet
     }
 
     /**
-     * ResourceID is the unique identifier of the resource. See the ResourceID type for more information.
+     * resourceID is the unique identifier of the resource. See the ResourceID type for more information.
      */
     @JsonProperty("resourceID")
     public String getResourceID() {
@@ -101,7 +101,7 @@ public class ResourceHealth implements Editable<ResourceHealthBuilder>, Kubernet
     }
 
     /**
-     * ResourceID is the unique identifier of the resource. See the ResourceID type for more information.
+     * resourceID is the unique identifier of the resource. See the ResourceID type for more information.
      */
     @JsonProperty("resourceID")
     public void setResourceID(String resourceID) {
