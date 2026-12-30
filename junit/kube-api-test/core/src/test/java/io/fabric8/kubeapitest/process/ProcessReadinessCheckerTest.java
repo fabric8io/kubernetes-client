@@ -34,6 +34,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class ProcessReadinessCheckerTest {
 
   private static final int TIMEOUT_MILLIS = 2 * POLLING_INTERVAL;
+  // Probe immediately, at each interval through the deadline, and once more after it.
+  private static final int EXPECTED_TIMEOUT_PROBES = 4;
 
   private final AtomicInteger probes = new AtomicInteger();
   private long elapsedMillis;
@@ -50,8 +52,9 @@ class ProcessReadinessCheckerTest {
       exchange.close();
     });
     httpServer.createContext("/readyz-not-ready", exchange -> {
-      probes.incrementAndGet();
-      exchange.sendResponseHeaders(503, -1);
+      int probe = probes.incrementAndGet();
+      // If the test clock stalls, a late 200 ends the wait and fails the timeout assertion.
+      exchange.sendResponseHeaders(probe <= EXPECTED_TIMEOUT_PROBES ? 503 : 200, -1);
       exchange.close();
     });
     httpServer.start();
@@ -99,8 +102,7 @@ class ProcessReadinessCheckerTest {
         .isInstanceOf(KubeAPITestException.class)
         .hasMessageContaining("test-process")
         .hasMessageContaining("did not start properly");
-    // Probe immediately, at each interval through the deadline, and once more after it.
-    assertThat(probes).hasValue(4);
+    assertThat(probes).hasValue(EXPECTED_TIMEOUT_PROBES);
     assertThat(elapsedMillis).isEqualTo(TIMEOUT_MILLIS + POLLING_INTERVAL);
   }
 }
