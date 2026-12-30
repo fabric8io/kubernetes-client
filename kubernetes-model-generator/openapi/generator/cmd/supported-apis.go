@@ -44,6 +44,7 @@ import (
 	ovnuserdefinednetworkv1 "github.com/ovn-kubernetes/ovn-kubernetes/go-controller/pkg/crd/userdefinednetwork/v1"
 	ovnvtepv1 "github.com/ovn-kubernetes/ovn-kubernetes/go-controller/pkg/crd/vtep/v1"
 	prometheusoperatorv1 "github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring/v1"
+	rayv1 "github.com/ray-project/kuberay/ray-operator/apis/ray/v1"
 	"github.com/spf13/cobra"
 	openclustermanagementdiscoveryv1 "github.com/stolostron/discovery/api/v1"
 	openclustermanagementagentv1 "github.com/stolostron/klusterlet-addon-controller/pkg/apis/agent/v1"
@@ -110,6 +111,7 @@ var supportedApisRun = func(cobraCmd *cobra.Command, args []string) {
 		ovnuserdefinednetworkv1.SchemeGroupVersion.String(),
 		ovnvtepv1.SchemeGroupVersion.String(),
 		prometheusoperatorv1.SchemeGroupVersion.String(),
+		rayv1.GroupVersion.String(),
 		volumesnapshotv1.SchemeGroupVersion.String(),
 		volcanov1beta1.SchemeGroupVersion.String(),
 		istioapiclientextensions.SchemeGroupVersion.String(),

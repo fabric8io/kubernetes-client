@@ -52,6 +52,7 @@
 * Fix #8111: Allow configuring the minimum watch lifetime per informer with `SharedIndexInformer#minWatchTimeout(Duration)`
 * Fix #8147: (open-virtual-networking) DSL support for `ClusterNetworkConnect`, `ClusterUserDefinedNetwork`, `RouteAdvertisements` and `VTEP` (`k8s.ovn.org/v1`)
 * Fix #8192: (volcano) DSL support for `NamespaceQueue` (`scheduling.volcano.sh/v1beta1`)
+* Fix #8312: Add a KubeRay extension with typed models, builders and a client for `RayCluster`, `RayJob` and `RayService` (`ray.io/v1`)
 
 #### _**Note**_: Breaking changes
 * Fix #8240: (gateway-api) Experimental `SessionPersistence` field `cookieConfig` renamed to `cookie`, and `sessionName` replaced by `CookieConfig.name` and the new `header` (`HeaderConfig`)

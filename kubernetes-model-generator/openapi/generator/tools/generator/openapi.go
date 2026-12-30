@@ -107,6 +107,7 @@ var modules = []module{
 	{patterns: packages.GatewayApiPackagePatterns, outputName: "generated_gatewayapi_openapi"},
 	{patterns: packages.IstioPackagePatterns, outputName: "generated_istio_openapi"},
 	{patterns: packages.KnativePackagePatterns, outputName: "generated_knative_openapi"},
+	{patterns: packages.KubeRayPackagePatterns, outputName: "generated_kuberay_openapi"},
 	{patterns: packages.OpenClusterManagementPackagePatterns, outputName: "generated_openclustermanagement_openapi"},
 	{patterns: packages.OvnPackagePatterns, outputName: "generated_ovn_openapi"},
 	{patterns: packages.TektonPackagePatterns, outputName: "generated_tekton_openapi"},

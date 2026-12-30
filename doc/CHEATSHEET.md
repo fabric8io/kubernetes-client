@@ -65,6 +65,8 @@ This document contains common usages of different resources using Fabric8 Kubern
   * [ClusterVersion](#clusterversion)
   * [EgressNetworkPolicy](#egressnetworkpolicy)
 
+* [KubeRay Client](#kuberay-client)
+
 * [Tekton Client](#tekton-client)
   * [Initializing Tekton Client](#initializing-tekton-client)
   * [Tekton Client DSL Usage](#tekton-client-dsl-usage)
@@ -3057,6 +3059,23 @@ EgressNetworkPolicyList egressNetworkPolicyList = client.egressNetworkPolicies()
 - Delete `EgressNetworkPolicy`:
 ```java
 client.egressNetworkPolicies().inNamespace("default").withName("foo").delete();
+```
+
+### KubeRay Client
+
+Add `io.fabric8:kuberay-client` at the same version as your Kubernetes Client.
+With the KubeRay CRDs installed, use `KubeRayClient` to manage `ray.io/v1` resources.
+
+```java
+import io.fabric8.kuberay.client.KubeRayClient;
+import io.fabric8.kubernetes.client.KubernetesClientBuilder;
+
+try (var client = new KubernetesClientBuilder().build()) {
+    var ray = client.adapt(KubeRayClient.class);
+    var clusters = ray.rayClusters().inNamespace("default").list();
+    var job = ray.rayJobs().inNamespace("default").withName("train").get();
+    var services = ray.rayServices().inNamespace("default").list();
+}
 ```
 
 ### Tekton Client

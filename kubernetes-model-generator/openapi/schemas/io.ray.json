@@ -1,0 +1,1956 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Kubernetes",
+    "version": "0.0.0"
+  },
+  "paths": null,
+  "definitions": {
+    "io.k8s.api.core.v1.Service": {
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "description": "Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "description": "Spec defines the behavior of a service. https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.api.core.v1.ServiceSpec"
+        },
+        "status": {
+          "description": "Most recently observed status of the service. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.api.core.v1.ServiceStatus"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "object",
+        "Group": "",
+        "Version": "v1",
+        "Kind": "Service",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.ActivePassiveHeadOptions": {
+      "description": "ActivePassiveHeadOptions configures active-passive head high availability for the GCS via leader election.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "description": "Enabled turns on active-passive head HA for the RayCluster. When true, KubeRay provisions a standby head Pod. Defaults to false.",
+          "type": "boolean"
+        },
+        "leaseDurationSeconds": {
+          "description": "LeaseDurationSeconds is the duration that non-leader candidates wait before forcing leadership acquisition.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "renewDeadlineSeconds": {
+          "description": "RenewDeadlineSeconds is the acting leader's bounded deadline for executing consecutive renewal sequences.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "retryPeriodSeconds": {
+          "description": "RetryPeriodSeconds is the duration clients wait between sequential resource acquisition attempts.",
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "ActivePassiveHeadOptions",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.AppStatus": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "serveDeploymentStatuses": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/io.ray.v1.ServeDeploymentStatus"
+          }
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "AppStatus",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.AuthOptions": {
+      "description": "AuthOptions defines the authentication options for a RayCluster.",
+      "type": "object",
+      "properties": {
+        "enableK8sTokenAuth": {
+          "description": "EnableK8sTokenAuth enables Kubernetes-delegated token authentication. When true, the RAY_ENABLE_K8S_TOKEN_AUTH environment variable is set to \"true\" across all Ray Pods, and Ray will delegate authentication to the K8s API server.\n\nNOTE: The Kubernetes ServiceAccount token mounted to Raylets must be granted the `ray:write` custom verb via RBAC for this to function correctly.\n\nWARNING: This feature is intended for standalone RayCluster objects and is currently unsupported for RayJob or RayService resources.",
+          "type": "boolean"
+        },
+        "mode": {
+          "description": "Mode specifies the authentication mode. Supported values are \"disabled\" and \"token\". Defaults to \"token\".",
+          "type": "string"
+        },
+        "secretName": {
+          "description": "SecretName is the name of the Secret that contains the authentication token. If set, KubeRay will skip generating a Secret object per RayCluster containing a token. The Secret must have a data key `auth_token` that contains the value of the token.",
+          "type": "string"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "AuthOptions",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.AutoscalerOptions": {
+      "description": "AutoscalerOptions specifies optional configuration for the Ray autoscaler.",
+      "type": "object",
+      "properties": {
+        "args": {
+          "description": "Optional to overwrite the default args of the autoscaler container.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "command": {
+          "description": "Optional list overwrite the default command of the autoscaler container.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "env": {
+          "description": "Optional list of environment variables to set in the autoscaler container.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.core.v1.EnvVar"
+          }
+        },
+        "envFrom": {
+          "description": "Optional list of sources to populate environment variables in the autoscaler container.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.core.v1.EnvFromSource"
+          }
+        },
+        "idleTimeoutSeconds": {
+          "description": "IdleTimeoutSeconds is the number of seconds to wait before scaling down a worker pod which is not using Ray resources. Defaults to 60 (one minute). It is not read by the KubeRay operator but by the Ray autoscaler.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "image": {
+          "description": "Image optionally overrides the autoscaler's container image. This override is provided for autoscaler testing and development.",
+          "type": "string"
+        },
+        "imagePullPolicy": {
+          "description": "ImagePullPolicy optionally overrides the autoscaler container's image pull policy. This override is provided for autoscaler testing and development.",
+          "type": "string"
+        },
+        "resources": {
+          "description": "Resources specifies optional resource request and limit overrides for the autoscaler container. Default values: 500m CPU request and limit. 512Mi memory request and limit.",
+          "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+        },
+        "securityContext": {
+          "description": "SecurityContext defines the security options the container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext. More info: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/",
+          "$ref": "#/definitions/io.k8s.api.core.v1.SecurityContext"
+        },
+        "upscalingMode": {
+          "description": "UpscalingMode is \"Conservative\", \"Default\", or \"Aggressive.\" Conservative: Upscaling is rate-limited; the number of pending worker pods is at most the size of the Ray cluster. Default: Upscaling is not rate-limited. Aggressive: An alias for Default; upscaling is not rate-limited. It is not read by the KubeRay operator but by the Ray autoscaler.",
+          "type": "string"
+        },
+        "version": {
+          "description": "Version is the version of the Ray autoscaler. Setting this to v1 will explicitly use autoscaler v1. Setting this to v2 will explicitly use autoscaler v2. If this isn't set, the Ray version determines the autoscaler version. In Ray 2.47.0 and later, the default autoscaler version is v2. It's v1 before that.",
+          "type": "string"
+        },
+        "volumeMounts": {
+          "description": "Optional list of volumeMounts.  This is needed for enabling TLS for the autoscaler container.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.core.v1.VolumeMount"
+          }
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "AutoscalerOptions",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.ClusterUpgradeOptions": {
+      "description": "These options are currently only supported for the IncrementalUpgrade type.",
+      "type": "object",
+      "required": [
+        "stepSizePercent",
+        "intervalSeconds"
+      ],
+      "properties": {
+        "gatewayClassName": {
+          "description": "The name of the Gateway Class installed by the Kubernetes Cluster admin. Exactly one of GatewayClassName or GatewayRef must be set.",
+          "type": "string"
+        },
+        "gatewayRef": {
+          "description": "GatewayRef attaches the HTTPRoute to an existing Gateway instead of creating one per RayService. The referenced Gateway must allow HTTPRoutes from the RayService's namespace. Exactly one of GatewayClassName or GatewayRef must be set.",
+          "$ref": "#/definitions/io.ray.v1.GatewayReference"
+        },
+        "intervalSeconds": {
+          "description": "The interval in seconds between transferring StepSize traffic from the old to new RayCluster.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "maxSurgePercent": {
+          "description": "The capacity of serve requests the upgraded cluster should scale to handle each interval. Defaults to 100%.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "stepSizePercent": {
+          "description": "The percentage of traffic to switch to the upgraded RayCluster at a set interval after scaling by MaxSurgePercent. StepSizePercent must be less than or equal to MaxSurgePercent.",
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "ClusterUpgradeOptions",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.CollectorOptions": {
+      "description": "CollectorOptions defines settings for the history server collector sidecar.",
+      "type": "object",
+      "properties": {
+        "env": {
+          "description": "Env allows injecting custom environment variables into the collector container.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.core.v1.EnvVar"
+          }
+        },
+        "image": {
+          "description": "Image is the collector container image to be used (e.g. quay.io/kuberay/collector:v1.7.0).",
+          "type": "string"
+        },
+        "imagePullPolicy": {
+          "description": "ImagePullPolicy is the pull policy for the collector image.",
+          "type": "string"
+        },
+        "resources": {
+          "description": "Resources specifies computing resource requirements.",
+          "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+        },
+        "securityContext": {
+          "description": "SecurityContext specifies the security context for the collector container. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext. More info: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/",
+          "$ref": "#/definitions/io.k8s.api.core.v1.SecurityContext"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "CollectorOptions",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.DeletionCondition": {
+      "description": "DeletionCondition specifies the trigger conditions for a deletion action. Exactly one of JobStatus or JobDeploymentStatus must be specified:\n  - JobStatus (application-level): Match the Ray job execution status.\n  - JobDeploymentStatus (infrastructure-level): Match the RayJob deployment lifecycle status. This is particularly useful for cleaning up resources when Ray jobs fail to be submitted.",
+      "type": "object",
+      "properties": {
+        "jobDeploymentStatus": {
+          "description": "JobDeploymentStatus is the terminal status of the RayJob deployment that triggers this condition. For the initial implementation, only \"Failed\" is supported.",
+          "type": "string"
+        },
+        "jobStatus": {
+          "description": "JobStatus is the terminal status of the RayJob that triggers this condition. For the initial implementation, only \"SUCCEEDED\" and \"FAILED\" are supported.",
+          "type": "string"
+        },
+        "ttlSeconds": {
+          "description": "TTLSeconds is the time in seconds from when the JobStatus or JobDeploymentStatus reaches the specified terminal state to when this deletion action should be triggered. The value must be a non-negative integer.",
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "DeletionCondition",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.DeletionPolicy": {
+      "description": "DeletionPolicy is the legacy single-stage deletion policy. Deprecated: This struct is part of the legacy API. Use DeletionRule for new configurations.",
+      "type": "object",
+      "properties": {
+        "policy": {
+          "description": "Policy is the action to take when the condition is met. This field is logically required when using the legacy OnSuccess/OnFailure policies. It is marked as '+optional' at the API level to allow the 'deletionRules' field to be used instead.",
+          "type": "string"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "DeletionPolicy",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.DeletionRule": {
+      "description": "DeletionRule defines a single deletion action and its trigger condition. This is the new, recommended way to define deletion behavior.",
+      "type": "object",
+      "required": [
+        "policy",
+        "condition"
+      ],
+      "properties": {
+        "condition": {
+          "description": "The condition under which this deletion rule is triggered. This field is required.",
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.DeletionCondition"
+        },
+        "policy": {
+          "description": "Policy is the action to take when the condition is met. This field is required.",
+          "type": "string",
+          "default": ""
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "DeletionRule",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.DeletionStrategy": {
+      "description": "DeletionStrategy configures automated cleanup after the RayJob reaches a terminal state. Two mutually exclusive styles are supported:\n\n  - Legacy: provide both onSuccess and onFailure (deprecated; removal planned for 1.6.0). May be combined with shutdownAfterJobFinishes and (optionally) global TTLSecondsAfterFinished.\n  - Rules: provide deletionRules (non-empty list). Rules mode is incompatible with shutdownAfterJobFinishes, legacy fields, and the global TTLSecondsAfterFinished (use per-rule condition.ttlSeconds instead).\n\nSemantics:\n  - A non-empty deletionRules selects rules mode; empty lists are treated as unset.\n  - Legacy requires both onSuccess and onFailure; specifying only one is invalid.\n  - Global TTLSecondsAfterFinished \u003e 0 requires shutdownAfterJobFinishes=true; therefore it cannot be used with rules mode or with legacy alone (no shutdown).\n  - Feature gate RayJobDeletionPolicy must be enabled when this block is present.\n\nValidation:\n  - CRD XValidations prevent mixing legacy fields with deletionRules and enforce legacy completeness.\n  - Controller logic enforces rules vs shutdown exclusivity and TTL constraints.\n  - onSuccess/onFailure are deprecated; migration to deletionRules is encouraged.",
+      "type": "object",
+      "properties": {
+        "deletionRules": {
+          "description": "DeletionRules is a list of deletion rules, processed based on their trigger conditions. While the rules can be used to define a sequence, if multiple rules are overdue (e.g., due to controller downtime), the most impactful rule (e.g., DeleteSelf) will be executed first to prioritize resource cleanup.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.ray.v1.DeletionRule"
+          },
+          "x-kubernetes-list-type": "atomic"
+        },
+        "onFailure": {
+          "description": "OnFailure is the deletion policy for a failed RayJob. Deprecated: Use `deletionRules` instead for more flexible, multi-stage deletion strategies. This field will be removed in release 1.6.0.",
+          "$ref": "#/definitions/io.ray.v1.DeletionPolicy"
+        },
+        "onSuccess": {
+          "description": "OnSuccess is the deletion policy for a successful RayJob. Deprecated: Use `deletionRules` instead for more flexible, multi-stage deletion strategies. This field will be removed in release 1.6.0.",
+          "$ref": "#/definitions/io.ray.v1.DeletionPolicy"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "DeletionStrategy",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.GatewayReference": {
+      "description": "GatewayReference identifies the existing Gateway and listener the RayService's HTTPRoute attaches to. It becomes the HTTPRoute's parentRef. KubeRay never creates, updates, or deletes the referenced Gateway; it must already exist and must allow HTTPRoutes from the RayService's namespace.",
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "description": "Name of the existing Gateway. Must be a valid Gateway resource name (an RFC 1123 subdomain).",
+          "type": "string",
+          "default": ""
+        },
+        "namespace": {
+          "description": "Namespace of the existing Gateway. Defaults to the RayService's namespace when omitted. Must be a valid namespace name (an RFC 1123 label).",
+          "type": "string"
+        },
+        "port": {
+          "description": "Port is the network port of the referenced Gateway's listener to attach the HTTPRoute to. When both SectionName and Port are set, the selected listener must match both. When omitted, listener selection is not constrained by port.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "sectionName": {
+          "description": "SectionName is the name of a listener on the referenced Gateway to attach the HTTPRoute to. When omitted, the HTTPRoute attaches to every listener on the Gateway that accepts it. Useful for a shared Gateway with multiple listeners. Must be a valid Gateway API SectionName (an RFC 1123 subdomain).",
+          "type": "string"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "GatewayReference",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.GcsEmbeddedStorage": {
+      "description": "GcsEmbeddedStorage configures the PVC backing the embedded RocksDB store.\n\nRocksDB tolerates only a single writer at a time. The operator mounts the volume on the head Pod but does not itself enforce mutual exclusion, so when a volume can be attached to more than one Pod concurrently (see AccessModes) the caller is responsible for ensuring only one Ray head writes to it at a time.",
+      "type": "object",
+      "properties": {
+        "accessModes": {
+          "description": "AccessModes for the operator-managed PVC. Defaults to [ReadWriteOnce]. Ignored when ClaimName is set.\n\nReadWriteOnce is the sane default for a standalone RayCluster (one head Pod attaches at a time). ReadWriteMany is a valid choice when you need the volume attached to multiple Pods concurrently (e.g. to overlap the old and new head during a RayService upgrade); RocksDB still requires that only one of them writes at a time, which you must coordinate externally.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "claimName": {
+          "description": "ClaimName is the name of an existing, user-provided PersistentVolumeClaim to use as the RocksDB store (\"bring your own\" PVC). When set, the operator consumes that PVC as-is: it does not create, delete, resize, or set ownerReferences on it -- the user owns its entire lifecycle. Mutually exclusive with Size/StorageClassName/AccessModes (those configure an operator-managed PVC, which is used instead when ClaimName is empty).\n\nThis is the supported path for persisting GCS state across a RayService zero-downtime upgrade: point every RayService generation at the same claim. (An operator-managed PVC is keyed by and owned by the RayCluster, so it is not reused across upgrades.) Because the old and new head Pods overlap during a zero-downtime upgrade, the claim must permit concurrent attach (ReadWriteMany) with externally-coordinated single-writer semantics, or an active-passive handoff where only one Pod attaches at once.",
+          "type": "string"
+        },
+        "deletionPolicy": {
+          "description": "DeletionPolicy controls the lifecycle of the operator-managed PVC relative to the owning RayCluster. Defaults to DeleteWithCluster. Ignored when ClaimName is set (the operator never owns a bring-your-own PVC, so it is never deleted or retained by the operator).\n\nRecovery after Retain: a PVC left behind by a Retain delete can be recovered either by pointing a new cluster's ClaimName at it, or by recreating a RayCluster with the same name on the operator-managed path -- the operator adopts the existing {cluster}-gcs-pvc and reuses its RocksDB state. To start from a fresh store instead, delete the leftover PVC first.",
+          "type": "string"
+        },
+        "size": {
+          "description": "Size of the operator-managed PVC (e.g. \"1Gi\"). Ignored when ClaimName is set. Defaults to 1Gi. The operator-managed PVC is created once and not reconfigured in place; to change size/class/accessModes, delete the PVC (or switch to ClaimName). A warning event is emitted if this diverges from the live PVC.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+        },
+        "storageClassName": {
+          "description": "StorageClassName for the operator-managed PVC. Uses the cluster default StorageClass when omitted. Ignored when ClaimName is set.",
+          "type": "string"
+        },
+        "subPath": {
+          "description": "SubPath mounts a subdirectory of the volume instead of its root.",
+          "type": "string"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "GcsEmbeddedStorage",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.GcsFaultToleranceOptions": {
+      "description": "GcsFaultToleranceOptions contains configs for GCS FT",
+      "type": "object",
+      "properties": {
+        "activePassiveHeadOptions": {
+          "description": "ActivePassiveHeadOptions configures active-passive high availability for the GCS. It is only supported with the \"redis\" backend, not with \"rocksdb\".",
+          "$ref": "#/definitions/io.ray.v1.ActivePassiveHeadOptions"
+        },
+        "backend": {
+          "description": "Backend selects the GCS FT persistence backend. Defaults to \"redis\" for backward compatibility. Immutable: the backend cannot be switched on an existing RayCluster (doing so would swap the entire GCS store and head-Pod wiring, losing fault-tolerance state).",
+          "type": "string"
+        },
+        "externalStorageNamespace": {
+          "type": "string"
+        },
+        "redisAddress": {
+          "description": "RedisAddress is the address of the external Redis service. Required when Backend is \"redis\"; must be empty for \"rocksdb\".",
+          "type": "string"
+        },
+        "redisPassword": {
+          "$ref": "#/definitions/io.ray.v1.RedisCredential"
+        },
+        "redisUsername": {
+          "$ref": "#/definitions/io.ray.v1.RedisCredential"
+        },
+        "storage": {
+          "description": "Storage configures the persistent volume backing the embedded RocksDB store. Only used when Backend is \"rocksdb\".",
+          "$ref": "#/definitions/io.ray.v1.GcsEmbeddedStorage"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "GcsFaultToleranceOptions",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.HeadGroupSpec": {
+      "description": "HeadGroupSpec are the spec for the head pod",
+      "type": "object",
+      "required": [
+        "template"
+      ],
+      "properties": {
+        "enableIngress": {
+          "description": "EnableIngress indicates whether operator should create ingress object for head service or not.",
+          "type": "boolean"
+        },
+        "headService": {
+          "description": "HeadService is the Kubernetes service of the head pod.",
+          "$ref": "#/definitions/io.k8s.api.core.v1.Service"
+        },
+        "ingressOptions": {
+          "description": "IngressOptions specifies optional ingress configuration for the head service.",
+          "$ref": "#/definitions/io.ray.v1.IngressOptions"
+        },
+        "labels": {
+          "description": "Labels specifies the Ray node labels for the head group. These labels will also be added to the Pods of this head group and override the `--labels` argument passed to `rayStartParams`.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "rayStartParams": {
+          "description": "RayStartParams are the params of the start command: node-manager-port, object-store-memory, ...",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "resources": {
+          "description": "Resources specifies the resource quantities for the head group. These values override the resources passed to `rayStartParams` for the group, but have no effect on the resources set at the K8s Pod container level.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "serviceType": {
+          "description": "ServiceType is Kubernetes service type of the head service. it will be used by the workers to connect to the head pod",
+          "type": "string"
+        },
+        "template": {
+          "description": "Template is the exact pod template used in K8s deployments, statefulsets, etc.",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.api.core.v1.PodTemplateSpec"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "HeadGroupSpec",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.HeadInfo": {
+      "description": "HeadInfo gives info about head",
+      "type": "object",
+      "properties": {
+        "podIP": {
+          "type": "string"
+        },
+        "podName": {
+          "type": "string"
+        },
+        "serviceIP": {
+          "type": "string"
+        },
+        "serviceName": {
+          "type": "string"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "HeadInfo",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.HistoryServerOptions": {
+      "description": "HistoryServerOptions used for history server related configuration",
+      "type": "object",
+      "properties": {
+        "collectorOptions": {
+          "description": "CollectorOptions used for collector sidecar configuration",
+          "$ref": "#/definitions/io.ray.v1.CollectorOptions"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "HistoryServerOptions",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.IdleTerminationOptions": {
+      "type": "object",
+      "required": [
+        "timeoutSeconds"
+      ],
+      "properties": {
+        "policy": {
+          "description": "Policy is the action taken once the RayCluster has been idle for TimeoutSeconds.",
+          "type": "string"
+        },
+        "timeoutSeconds": {
+          "description": "TimeoutSeconds denotes the number of seconds to wait before the v2 autoscaler terminates an idle RayCluster.",
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "IdleTerminationOptions",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.IngressOptions": {
+      "description": "IngressOptions defines the host, path, and TLS configuration for the ingress generated for the head group.",
+      "type": "object",
+      "properties": {
+        "host": {
+          "description": "Host is the fully-qualified domain name used to route external traffic to the Ray head dashboard. When unset, the generated ingress rule matches any host.",
+          "type": "string"
+        },
+        "path": {
+          "description": "Path is the HTTP path that routes to the Ray head dashboard. When unset, the operator defaults it to \"/\", which routes all traffic on the host to the dashboard.",
+          "type": "string"
+        },
+        "pathType": {
+          "description": "PathType is the path matching mode applied to Path. When unset, the operator defaults it to \"Prefix\", which works out of the box without a rewrite-target annotation or controller-specific regex support.",
+          "type": "string"
+        },
+        "tls": {
+          "description": "TLS configures TLS termination for the generated ingress.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.networking.v1.IngressTLS"
+          }
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "IngressOptions",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.LabelRef": {
+      "description": "LabelRef maps a node label to a Ray node label.",
+      "type": "object",
+      "required": [
+        "valueFrom"
+      ],
+      "properties": {
+        "name": {
+          "description": "Name is the Ray label key the value is delivered under. If empty, defaults to the node label key in fieldPath. Must not be a key in the same group's workerGroupSpecs[].labels.",
+          "type": "string"
+        },
+        "valueFrom": {
+          "description": "ValueFrom selects the node value to deliver.",
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.LabelRefSource"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "LabelRef",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.LabelRefSource": {
+      "description": "LabelRefSource selects where a LabelRef value comes from.",
+      "type": "object",
+      "required": [
+        "nodeRef"
+      ],
+      "properties": {
+        "nodeRef": {
+          "description": "NodeRef selects a field of the node the pod is bound to.",
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.NodeFieldRef"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "LabelRefSource",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.NetworkPolicyConfig": {
+      "description": "NetworkPolicyConfig defines network isolation settings for Ray cluster. All modes permit intra-cluster pod-to-pod traffic. DNS egress is not included automatically; see NetworkPolicyRules.EgressRules for why it must be added under DenyAll/DenyAllEgress.",
+      "type": "object",
+      "properties": {
+        "head": {
+          "description": "Head specifies custom NetworkPolicy rules applied only to the head pod's policy. The base head policy always allows intra-cluster traffic and (for K8sJobMode RayJob-owned clusters) the submitter pod. Rules here are appended to those base rules. Platforms that need operator dashboard access should add it here (e.g. via a mutating webhook).",
+          "$ref": "#/definitions/io.ray.v1.NetworkPolicyRules"
+        },
+        "mode": {
+          "description": "Mode controls the security level. All modes permit intra-cluster pod-to-pod traffic (DNS egress excluded, see EgressRules). - \"DenyAll\": Denies all Ingress and Egress. - \"DenyAllIngress\": Denies all Ingress. - \"DenyAllEgress\": Denies all Egress.",
+          "type": "string"
+        },
+        "worker": {
+          "description": "Worker specifies custom NetworkPolicy rules applied only to worker pods' policy. The base worker policy always allows intra-cluster traffic. Rules here are appended to that base rule. Acts as the default for all worker groups; see WorkerGroups for per-group overrides.",
+          "$ref": "#/definitions/io.ray.v1.NetworkPolicyRules"
+        },
+        "workerGroups": {
+          "description": "WorkerGroups specifies per-worker-group NetworkPolicy rules, keyed by group name. If an entry exists for a worker group, it replaces (not merges with) Worker for that group. Worker groups without an entry fall back to Worker.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.ray.v1.WorkerGroupNetworkPolicyRules"
+          },
+          "x-kubernetes-list-map-keys": [
+            "groupName"
+          ],
+          "x-kubernetes-list-type": "map"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "NetworkPolicyConfig",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.NetworkPolicyRules": {
+      "description": "NetworkPolicyRules defines custom ingress and egress rules for a NetworkPolicy.",
+      "type": "object",
+      "properties": {
+        "egressRules": {
+          "description": "EgressRules specifies custom egress rules appended to the base policy. Only meaningful when the mode includes egress denial (DenyAll or DenyAllEgress). DNS egress is NOT added automatically: under DenyAll/DenyAllEgress you MUST add a DNS rule here (e.g. to kube-system pods labeled k8s-app=kube-dns on port 53), because Ray workers reach the head via its service FQDN and cannot resolve it without DNS. See the network-policy-deny-all sample.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.networking.v1.NetworkPolicyEgressRule"
+          }
+        },
+        "ingressRules": {
+          "description": "IngressRules specifies custom ingress rules appended to the base policy. Only meaningful when the mode includes ingress denial (DenyAll or DenyAllIngress).",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.networking.v1.NetworkPolicyIngressRule"
+          }
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "NetworkPolicyRules",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.NodeFieldRef": {
+      "description": "NodeFieldRef selects a field of the node in downward API syntax.",
+      "type": "object",
+      "required": [
+        "fieldPath"
+      ],
+      "properties": {
+        "fieldPath": {
+          "description": "FieldPath is the node field to read; only metadata.labels['\u003ckey\u003e'] is supported in this version. The key must be in the operator's allowedNodeLabels.",
+          "type": "string",
+          "default": ""
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "NodeFieldRef",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayCluster": {
+      "description": "RayCluster is the Schema for the RayClusters API",
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "description": "Specification of the desired behavior of the RayCluster.",
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.RayClusterSpec"
+        },
+        "status": {
+          "description": "Status is the most recently observed state of the RayCluster.",
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.RayClusterStatus"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "object",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayCluster",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayClusterList": {
+      "description": "RayClusterList contains a list of RayCluster",
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.ray.v1.RayCluster"
+          }
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "list",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayClusterList",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayClusterSpec": {
+      "description": "RayClusterSpec defines the desired state of RayCluster",
+      "type": "object",
+      "required": [
+        "headGroupSpec"
+      ],
+      "properties": {
+        "authOptions": {
+          "description": "AuthOptions specifies the authentication options for the RayCluster.",
+          "$ref": "#/definitions/io.ray.v1.AuthOptions"
+        },
+        "autoscalerOptions": {
+          "description": "AutoscalerOptions specifies optional configuration for the Ray autoscaler.",
+          "$ref": "#/definitions/io.ray.v1.AutoscalerOptions"
+        },
+        "enableInTreeAutoscaling": {
+          "description": "EnableInTreeAutoscaling indicates whether operator should create in tree autoscaling configs",
+          "type": "boolean"
+        },
+        "gcsFaultToleranceOptions": {
+          "description": "GcsFaultToleranceOptions for enabling GCS FT",
+          "$ref": "#/definitions/io.ray.v1.GcsFaultToleranceOptions"
+        },
+        "headGroupSpec": {
+          "description": "HeadGroupSpec is the spec for the head pod",
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.HeadGroupSpec"
+        },
+        "headServiceAnnotations": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "historyServerOptions": {
+          "description": "HistoryServerOptions used for history server related configuration",
+          "$ref": "#/definitions/io.ray.v1.HistoryServerOptions"
+        },
+        "idleSuspend": {
+          "description": "IdleSuspend indicates whether a RayCluster should be suspended due to idleness. An idle-suspended RayCluster will have head pods and worker pods deleted.",
+          "type": "boolean"
+        },
+        "idleTerminationOptions": {
+          "description": "IdleTerminationOptions specifies optional configuration for terminating an idle RayCluster. A RayCluster is considered idle when no Ray driver is connected.",
+          "$ref": "#/definitions/io.ray.v1.IdleTerminationOptions"
+        },
+        "managedBy": {
+          "description": "ManagedBy is an optional configuration for the controller or entity that manages a RayCluster. The value must be either 'ray.io/kuberay-operator' or 'kueue.x-k8s.io/multikueue'. The kuberay-operator reconciles a RayCluster which doesn't have this field at all or the field value is the reserved string 'ray.io/kuberay-operator', but delegates reconciling the RayCluster with 'kueue.x-k8s.io/multikueue' to the Kueue. The field is immutable.",
+          "type": "string"
+        },
+        "networkPolicy": {
+          "description": "NetworkPolicy specifies optional configuration for network isolation. When set, separate NetworkPolicies are created for head and worker pods. The reconciler always permits intra-cluster pod-to-pod traffic. Note: under DenyAll/DenyAllEgress, DNS egress is not added automatically; since Ray pods reach the head via its service FQDN, you must allow DNS egress via Head/Worker EgressRules or the cluster will fail to start.",
+          "$ref": "#/definitions/io.ray.v1.NetworkPolicyConfig"
+        },
+        "rayVersion": {
+          "description": "RayVersion is used to determine the command for the Kubernetes Job managed by RayJob",
+          "type": "string"
+        },
+        "suspend": {
+          "description": "Suspend indicates whether a RayCluster should be suspended. A suspended RayCluster will have head pods and worker pods deleted.",
+          "type": "boolean"
+        },
+        "tlsOptions": {
+          "description": "TLSOptions specifies optional TLS encryption settings for the RayCluster. If omitted or Enabled is false, TLS is disabled. When Enabled is true, the operator enables mTLS using cert-manager to provision and manage certificates. Requires the RayClusterMTLS feature gate on the operator.",
+          "$ref": "#/definitions/io.ray.v1.TLSOptions"
+        },
+        "upgradeStrategy": {
+          "description": "UpgradeStrategy defines the scaling policy used when upgrading the RayCluster",
+          "$ref": "#/definitions/io.ray.v1.RayClusterUpgradeStrategy"
+        },
+        "workerGroupSpecs": {
+          "description": "WorkerGroupSpecs are the specs for the worker pods",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.ray.v1.WorkerGroupSpec"
+          },
+          "x-kubernetes-list-map-keys": [
+            "groupName"
+          ],
+          "x-kubernetes-list-type": "map"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayClusterSpec",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayClusterStatus": {
+      "description": "RayClusterStatus defines the observed state of RayCluster",
+      "type": "object",
+      "properties": {
+        "availableWorkerReplicas": {
+          "description": "AvailableWorkerReplicas indicates how many worker pods are currently available (i.e., running). It is named \"replicas\" to maintain backward compatibility.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "conditions": {
+          "description": "Represents the latest available observations of a RayCluster's current state.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "desiredCPU": {
+          "description": "DesiredCPU indicates total desired CPUs for the cluster",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+        },
+        "desiredGPU": {
+          "description": "DesiredGPU indicates total desired GPUs for the cluster",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+        },
+        "desiredMemory": {
+          "description": "DesiredMemory indicates total desired memory for the cluster",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+        },
+        "desiredTPU": {
+          "description": "DesiredTPU indicates total desired TPUs for the cluster",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+        },
+        "desiredWorkerReplicas": {
+          "description": "DesiredWorkerReplicas indicates the desired total number of worker Pods at the cluster level, calculated as the sum of `replicas * numOfHosts` for each worker group. It is named \"replicas\" to maintain backward compatibility.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "endpoints": {
+          "description": "Service Endpoints",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "head": {
+          "description": "Head info",
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.HeadInfo"
+        },
+        "lastUpdateTime": {
+          "description": "LastUpdateTime indicates last update timestamp for this cluster status.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "maxWorkerReplicas": {
+          "description": "MaxWorkerReplicas indicates the maximum number of worker pods across all worker groups, calculated as the sum of `maxReplicas * numOfHosts` for each worker group. It is named \"replicas\" to maintain backward compatibility.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "minWorkerReplicas": {
+          "description": "MinWorkerReplicas indicates the minimum number of worker pods across all worker groups, calculated as the sum of `minReplicas * numOfHosts` for each worker group. It is named \"replicas\" to maintain backward compatibility.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "observedGeneration": {
+          "description": "observedGeneration is the most recent generation observed for this RayCluster. It corresponds to the RayCluster's generation, which is updated on mutation by the API Server.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "readyWorkerReplicas": {
+          "description": "ReadyWorkerReplicas indicates the number of worker pods currently in the Ready state in the cluster. It actually reflects the number of Ready pods, although it is named \"replicas\" to maintain backward compatibility.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "reason": {
+          "description": "Reason provides more information about current State",
+          "type": "string"
+        },
+        "state": {
+          "description": "INSERT ADDITIONAL STATUS FIELD - define observed state of cluster Important: Run \"make\" to regenerate code after modifying this file Status reflects the status of the cluster\n\nDeprecated: the State field is replaced by the Conditions field.",
+          "type": "string"
+        },
+        "stateTransitionTimes": {
+          "description": "StateTransitionTimes indicates the time of the last state transition for each state.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+          }
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayClusterStatus",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayClusterUpgradeStrategy": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "description": "Type represents the strategy used when upgrading the RayCluster Pods. Currently supports `Recreate` and `None`.",
+          "type": "string"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayClusterUpgradeStrategy",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayCronJob": {
+      "description": "RayCronJob is the Schema for the raycronjobs API",
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.RayCronJobSpec"
+        },
+        "status": {
+          "description": "Status is the most recently observed state of the RayCronJob.",
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.RayCronJobStatus"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "object",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayCronJob",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayCronJobList": {
+      "description": "RayCronJobList contains a list of RayCronJob",
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.ray.v1.RayCronJob"
+          }
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "list",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayCronJobList",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayCronJobSpec": {
+      "type": "object",
+      "required": [
+        "jobTemplate",
+        "schedule"
+      ],
+      "properties": {
+        "jobTemplate": {
+          "description": "JobTemplate defines the RayJob that will be created by cron scheduling",
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.RayJobTemplateSpec"
+        },
+        "schedule": {
+          "description": "Schedule is the cron schedule string",
+          "type": "string",
+          "default": ""
+        },
+        "suspend": {
+          "description": "Suspend tells the controller to suspend the scheduling, it does not apply to scheduled RayJob.",
+          "type": "boolean"
+        },
+        "timeZone": {
+          "description": "TimeZone is the time zone name for the given schedule. If not specified, default to the local time zone of the KubeRay operator. Empty string is not allowed. The bundled version of the time zone database is used.",
+          "type": "string"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayCronJobSpec",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayCronJobStatus": {
+      "description": "RayCronJobStatus defines the observed state of RayCronJob",
+      "type": "object",
+      "properties": {
+        "lastScheduleTime": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayCronJobStatus",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayJob": {
+      "description": "RayJob is the Schema for the rayjobs API",
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.RayJobSpec"
+        },
+        "status": {
+          "description": "Status is the most recently observed state of the RayJob.",
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.RayJobStatus"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "object",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayJob",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayJobList": {
+      "description": "RayJobList contains a list of RayJob",
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.ray.v1.RayJob"
+          }
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "list",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayJobList",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayJobSpec": {
+      "description": "RayJobSpec defines the desired state of RayJob",
+      "type": "object",
+      "properties": {
+        "activeDeadlineSeconds": {
+          "description": "ActiveDeadlineSeconds is the duration in seconds that the RayJob may be active before KubeRay actively tries to terminate the RayJob; value must be positive integer.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "backoffLimit": {
+          "description": "Specifies the number of retries before marking this job failed. Each retry creates a new RayCluster.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "clusterSelector": {
+          "description": "clusterSelector is used to select running rayclusters by labels",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "deletionStrategy": {
+          "description": "DeletionStrategy automates post-completion cleanup. Choose one style or omit:\n  - Legacy: both onSuccess \u0026 onFailure (deprecated; may combine with shutdownAfterJobFinishes and TTLSecondsAfterFinished).\n  - Rules: deletionRules (non-empty) — incompatible with shutdownAfterJobFinishes, legacy fields, and global TTLSecondsAfterFinished (use per-rule condition.ttlSeconds).\nGlobal TTLSecondsAfterFinished \u003e 0 requires shutdownAfterJobFinishes=true. Feature gate RayJobDeletionPolicy must be enabled when this field is set.",
+          "$ref": "#/definitions/io.ray.v1.DeletionStrategy"
+        },
+        "entrypoint": {
+          "description": "Entrypoint represents the command to start execution.",
+          "type": "string"
+        },
+        "entrypointNumCpus": {
+          "description": "EntrypointNumCpus specifies the number of cpus to reserve for the entrypoint command.",
+          "type": "number",
+          "format": "float"
+        },
+        "entrypointNumGpus": {
+          "description": "EntrypointNumGpus specifies the number of gpus to reserve for the entrypoint command.",
+          "type": "number",
+          "format": "float"
+        },
+        "entrypointResources": {
+          "description": "EntrypointResources specifies the custom resources and quantities to reserve for the entrypoint command.",
+          "type": "string"
+        },
+        "jobId": {
+          "description": "If jobId is not set, a new jobId will be auto-generated.",
+          "type": "string"
+        },
+        "managedBy": {
+          "description": "ManagedBy is an optional configuration for the controller or entity that manages a RayJob. The value must be either 'ray.io/kuberay-operator' or 'kueue.x-k8s.io/multikueue'. The kuberay-operator reconciles a RayJob which doesn't have this field at all or the field value is the reserved string 'ray.io/kuberay-operator', but delegates reconciling the RayJob with 'kueue.x-k8s.io/multikueue' to the Kueue. The field is immutable.",
+          "type": "string"
+        },
+        "metadata": {
+          "description": "Metadata is data to store along with this job.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "preRunningDeadlineSeconds": {
+          "description": "PreRunningDeadlineSeconds is the deadline in seconds for a RayJob to reach the Running state from when it is first initialized (StartTime). If the RayJob does not transition to Running within this time, it will be marked as Failed. This is useful for cleaning up jobs stuck in Initializing or Waiting states. If not set, there is no deadline. Value must be a positive integer.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "rayClusterSpec": {
+          "description": "RayClusterSpec is the cluster template to run the job",
+          "$ref": "#/definitions/io.ray.v1.RayClusterSpec"
+        },
+        "runtimeEnvYAML": {
+          "description": "RuntimeEnvYAML represents the runtime environment configuration provided as a multi-line YAML string.",
+          "type": "string"
+        },
+        "shutdownAfterJobFinishes": {
+          "description": "ShutdownAfterJobFinishes will determine whether to delete the ray cluster once rayJob succeed or failed.",
+          "type": "boolean"
+        },
+        "submissionMode": {
+          "description": "SubmissionMode specifies how RayJob submits the Ray job to the RayCluster. In \"K8sJobMode\", the KubeRay operator creates a submitter Kubernetes Job to submit the Ray job. In \"HTTPMode\", the KubeRay operator sends a request to the RayCluster to create a Ray job. In \"InteractiveMode\", the KubeRay operator waits for a user to submit a job to the Ray cluster. In \"SidecarMode\", the KubeRay operator injects a container into the Ray head Pod that acts as the job submitter to submit the Ray job.",
+          "type": "string"
+        },
+        "submitterConfig": {
+          "description": "Configurations of submitter k8s job.",
+          "$ref": "#/definitions/io.ray.v1.SubmitterConfig"
+        },
+        "submitterPodTemplate": {
+          "description": "SubmitterPodTemplate is the template for the pod that will run `ray job submit`.",
+          "$ref": "#/definitions/io.k8s.api.core.v1.PodTemplateSpec"
+        },
+        "suspend": {
+          "description": "suspend specifies whether the RayJob controller should create a RayCluster instance If a job is applied with the suspend field set to true, the RayCluster will not be created and will wait for the transition to false. If the RayCluster is already created, it will be deleted. In case of transition to false a new RayCluster will be created.",
+          "type": "boolean"
+        },
+        "ttlSecondsAfterFinished": {
+          "description": "TTLSecondsAfterFinished is the TTL to clean up RayCluster. It's only working when ShutdownAfterJobFinishes set to true.",
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayJobSpec",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayJobStatus": {
+      "description": "RayJobStatus defines the observed state of RayJob",
+      "type": "object",
+      "properties": {
+        "dashboardURL": {
+          "type": "string"
+        },
+        "endTime": {
+          "description": "EndTime is the time when JobDeploymentStatus transitioned to 'Complete' status. This occurs when the Ray job reaches a terminal state (SUCCEEDED, FAILED, STOPPED) or the submitter Job has failed.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "failed": {
+          "description": "Failed is the number of times this job failed.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "jobDeploymentStatus": {
+          "type": "string"
+        },
+        "jobId": {
+          "type": "string"
+        },
+        "jobStatus": {
+          "type": "string"
+        },
+        "jobStatusCheckFailureStartTime": {
+          "description": "JobStatusCheckFailureStartTime is set when job status checks via the Ray Dashboard started failing. Reset on a successful check. JobDeploymentStatus transitions to 'Failed' after RAYJOB_STATUS_CHECK_TIMEOUT_SECONDS",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "message": {
+          "type": "string"
+        },
+        "observedGeneration": {
+          "description": "observedGeneration is the most recent generation observed for this RayJob. It corresponds to the RayJob's generation, which is updated on mutation by the API Server.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "rayClusterName": {
+          "type": "string"
+        },
+        "rayClusterStatus": {
+          "description": "RayClusterStatus is the status of the RayCluster running the job.",
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.RayClusterStatus"
+        },
+        "rayJobInfo": {
+          "description": "INSERT ADDITIONAL STATUS FIELD - define observed state of cluster Important: Run \"make\" to regenerate code after modifying this file RayJobStatusInfo contains information about the Ray job retrieved from the Ray dashboard.",
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.RayJobStatusInfo"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "startTime": {
+          "description": "StartTime is the time when JobDeploymentStatus transitioned from 'New' to 'Initializing'.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "succeeded": {
+          "description": "Succeeded is the number of times this job succeeded.",
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayJobStatus",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayJobStatusInfo": {
+      "description": "`RayJobStatusInfo` is a subset of `RayJobInfo` from `dashboard_httpclient.py`. This subset is used to store information in the CR status.\n\nafter careful consideration. In that case, we can remove `RayJobStatusInfo`.",
+      "type": "object",
+      "properties": {
+        "endTime": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "startTime": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayJobStatusInfo",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayJobTemplateSpec": {
+      "description": "RayJobTemplateSpec describes the data a RayJob should have when created from a template",
+      "type": "object",
+      "required": [
+        "spec"
+      ],
+      "properties": {
+        "metadata": {
+          "description": "Standard object's metadata of the RayJobs created from this template",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "description": "Specification of the desired behavior of the RayJob",
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.RayJobSpec"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayJobTemplateSpec",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayService": {
+      "description": "RayService is the Schema for the rayservices API",
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.RayServiceSpec"
+        },
+        "status": {
+          "description": "Status is the most recently observed state of the RayService.",
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.RayServiceStatuses"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "object",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayService",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayServiceList": {
+      "description": "RayServiceList contains a list of RayService",
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.ray.v1.RayService"
+          }
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "list",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayServiceList",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayServiceSpec": {
+      "description": "RayServiceSpec defines the desired state of RayService",
+      "type": "object",
+      "required": [
+        "rayClusterConfig"
+      ],
+      "properties": {
+        "deploymentUnhealthySecondThreshold": {
+          "description": "Deprecated: This field is not used anymore. ref: https://github.com/ray-project/kuberay/issues/1685",
+          "type": "integer",
+          "format": "int32"
+        },
+        "excludeHeadPodFromServeSvc": {
+          "description": "If the field is set to true, the value of the label `ray.io/serve` on the head Pod should always be false. Therefore, the head Pod's endpoint will not be added to the Kubernetes Serve service.",
+          "type": "boolean"
+        },
+        "managedBy": {
+          "description": "ManagedBy is an optional configuration for the controller or entity that manages a RayService. The value must be either 'ray.io/kuberay-operator' or 'kueue.x-k8s.io/multikueue'. The kuberay-operator reconciles a RayService which doesn't have this field at all or the field value is the reserved string 'ray.io/kuberay-operator', but delegates reconciling the RayService with 'kueue.x-k8s.io/multikueue' to the Kueue. The field is immutable.",
+          "type": "string"
+        },
+        "rayClusterConfig": {
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.RayClusterSpec"
+        },
+        "rayClusterDeletionDelaySeconds": {
+          "description": "RayClusterDeletionDelaySeconds specifies the delay, in seconds, before deleting old RayClusters. The default value is 60 seconds.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "serveConfigV2": {
+          "description": "Important: Run \"make\" to regenerate code after modifying this file Defines the applications and deployments to deploy, should be a YAML multi-line scalar string.",
+          "type": "string"
+        },
+        "serveService": {
+          "description": "ServeService is the Kubernetes service for head node and worker nodes who have healthy http proxy to serve traffics.",
+          "$ref": "#/definitions/io.k8s.api.core.v1.Service"
+        },
+        "serviceUnhealthySecondThreshold": {
+          "description": "Deprecated: This field is not used anymore. ref: https://github.com/ray-project/kuberay/issues/1685",
+          "type": "integer",
+          "format": "int32"
+        },
+        "suspend": {
+          "description": "Suspend indicates whether the RayService should suspend its execution. When set to true, all Kubernetes resources owned by the RayService controller will be deleted. Setting it back to false will allow the RayService controller to recreate the resources.",
+          "type": "boolean"
+        },
+        "upgradeStrategy": {
+          "description": "UpgradeStrategy defines the scaling policy used when upgrading the RayService.",
+          "$ref": "#/definitions/io.ray.v1.RayServiceUpgradeStrategy"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayServiceSpec",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayServiceStatus": {
+      "type": "object",
+      "properties": {
+        "applicationStatuses": {
+          "description": "Important: Run \"make\" to regenerate code after modifying this file",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/io.ray.v1.AppStatus"
+          }
+        },
+        "lastTrafficMigratedTime": {
+          "description": "LastTrafficMigratedTime is the last time that TrafficRoutedPercent was updated to a new value for this RayService.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "rayClusterName": {
+          "type": "string"
+        },
+        "rayClusterStatus": {
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.RayClusterStatus"
+        },
+        "targetCapacity": {
+          "description": "TargetCapacity is the `target_capacity` percentage for all Serve replicas across the cluster for this RayService. The `num_replicas`, `min_replicas`, `max_replicas`, and `initial_replicas` for each deployment will be scaled by this percentage.\"",
+          "type": "integer",
+          "format": "int32"
+        },
+        "trafficRoutedPercent": {
+          "description": "TrafficRoutedPercent is the percentage of traffic that is routed to the Serve service for this RayService. TrafficRoutedPercent is updated to reflect the weight on the HTTPRoute created for this RayService during incremental upgrades to a new cluster.",
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayServiceStatus",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayServiceStatuses": {
+      "description": "RayServiceStatuses defines the observed state of RayService",
+      "type": "object",
+      "properties": {
+        "activeServiceStatus": {
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.RayServiceStatus"
+        },
+        "conditions": {
+          "description": "Represents the latest available observations of a RayService's current state.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "lastUpdateTime": {
+          "description": "LastUpdateTime represents the timestamp when the RayService status was last updated.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "numServeEndpoints": {
+          "description": "NumServeEndpoints indicates the number of Ray Pods that are actively serving or have been selected by the serve service. Ray Pods without a proxy actor or those that are unhealthy will not be counted.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "observedGeneration": {
+          "description": "observedGeneration is the most recent generation observed for this RayService. It corresponds to the RayService's generation, which is updated on mutation by the API Server.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "pendingServiceStatus": {
+          "description": "Pending Service Status indicates a RayCluster will be created or is being created.",
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.RayServiceStatus"
+        },
+        "serviceStatus": {
+          "description": "Deprecated: `ServiceStatus` is deprecated - use `Conditions` instead. `Running` means the RayService is ready to serve requests. An empty `ServiceStatus` means the RayService is not ready to serve requests. The definition of `ServiceStatus` is equivalent to the `RayServiceReady` condition.",
+          "type": "string"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayServiceStatuses",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RayServiceUpgradeStrategy": {
+      "type": "object",
+      "properties": {
+        "clusterUpgradeOptions": {
+          "description": "ClusterUpgradeOptions defines the behavior of a NewClusterWithIncrementalUpgrade type. RayServiceIncrementalUpgrade feature gate must be enabled to set ClusterUpgradeOptions.",
+          "$ref": "#/definitions/io.ray.v1.ClusterUpgradeOptions"
+        },
+        "type": {
+          "description": "Type represents the strategy used when upgrading the RayService. Currently supports `NewCluster`, `NewClusterWithIncrementalUpgrade` and `None`.",
+          "type": "string"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RayServiceUpgradeStrategy",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.RedisCredential": {
+      "description": "RedisCredential is the redis username/password or a reference to the source containing the username/password",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "valueFrom": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.EnvVarSource"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "RedisCredential",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.ScaleGate": {
+      "description": "ScaleGate marks a worker group as not currently scalable. Type is the merge key, so a gate is added and removed by exactly one controller. This API is intended to be consistent with PodCondition: https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#podcondition-v1-core",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "description": "Type uniquely identifies this gate and its owner, for example \"example.com/gate-name\".",
+          "type": "string",
+          "default": ""
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "ScaleGate",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.ScaleStrategy": {
+      "description": "ScaleStrategy controls scaling of a worker group.",
+      "type": "object",
+      "properties": {
+        "scaleGate": {
+          "description": "ScaleGate is a signal written by an external controller to indicate that this worker group cannot currently be scaled up. KubeRay preserves the field across reconciles but never reads or writes it; the Ray Autoscaler consumes it and falls back to another worker group while it is non-empty.\n\nEach gate is keyed by its type. A writer must add or remove only its own gates via Server-Side Apply under a distinct field manager; replacing the list wholesale, or using read-modify-write Update, drops gates owned by others.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.ray.v1.ScaleGate"
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
+        "workersToDelete": {
+          "description": "WorkersToDelete workers to be deleted",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "ScaleStrategy",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.ServeDeploymentStatus": {
+      "description": "ServeDeploymentStatus defines the current state of a Serve deployment",
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "ServeDeploymentStatus",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.SubmitterConfig": {
+      "type": "object",
+      "properties": {
+        "backoffLimit": {
+          "description": "BackoffLimit of the submitter. In K8sJobMode, this is the K8s Job backoffLimit. In SidecarMode with SidecarSubmitterRestart enabled, this is the maximum container restart count.",
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "SubmitterConfig",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.TLSOptions": {
+      "description": "TLSOptions configures TLS encryption for the RayCluster. When TLSOptions is nil or Enabled is nil/false, TLS is disabled. When Enabled is true, the operator uses cert-manager to automatically provision a full PKI (self-signed CA, head and worker leaf certificates) and keeps certificates up to date as pod IPs change during autoscaling.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "description": "Enabled controls whether mTLS is active for this RayCluster. Defaults to false when omitted. Set to true to enable mTLS.",
+          "type": "boolean"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "TLSOptions",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.WorkerGroupNetworkPolicyRules": {
+      "description": "WorkerGroupNetworkPolicyRules is NetworkPolicyRules bound to one worker group.",
+      "type": "object",
+      "required": [
+        "groupName"
+      ],
+      "properties": {
+        "egressRules": {
+          "description": "EgressRules specifies custom egress rules appended to the base policy. Only meaningful when the mode includes egress denial (DenyAll or DenyAllEgress). DNS egress is NOT added automatically: under DenyAll/DenyAllEgress you MUST add a DNS rule here (e.g. to kube-system pods labeled k8s-app=kube-dns on port 53), because Ray workers reach the head via its service FQDN and cannot resolve it without DNS. See the network-policy-deny-all sample.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.networking.v1.NetworkPolicyEgressRule"
+          }
+        },
+        "groupName": {
+          "description": "GroupName matches WorkerGroupSpec.GroupName.",
+          "type": "string",
+          "default": ""
+        },
+        "ingressRules": {
+          "description": "IngressRules specifies custom ingress rules appended to the base policy. Only meaningful when the mode includes ingress denial (DenyAll or DenyAllIngress).",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.networking.v1.NetworkPolicyIngressRule"
+          }
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "WorkerGroupNetworkPolicyRules",
+        "Scope": "Namespaced"
+      }
+    },
+    "io.ray.v1.WorkerGroupSpec": {
+      "description": "WorkerGroupSpec are the specs for the worker pods",
+      "type": "object",
+      "required": [
+        "groupName",
+        "minReplicas",
+        "maxReplicas",
+        "template"
+      ],
+      "properties": {
+        "groupName": {
+          "description": "we can have multiple worker groups, we distinguish them by name",
+          "type": "string",
+          "default": ""
+        },
+        "idleTimeoutSeconds": {
+          "description": "IdleTimeoutSeconds denotes the number of seconds to wait before the v2 autoscaler terminates an idle worker pod of this type. This value is only used with the Ray Autoscaler enabled and defaults to the value set by the AutoscalingConfig if not specified for this worker group.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "labelRefs": {
+          "description": "LabelRefs delivers labels of the node each worker pod is bound to as Ray node labels. This enables Ray scheduling based on node attributes, such as topology placement (e.g., rack, zone, or topology domain). Only allowlisted node labels can be delivered. Every referenced label must exist on the node or pod startup fails. Empty means no labels are delivered. Requires the `NodeLabelDelivery` feature gate and `ENABLE_WEBHOOKS` enabled on the operator, and Ray 2.45.0 or later (`--labels-file`).",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.ray.v1.LabelRef"
+          }
+        },
+        "labels": {
+          "description": "Labels specifies the Ray node labels for this worker group. These labels will also be added to the Pods of this worker group and override the `--labels` argument passed to `rayStartParams`.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "maxReplicas": {
+          "description": "MaxReplicas denotes the maximum number of desired Pods for this worker group, and the default value is maxInt32.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "minReplicas": {
+          "description": "MinReplicas denotes the minimum number of desired Pods for this worker group.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "numOfHosts": {
+          "description": "NumOfHosts denotes the number of hosts to create per replica. The default value is 1.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "priority": {
+          "description": "Priority influences which worker group the autoscaler prefers when multiple groups can satisfy the same resource demand. Higher priority groups are preferred for scale-up. Only honored by Ray Autoscaler v2 (Ray \u003e= 2.56).",
+          "type": "integer",
+          "format": "int32"
+        },
+        "rayStartParams": {
+          "description": "RayStartParams are the params of the start command: address, object-store-memory, ...",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "replicas": {
+          "description": "Replicas is the number of desired Pods for this worker group. See https://github.com/ray-project/kuberay/pull/1443 for more details about the reason for making this field optional.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "resources": {
+          "description": "Resources specifies the resource quantities for this worker group. These values override the resources passed to `rayStartParams` for the group, but have no effect on the resources set at the K8s Pod container level.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "scaleStrategy": {
+          "description": "ScaleStrategy controls scaling of this worker group: which pods to remove, and whether the group can currently be scaled up.",
+          "default": {},
+          "$ref": "#/definitions/io.ray.v1.ScaleStrategy"
+        },
+        "suspend": {
+          "description": "Suspend indicates whether a worker group should be suspended. A suspended worker group will have all pods deleted. This is not a user-facing API and is only used by RayJob DeletionStrategy.",
+          "type": "boolean"
+        },
+        "template": {
+          "description": "Template is a pod template for the worker",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.api.core.v1.PodTemplateSpec"
+        }
+      },
+      "x-fabric8-info": {
+        "Type": "nested",
+        "Group": "ray.io",
+        "Version": "v1",
+        "Kind": "WorkerGroupSpec",
+        "Scope": "Namespaced"
+      }
+    }
+  }
+}
