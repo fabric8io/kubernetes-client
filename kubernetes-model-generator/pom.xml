@@ -89,6 +89,7 @@
     <openapi.schema.io.k8s.autoscaling>${project.basedir}/../../../kubernetes-model-generator/openapi/schemas/io.k8s.autoscaling.json</openapi.schema.io.k8s.autoscaling>
     <openapi.schema.io.k8s.storage.snapshot>${project.basedir}/../../../kubernetes-model-generator/openapi/schemas/io.k8s.storage.snapshot.json</openapi.schema.io.k8s.storage.snapshot>
     <openapi.schema.io.open-cluster-management>${project.basedir}/../../../kubernetes-model-generator/openapi/schemas/io.open-cluster-management.json</openapi.schema.io.open-cluster-management>
+    <openapi.schema.io.ray>${project.basedir}/../../../kubernetes-model-generator/openapi/schemas/io.ray.json</openapi.schema.io.ray>
     <openapi.schema.org.chaos-mesh>${project.basedir}/../../../kubernetes-model-generator/openapi/schemas/org.chaos-mesh.json</openapi.schema.org.chaos-mesh>
     <openapi.schema.org.ovn>${project.basedir}/../../../kubernetes-model-generator/openapi/schemas/org.ovn.json</openapi.schema.org.ovn>
     <openapi.schema.sh.volcano>${project.basedir}/../../../kubernetes-model-generator/openapi/schemas/sh.volcano.json</openapi.schema.sh.volcano>
@@ -217,6 +218,7 @@
                 <io.openshift.security.v1>io.fabric8.openshift.api.model</io.openshift.security.v1>
                 <io.openshift.template.v1>io.fabric8.openshift.api.model</io.openshift.template.v1>
                 <io.openshift.user.v1>io.fabric8.openshift.api.model</io.openshift.user.v1>
+                <io.ray>io.fabric8.kuberay.api.model</io.ray>
                 <io.x-k8s.cluster>io.fabric8.kubernetes.api.model.clusterapi</io.x-k8s.cluster>
                 <org.chaos-mesh>io.fabric8.chaosmesh</org.chaos-mesh>
                 <org.ovn.k8s>io.fabric8.kubernetes.api.model.ovn</org.ovn.k8s>

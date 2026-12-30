@@ -1,0 +1,6 @@
+io.fabric8.kuberay.api.model.v1.RayCluster
+io.fabric8.kuberay.api.model.v1.RayClusterList
+io.fabric8.kuberay.api.model.v1.RayJob
+io.fabric8.kuberay.api.model.v1.RayJobList
+io.fabric8.kuberay.api.model.v1.RayService
+io.fabric8.kuberay.api.model.v1.RayServiceList

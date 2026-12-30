@@ -26,6 +26,7 @@ import (
 	"github.com/fabric8io/kubernetes-client/kubernetes-model-generator/openapi/generator/cmd/generated_gatewayapi_openapi"
 	"github.com/fabric8io/kubernetes-client/kubernetes-model-generator/openapi/generator/cmd/generated_istio_openapi"
 	"github.com/fabric8io/kubernetes-client/kubernetes-model-generator/openapi/generator/cmd/generated_knative_openapi"
+	"github.com/fabric8io/kubernetes-client/kubernetes-model-generator/openapi/generator/cmd/generated_kuberay_openapi"
 	"github.com/fabric8io/kubernetes-client/kubernetes-model-generator/openapi/generator/cmd/generated_openclustermanagement_openapi"
 	"github.com/fabric8io/kubernetes-client/kubernetes-model-generator/openapi/generator/cmd/generated_openshift_openapi"
 	"github.com/fabric8io/kubernetes-client/kubernetes-model-generator/openapi/generator/cmd/generated_ovn_openapi"
@@ -66,6 +67,7 @@ var modules = []module{
 	{outputName: "io.open-cluster-management", getDefinitionsFunc: generated_openclustermanagement_openapi.GetOpenAPIDefinitions, patterns: packages.OpenClusterManagementPackagePatterns},
 	{outputName: "org.chaos-mesh", getDefinitionsFunc: generated_chaosmesh_openapi.GetOpenAPIDefinitions, patterns: packages.ChaosMeshPackagePatterns},
 	{outputName: "org.ovn", getDefinitionsFunc: generated_ovn_openapi.GetOpenAPIDefinitions, patterns: packages.OvnPackagePatterns},
+	{outputName: "io.ray", getDefinitionsFunc: generated_kuberay_openapi.GetOpenAPIDefinitions, patterns: packages.KubeRayPackagePatterns},
 	{outputName: "sh.volcano", getDefinitionsFunc: generated_volcano_openapi.GetOpenAPIDefinitions, patterns: packages.VolcanoPackagePatterns},
 }
 

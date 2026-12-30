@@ -154,6 +154,10 @@ var TektonPackagePatterns = []string{
 	"github.com/tektoncd/pipeline/pkg/apis/config",
 }
 
+var KubeRayPackagePatterns = []string{
+	"github.com/ray-project/kuberay/ray-operator/apis/ray/v1",
+}
+
 var VolcanoPackagePatterns = []string{
 	"volcano.sh/apis/pkg/apis/batch/v1alpha1",
 	"volcano.sh/apis/pkg/apis/bus/v1alpha1",

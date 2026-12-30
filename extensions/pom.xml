@@ -37,6 +37,7 @@
     <module>certmanager</module>
     <module>verticalpodautoscaler</module>
     <module>volcano</module>
+    <module>kuberay</module>
     <module>istio</module>
     <module>open-cluster-management</module>
     <module>open-virtual-network</module>
