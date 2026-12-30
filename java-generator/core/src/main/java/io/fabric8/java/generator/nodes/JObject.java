@@ -70,7 +70,7 @@ public class JObject extends AbstractJSONSchema2Pojo implements JObjectExtraAnno
 
     this.pkg = (pkg == null) ? "" : pkg.trim();
     String pkgPrefix = (this.pkg.isEmpty()) ? this.pkg : this.pkg + ".";
-    String upperCasedClassName = type.substring(0, 1).toUpperCase() + type.substring(1);
+    String upperCasedClassName = type.substring(0, 1).toUpperCase(Locale.ROOT) + type.substring(1);
     this.className = AbstractJSONSchema2Pojo.sanitizeString(upperCasedClassName);
     this.type = pkgPrefix + this.className;
 
