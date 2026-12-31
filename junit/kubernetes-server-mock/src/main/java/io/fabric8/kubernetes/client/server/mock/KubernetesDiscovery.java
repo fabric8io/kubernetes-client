@@ -67,26 +67,29 @@ final class KubernetesDiscovery {
           && !"*/*".equals(type)) {
         continue;
       }
-      Map<String, String> parameters = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
-      for (int index = 1; index < parts.length; index++) {
-        String[] pair = parts[index].trim().split("=", 2);
-        if (pair.length == 2) {
-          parameters.put(pair[0].trim(), pair[1].trim().replace("\"", ""));
-        }
-      }
+      Map<String, String> parameters = mediaTypeParameters(parts);
       String version = parameters.get("v");
       boolean aggregated = "application/json".equalsIgnoreCase(type)
           && DISCOVERY_GROUP.equals(parameters.get("g")) && DISCOVERY_KIND.equals(parameters.get("as"))
           && ("v2".equals(version) || "v2beta1".equals(version));
-      if (aggregated || !parameters.containsKey("as")) {
-        double quality = quality(parameters.get("q"));
-        if (quality > selectedQuality) {
-          selectedQuality = quality;
-          selectedVersion = aggregated ? version : null;
-        }
+      double quality = quality(parameters.get("q"));
+      if ((aggregated || !parameters.containsKey("as")) && quality > selectedQuality) {
+        selectedQuality = quality;
+        selectedVersion = aggregated ? version : null;
       }
     }
     return selectedVersion;
+  }
+
+  private static Map<String, String> mediaTypeParameters(String[] parts) {
+    Map<String, String> parameters = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+    for (int index = 1; index < parts.length; index++) {
+      String[] pair = parts[index].trim().split("=", 2);
+      if (pair.length == 2) {
+        parameters.put(pair[0].trim(), pair[1].trim().replace("\"", ""));
+      }
+    }
+    return parameters;
   }
 
   private static double quality(String value) {
@@ -102,7 +105,7 @@ final class KubernetesDiscovery {
   }
 
   MockResponse get(String requestPath, String aggregatedVersion) {
-    String path = requestPath.split("\\?", 2)[0].replaceFirst("/+$", "");
+    String path = normalizeDiscoveryPath(requestPath);
     if ("/api".equals(path) || "/apis".equals(path)) {
       boolean core = "/api".equals(path);
       var groups = resourcesByGroup();
@@ -143,11 +146,20 @@ final class KubernetesDiscovery {
       return null;
     }
     String group = matcher.group("group");
-    String version = group == null ? matcher.group("coreVersion") : matcher.group("version");
+    String version = matcher.group(group == null ? "coreVersion" : "version");
     var resources = resourcesByGroup().getOrDefault(group == null ? "" : group, Map.of())
         .getOrDefault(version, Map.of());
     return json(new APIResourceListBuilder().withGroupVersion(ApiVersionUtil.joinApiGroupAndVersion(group, version))
         .withResources(List.copyOf(resources.values())).build());
+  }
+
+  private static String normalizeDiscoveryPath(String requestPath) {
+    int queryStart = requestPath.indexOf('?');
+    int pathEnd = queryStart < 0 ? requestPath.length() : queryStart;
+    while (pathEnd > 0 && requestPath.charAt(pathEnd - 1) == '/') {
+      pathEnd--;
+    }
+    return requestPath.substring(0, pathEnd);
   }
 
   private static List<String> versions(Map<String, ?> group) {

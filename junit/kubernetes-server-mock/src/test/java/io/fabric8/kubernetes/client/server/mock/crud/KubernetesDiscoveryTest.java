@@ -70,7 +70,7 @@ class KubernetesDiscoveryTest extends KubernetesCrudDispatcherTestBase {
     var core = JsonMapper.shared().readTree(get("/api?timeout=32s", null).body());
     assertThat(core.path("kind").asString()).isEqualTo("APIVersions");
     assertThat(core.path("versions").get(0).asString()).isEqualTo("v1");
-    var groups = legacy("/apis/?timeout=32s");
+    var groups = legacy("/apis///?timeout=32s");
     assertThat(groups.path("kind").asString()).isEqualTo("APIGroupList");
     assertThat(find(groups.path("groups"), "name", "apps").path("preferredVersion").path("groupVersion").asString())
         .isEqualTo("apps/v1");
