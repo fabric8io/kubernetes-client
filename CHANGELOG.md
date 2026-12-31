@@ -5,6 +5,7 @@
 #### Bugs
 * Fix #8253: Don't retry requests with a non-replayable InputStream body
 * Fix #7041: (crd-generator) Files to scan that don't exist, like Gradle's `build/classes/java/main` in a Kotlin-only project, are skipped with a warning instead of failing with "Not a class file, JAR file or directory". The Gradle build-script recipes only pass existing class directories
+* Fix #8022: (kubernetes-client-api) Client key algorithm is now detected from key material returned by kubeconfig exec credential plugins. Previously only static `client-key-data` / `client-key` entries ran `getKeyAlgorithm` (see #3535); exec-provided ECDSA keys left `clientKeyAlgo` unset so `CertUtils` defaulted to RSA and failed with `Invalid DER: object is not integer`
 * Fix #8103: informer indexes no longer keep entries for objects a custom `ItemStore` does not retain
 * Fix #8152: (httpclient-vertx, httpclient-vertx-5, httpclient-jetty, httpclient-jdk) WebSocket pings keep `Config#websocketPingInterval` between them after a stall, like OkHttp, instead of sending the missed ones back-to-back
 * Fix #8178: (kube-api-test) certificates in the kubeapitest directory are regenerated when they are expired, about to expire, unreadable or don't match their key files, instead of every test failing with `Kube API Server did not start properly`; the regeneration is also guarded by a lock file against concurrent test JVMs
