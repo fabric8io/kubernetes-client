@@ -102,6 +102,10 @@ public class CustomResourceDefinitionProcessor implements Resetable {
     });
   }
 
+  List<CustomResourceDefinitionContext> getContexts() {
+    return crdContexts.values().stream().flatMap(resources -> resources.values().stream()).toList();
+  }
+
   @Override
   public void reset() {
     this.crdContexts.clear();

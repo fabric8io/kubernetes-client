@@ -30,6 +30,7 @@ import io.fabric8.mockwebserver.Context;
 import io.fabric8.mockwebserver.crud.Attribute;
 import io.fabric8.mockwebserver.crud.AttributeSet;
 import io.fabric8.mockwebserver.crud.CrudDispatcher;
+import io.fabric8.mockwebserver.dsl.HttpMethod;
 import io.fabric8.mockwebserver.http.MockResponse;
 import io.fabric8.mockwebserver.http.RecordedRequest;
 import org.slf4j.Logger;
@@ -60,6 +61,7 @@ public class KubernetesCrudDispatcher extends CrudDispatcher implements Kubernet
   private static final Logger logger = LoggerFactory.getLogger(KubernetesCrudDispatcher.class);
   private final Set<WatchEventsListener> watchEventListeners;
   private final CustomResourceDefinitionProcessor crdProcessor;
+  private final KubernetesDiscovery discovery;
   private final KubernetesAttributesExtractor kubernetesAttributesExtractor;
   private final AtomicLong resourceVersion;
   private final KubernetesResponseComposer kubernetesResponseComposer;
@@ -78,13 +80,28 @@ public class KubernetesCrudDispatcher extends CrudDispatcher implements Kubernet
     this.kubernetesResponseComposer = (KubernetesResponseComposer) this.responseComposer;
     watchEventListeners = new CopyOnWriteArraySet<>();
     crdProcessor = new CustomResourceDefinitionProcessor();
+    discovery = new KubernetesDiscovery(crdProcessor);
     this.kubernetesAttributesExtractor.setCustomResourceDefinitionProcessor(crdProcessor);
     resourceVersion = new AtomicLong();
 
     postHandler = new PostHandler(this.kubernetesAttributesExtractor, this);
     putHandler = new PutHandler(this);
     patchHandler = new PatchHandler(this);
-    crdContexts.forEach(this::expectCustomResource);
+    crdContexts.forEach(crdProcessor::addCrdContext);
+  }
+
+  @Override
+  public MockResponse dispatch(RecordedRequest request) {
+    if (request.method() == HttpMethod.GET) {
+      String version = discovery.aggregatedVersion(request.getHeader("Accept"));
+      if (version != null) {
+        MockResponse response = withLock(lock.readLock(), () -> discovery.get(request.getPath(), version));
+        if (response != null) {
+          return response;
+        }
+      }
+    }
+    return super.dispatch(request);
   }
 
   MockResponse process(RecordedRequest request, KubernetesCrudDispatcherHandler handler) {
@@ -130,6 +147,10 @@ public class KubernetesCrudDispatcher extends CrudDispatcher implements Kubernet
     return withLock(lock.readLock(), () -> {
       if (detectWatchMode(path)) {
         return handleWatch(path);
+      }
+      MockResponse discoveryResponse = discovery.get(path, null);
+      if (discoveryResponse != null) {
+        return discoveryResponse;
       }
       return handle(path, null);
     });
@@ -337,14 +358,15 @@ public class KubernetesCrudDispatcher extends CrudDispatcher implements Kubernet
 
   @Override
   public void reset() {
-    withLock(lock.writeLock(), map::clear);
-    // what about the initial crds? That should likely be deprecated
-    this.crdProcessor.reset();
+    withLock(lock.writeLock(), () -> {
+      map.clear();
+      crdProcessor.reset();
+    });
   }
 
   @Override
   public void expectCustomResource(CustomResourceDefinitionContext rdc) {
-    this.crdProcessor.addCrdContext(rdc);
+    withLock(lock.writeLock(), () -> crdProcessor.addCrdContext(rdc));
   }
 
   /**
