@@ -16,6 +16,8 @@
 package io.fabric8.kubernetes.client.server.mock;
 
 import io.fabric8.kubernetes.api.model.GenericKubernetesResource;
+import io.fabric8.kubernetes.api.model.HasMetadata;
+import io.fabric8.kubernetes.api.model.KubernetesResource;
 import io.fabric8.kubernetes.client.Watcher.Action;
 import io.fabric8.kubernetes.client.dsl.base.CustomResourceDefinitionContext;
 import io.fabric8.kubernetes.client.server.mock.crud.KubernetesCrudDispatcherException;
@@ -24,6 +26,7 @@ import io.fabric8.kubernetes.client.server.mock.crud.KubernetesCrudPersistence;
 import io.fabric8.kubernetes.client.server.mock.crud.PatchHandler;
 import io.fabric8.kubernetes.client.server.mock.crud.PostHandler;
 import io.fabric8.kubernetes.client.server.mock.crud.PutHandler;
+import io.fabric8.kubernetes.client.utils.ApiVersionUtil;
 import io.fabric8.kubernetes.client.utils.Serialization;
 import io.fabric8.kubernetes.client.utils.Utils;
 import io.fabric8.mockwebserver.Context;
@@ -44,9 +47,11 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.ServiceLoader;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.atomic.AtomicLong;
@@ -169,12 +174,53 @@ public class KubernetesCrudDispatcher extends CrudDispatcher implements Kubernet
       }
       if (metadataResult != null) {
         response.setBody(metadataResult);
+      } else if (eventProcessor == null) {
+        response.setBody(composeList(path, items));
       } else {
         response.setBody(kubernetesResponseComposer.compose(items, String.valueOf(resourceVersion.get())));
       }
       response.setResponseCode(HttpURLConnection.HTTP_OK);
     }
     return response;
+  }
+
+  private String composeList(String path, List<String> items) {
+    Map<String, String> attributes = kubernetesAttributesExtractor.fromKubernetesPath(path);
+    String group = attributes.get(KubernetesAttributesExtractor.API);
+    String version = attributes.get(KubernetesAttributesExtractor.VERSION);
+    String plural = attributes.get(KubernetesAttributesExtractor.PLURAL);
+    String listKind = crdProcessor.getCrdContext(group, version, plural)
+        .map(CustomResourceDefinitionContext::getListKind)
+        .orElseGet(() -> ModelListKinds.BY_RESOURCE.get(KubernetesAttributesExtractor.pluralKey(group, version, plural)));
+    String currentVersion = String.valueOf(resourceVersion.get());
+    if (listKind == null) {
+      return kubernetesResponseComposer.compose(items, currentVersion);
+    }
+    return kubernetesResponseComposer.compose(items, currentVersion,
+        ApiVersionUtil.joinApiGroupAndVersion(group, version), listKind);
+  }
+
+  private static final class ModelListKinds {
+    private static final Map<List<String>, String> BY_RESOURCE = load();
+
+    private static Map<List<String>, String> load() {
+      Map<List<String>, String> listKinds = new HashMap<>();
+      ServiceLoader.load(KubernetesResource.class).stream()
+          .map(ServiceLoader.Provider::type)
+          .filter(HasMetadata.class::isAssignableFrom)
+          .forEach(type -> {
+            String version = HasMetadata.getVersion(type);
+            if (version != null && !version.isEmpty()) {
+              String group = HasMetadata.getGroup(type);
+              if (group != null && group.isEmpty()) {
+                group = null;
+              }
+              listKinds.putIfAbsent(KubernetesAttributesExtractor.pluralKey(group, version, HasMetadata.getPlural(type)),
+                  HasMetadata.getKind(type) + "List");
+            }
+          });
+      return listKinds;
+    }
   }
 
   /**

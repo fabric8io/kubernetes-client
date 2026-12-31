@@ -15,6 +15,7 @@
  */
 package io.fabric8.kubernetes.client.server.mock;
 
+import io.fabric8.kubernetes.client.utils.Serialization;
 import io.fabric8.mockwebserver.crud.ResponseComposer;
 
 import java.util.Collection;
@@ -27,9 +28,13 @@ public class KubernetesResponseComposer implements ResponseComposer {
   }
 
   public String compose(Collection<String> collection, String resourceVersion) {
+    return compose(collection, resourceVersion, "v1", "List");
+  }
+
+  String compose(Collection<String> collection, String resourceVersion, String apiVersion, String kind) {
     return String.format(
-        "{\"apiVersion\":\"v1\",\"kind\":\"List\", \"items\": [%s], " +
+        "{\"apiVersion\":%s,\"kind\":%s, \"items\": [%s], " +
             "\"metadata\": {\"resourceVersion\": \"%s\", \"selfLink\": \"\"}}",
-        String.join(",", collection), resourceVersion);
+        Serialization.asJson(apiVersion), Serialization.asJson(kind), String.join(",", collection), resourceVersion);
   }
 }
