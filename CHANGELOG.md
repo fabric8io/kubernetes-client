@@ -18,6 +18,7 @@
 * Fix #8255: (crd-generator) printer columns without an explicit priority no longer get `priority: 0`, the Kubernetes default the API server drops, so a server-side apply of the generated CRD by another field manager no longer conflicts on `.spec.versions`
 * Fix #8264: (httpclient-vertx) WebSockets with per-message or per-frame compression enabled through `VertxHttpClientFactory.additionalConfig` connect again with Vert.x 4.5.35 or later, instead of never completing with `maxAllocation : -2147483137 (expected: >= 0)` logged
 * Fix #8284: (bom-generator-plugin) Both Kubernetes client BOMs now exclude modules that set `maven.deploy.skip` to `true`
+* Fix #8289: (kubernetes-server-mock) closing a watch no longer blocks the mock server's Vert.x event loop for up to 30 seconds while the watch's pending events are written; events for changes made while the watch closes are dropped instead of failing the request with RejectedExecutionException
 
 #### Improvements
 * Fix #8180: (kubernetes-client-api) Optimized `Utils.convertSystemPropertyNameToEnvVar`.
