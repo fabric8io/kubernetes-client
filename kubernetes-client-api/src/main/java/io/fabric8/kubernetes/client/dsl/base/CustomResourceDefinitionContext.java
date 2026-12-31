@@ -34,6 +34,7 @@ import java.util.stream.Collectors;
 public class CustomResourceDefinitionContext extends ResourceDefinitionContext {
   private String name;
   private String scope;
+  private String listKind;
   private boolean statusSubresource;
 
   public String getName() {
@@ -42,6 +43,16 @@ public class CustomResourceDefinitionContext extends ResourceDefinitionContext {
 
   public String getScope() {
     return scope;
+  }
+
+  /**
+   * Returns the explicit list kind or the resource kind with a {@code List} suffix.
+   */
+  public String getListKind() {
+    if (Utils.isNotNullOrEmpty(listKind)) {
+      return listKind;
+    }
+    return getKind() == null ? null : getKind() + "List";
   }
 
   public boolean isStatusSubresource() {
@@ -147,6 +158,7 @@ public class CustomResourceDefinitionContext extends ResourceDefinitionContext {
         .withName(crd.getMetadata().getName())
         .withPlural(spec.getNames().getPlural())
         .withKind(spec.getNames().getKind())
+        .withListKind(spec.getNames().getListKind())
         .withStatusSubresource(spec.getSubresources() != null && spec.getSubresources().getStatus() != null)
         .build();
   }
@@ -161,6 +173,7 @@ public class CustomResourceDefinitionContext extends ResourceDefinitionContext {
         .withName(crd.getMetadata().getName())
         .withPlural(crd.getSpec().getNames().getPlural())
         .withKind(crd.getSpec().getNames().getKind())
+        .withListKind(crd.getSpec().getNames().getListKind())
         .withStatusSubresource(crd.getSpec()
             .getVersions()
             .stream()
@@ -226,6 +239,11 @@ public class CustomResourceDefinitionContext extends ResourceDefinitionContext {
 
     public Builder withKind(String kind) {
       this.customResourceDefinitionContext.kind = kind;
+      return this;
+    }
+
+    public Builder withListKind(String listKind) {
+      this.customResourceDefinitionContext.listKind = listKind;
       return this;
     }
 
