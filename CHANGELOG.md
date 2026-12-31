@@ -20,6 +20,7 @@
 * Fix #8284: (bom-generator-plugin) Both Kubernetes client BOMs now exclude modules that set `maven.deploy.skip` to `true`
 
 #### Improvements
+* Fix #6062: The Kubernetes CRUD mock server serves aggregated and unaggregated API discovery.
 * Fix #8180: (kubernetes-client-api) Optimized `Utils.convertSystemPropertyNameToEnvVar`.
 * Fix #5352: (kubernetes-junit-jupiter) `@KubernetesTest` supports `KubernetesClientBuilder` customization through `kubernetesClientBuilderCustomizer`, also used by `@RequireK8sSupport` and `@RequireK8sVersionAtLeast`
 * Fix #5352: (kubernetes-server-mock) `@EnableKubernetesMockClient` `kubernetesClientBuilderCustomizer` no longer needs to be public
