@@ -60,7 +60,7 @@ require (
 	github.com/openshift/installer v1.5.0-rc-1
 	github.com/operator-framework/api v0.45.0
 	github.com/operator-framework/operator-lifecycle-manager v0.46.0
-	github.com/ovn-kubernetes/ovn-kubernetes/go-controller v0.0.0-20261113123836-b17ddc47aba4
+	github.com/ovn-kubernetes/ovn-kubernetes/go-controller v0.0.0-20261231220704-46eb166cb268
 	github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.94.1
 	github.com/spf13/cobra v1.10.2
 	github.com/stolostron/discovery v0.0.0-20260922145900-ea34ca3eb97c
@@ -242,7 +242,7 @@ require (
 	knative.dev/pkg v0.0.0-20260918182429-5dc1978f0042 // indirect
 	sigs.k8s.io/cluster-api v1.14.3 // indirect
 	sigs.k8s.io/cluster-api-provider-azure v1.27.0 // indirect
-	sigs.k8s.io/controller-runtime v0.25.0 // indirect
+	sigs.k8s.io/controller-runtime v0.25.2 // indirect
 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
 	sigs.k8s.io/kustomize/kyaml v0.21.3 // indirect
 	sigs.k8s.io/randfill v1.0.0 // indirect
